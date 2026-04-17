@@ -1,0 +1,135 @@
+---
+/**
+ * Section — the structural shell for all below-the-fold page sections.
+ *
+ * Eyebrow: rendered in mono at --text-secondary. Never brand blue.
+ * When both `number` and `eyebrow` are supplied the eyebrow renders as:
+ *   {number} — {eyebrow}
+ *
+ * Split layouts use named slots `primary` and `secondary`.
+ * Full layout uses the default slot.
+ */
+
+interface Props {
+  number?: string;
+  eyebrow?: string;
+  heading?: string;
+  subhead?: string;
+  layout?: 'full' | 'split-60-40' | 'split-50-50';
+}
+
+const {
+  number,
+  eyebrow,
+  heading,
+  subhead,
+  layout = 'full',
+} = Astro.props;
+
+const eyebrowText =
+  number && eyebrow ? `${number} — ${eyebrow}`
+  : number ?? eyebrow ?? null;
+
+const isSplit = layout !== 'full';
+---
+
+<section class="section">
+  <div class="container section-container">
+
+    {(eyebrowText || heading || subhead) && (
+      <header class="section-header">
+        {eyebrowText && (
+          <p class="section-eyebrow">{eyebrowText}</p>
+        )}
+        {heading && (
+          <h2 class="section-heading">{heading}</h2>
+        )}
+        {subhead && (
+          <p class="section-subhead">{subhead}</p>
+        )}
+      </header>
+    )}
+
+    {isSplit ? (
+      <div class:list={['section-body', layout]}>
+        <div class="col-primary"><slot name="primary" /></div>
+        <div class="col-secondary"><slot name="secondary" /></div>
+      </div>
+    ) : (
+      <div class="section-body">
+        <slot />
+      </div>
+    )}
+
+  </div>
+</section>
+
+<style>
+  .section {
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: var(--sp-24);
+  }
+
+  .section-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ─────────────────────────────────────────────────────── */
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-10);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .section-heading {
+    font-family: var(--font-sans);
+    font-size: var(--text-3xl);
+    line-height: var(--lh-3xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 24ch;
+  }
+
+  .section-subhead {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+    max-width: 52ch;
+  }
+
+  /* ── Split layouts ──────────────────────────────────────────────── */
+  .split-60-40 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  .split-50-50 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .split-60-40,
+    .split-50-50 {
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+    }
+  }
+</style>

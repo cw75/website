@@ -1,0 +1,163 @@
+---
+import { brand } from '@/config/brand';
+import HypothesisBlock from './primitives/HypothesisBlock.astro';
+import type { Hypothesis } from './primitives/HypothesisBlock.astro';
+
+const hypotheses: Hypothesis[] = [
+  {
+    id: 'A',
+    name: 'SchemaDrift',
+    confidence: 'high',
+    selected: true,
+    description:
+      '<code>JiraToolConfig</code> was updated without a migration — <code>GET /api/external-tools/{id}/config</code> ' +
+      'returns schema <code>2.1</code> but callers expect <code>1.4</code>, causing silent null failures on <code>auth_method</code>.',
+  },
+  {
+    id: 'B',
+    name: 'StaleCredentialCache',
+    confidence: 'medium',
+    description:
+      'The <code>external_tool_auth</code> TTL dropped from <code>3600s</code> to <code>300s</code> in <code>v2.3.1</code>, ' +
+      'so tokens may expire mid-request and produce the intermittent <code>401</code>s on <code>/api/external-tools/{id}/config</code>.',
+  },
+];
+---
+
+<section class="hero">
+  <div class="container hero-inner">
+
+    <!-- ── Left column: messaging ─────────────────────────────────── -->
+    <div class="hero-left">
+      <span class="hero-eyebrow">01 — The AI SRE</span>
+
+      <h1 class="hero-headline">
+        Stop reacting.<br />
+        Start preventing.
+      </h1>
+
+      <p class="hero-sub">
+        RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.
+      </p>
+
+      <div class="hero-actions">
+        <a href={brand.cta.primary.href} class="btn btn-primary btn-lg">
+          {brand.cta.primary.label}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#sample" class="hero-text-link">See a sample investigation →</a>
+      </div>
+
+      <p class="hero-meta">SOC 2 Type II</p>
+    </div>
+
+    <!-- ── Right column: product artifact ────────────────────────── -->
+    <div class="hero-right">
+      <HypothesisBlock
+        hypotheses={hypotheses}
+        caption="From a real investigation. Customer name redacted."
+      />
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--sp-20);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ── 60 / 40 split grid ─────────────────────────────────────────── */
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--sp-16);
+    align-items: center;
+  }
+
+  /* ── Left column ─────────────────────────────────────────────────── */
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-6);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .hero-headline {
+    font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl));
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .hero-sub {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+    max-width: 46ch;
+  }
+
+  /* ── Actions: primary button + text link ─────────────────────────── */
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+
+  .hero-text-link {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-text-link:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  /* ── Metadata strip ─────────────────────────────────────────────── */
+  .hero-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Mobile: stack, artifact below text ─────────────────────────── */
+  @media (max-width: 768px) {
+    .hero {
+      padding-block: var(--sp-16);
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+    }
+
+    .hero-headline {
+      font-size: var(--text-3xl);
+    }
+  }
+</style>

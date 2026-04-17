@@ -1,0 +1,502 @@
+---
+// Design token reference — unlinked route for internal use only.
+// Visit /_tokens during development to visually verify the token system.
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Tokens — RunLLM</title>
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
+</head>
+<body>
+
+<header>
+  <h1>Design Tokens</h1>
+  <p>Internal reference. Not linked from any public page.</p>
+</header>
+
+<main>
+
+  <!-- ── Surfaces ──────────────────────────────────────────────── -->
+  <section>
+    <h2>Surfaces</h2>
+    <div class="swatch-row">
+      <div class="swatch" style="background:var(--surface-base); border:1px solid var(--border-subtle);">
+        <span class="swatch-name">--surface-base</span>
+        <span class="swatch-value">#F2F3F5</span>
+        <span class="swatch-role">Page background</span>
+      </div>
+      <div class="swatch" style="background:var(--surface-raised); border:1px solid var(--border-subtle);">
+        <span class="swatch-name">--surface-raised</span>
+        <span class="swatch-value">#FFFFFF</span>
+        <span class="swatch-role">Cards, panels</span>
+      </div>
+      <div class="swatch" style="background:var(--surface-overlay); border:1px solid var(--border-subtle);">
+        <span class="swatch-name">--surface-overlay</span>
+        <span class="swatch-value">#FFFFFF</span>
+        <span class="swatch-role">Modals, dropdowns</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Borders ──────────────────────────────────────────────── -->
+  <section>
+    <h2>Borders</h2>
+    <div class="border-row">
+      <div class="border-sample" style="border:1px solid var(--border-subtle);">
+        <code>--border-subtle</code>
+        <span>#E2E5EC · hairline dividers</span>
+      </div>
+      <div class="border-sample" style="border:1px solid var(--border-default);">
+        <code>--border-default</code>
+        <span>#CBD0DC · cards, inputs</span>
+      </div>
+      <div class="border-sample" style="border:1px solid var(--border-hover);">
+        <code>--border-hover</code>
+        <span>#A8B0C8 · hover / focus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Text ─────────────────────────────────────────────────── -->
+  <section>
+    <h2>Text</h2>
+    <div class="text-samples">
+      <p style="color:var(--text-primary); font-size:1.125rem; font-weight:600;">
+        --text-primary · #1C2033
+        <span class="label">Headings, body copy, labels</span>
+      </p>
+      <p style="color:var(--text-secondary);">
+        --text-secondary · #5B6280
+        <span class="label">Supporting text, navigation, captions</span>
+      </p>
+      <p style="color:var(--text-tertiary); font-size:0.875rem;">
+        --text-tertiary · #8D93A8
+        <span class="label">Timestamps, metadata, hints</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Signal colors ────────────────────────────────────────── -->
+  <section>
+    <h2>Signal Colors <span class="section-note">— the accent system</span></h2>
+    <p class="section-desc">
+      Derived from the product's confidence ratings. These are the site's primary accent palette.
+      Brand blue is not in this group.
+    </p>
+
+    <div class="signal-grid">
+
+      <div class="signal-card">
+        <div class="signal-header" style="color:var(--signal-green-fg);">
+          <span class="signal-dot" style="background:var(--signal-green-fg);"></span>
+          Confidence · Green
+        </div>
+        <div class="signal-chip" style="color:var(--signal-green-fg); background:var(--signal-green-bg);">
+          High confidence
+        </div>
+        <dl class="signal-tokens">
+          <dt>--signal-green-fg</dt>
+          <dd style="color:var(--signal-green-fg);">#1A7A4A · text, icons</dd>
+          <dt>--signal-green-bg</dt>
+          <dd>rgba(26,122,74,0.09) · chip fill</dd>
+        </dl>
+      </div>
+
+      <div class="signal-card">
+        <div class="signal-header" style="color:var(--signal-amber-fg);">
+          <span class="signal-dot" style="background:var(--signal-amber-fg);"></span>
+          Warning · Amber
+        </div>
+        <div class="signal-chip" style="color:var(--signal-amber-fg); background:var(--signal-amber-bg);">
+          Needs review
+        </div>
+        <dl class="signal-tokens">
+          <dt>--signal-amber-fg</dt>
+          <dd style="color:var(--signal-amber-fg);">#8C5F00 · text, icons</dd>
+          <dt>--signal-amber-bg</dt>
+          <dd>rgba(140,95,0,0.09) · chip fill</dd>
+        </dl>
+      </div>
+
+      <div class="signal-card">
+        <div class="signal-header" style="color:var(--signal-red-fg);">
+          <span class="signal-dot" style="background:var(--signal-red-fg);"></span>
+          Critical · Red
+        </div>
+        <div class="signal-chip" style="color:var(--signal-red-fg); background:var(--signal-red-bg);">
+          Incident active
+        </div>
+        <dl class="signal-tokens">
+          <dt>--signal-red-fg</dt>
+          <dd style="color:var(--signal-red-fg);">#BF2D3B · text, icons</dd>
+          <dt>--signal-red-bg</dt>
+          <dd>rgba(191,45,59,0.09) · chip fill</dd>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Brand blue ───────────────────────────────────────────── -->
+  <section>
+    <h2>Brand Blue <span class="section-note">— use sparingly</span></h2>
+    <p class="section-desc">
+      Appears in two places only: the logo mark and the primary CTA button.
+      Not an accent color. Do not use for section labels, badges, or decoration.
+    </p>
+    <div class="swatch-row">
+      <div class="swatch" style="background:var(--brand-logo); color:#fff;">
+        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-logo</span>
+        <span class="swatch-value">#0A40FF</span>
+        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">Logo mark only</span>
+      </div>
+      <div class="swatch" style="background:var(--brand-cta); color:#fff;">
+        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-cta</span>
+        <span class="swatch-value">#0A40FF</span>
+        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">Primary CTA button</span>
+      </div>
+      <div class="swatch" style="background:var(--brand-cta-hover); color:#fff;">
+        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-cta-hover</span>
+        <span class="swatch-value">#0830CC</span>
+        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">CTA hover state</span>
+      </div>
+    </div>
+    <div style="margin-top:var(--sp-4);">
+      <button class="demo-cta">Book a Demo →</button>
+    </div>
+  </section>
+
+  <!-- ── Type scale ───────────────────────────────────────────── -->
+  <section>
+    <h2>Type Scale <span class="section-note">— 8 steps, ratio ≈ 1.25</span></h2>
+    <p class="section-desc">Each step has a paired <code>--lh-*</code> line-height token.</p>
+
+    <div class="type-scale">
+      <div class="type-row">
+        <div class="type-meta"><code>--text-xs</code><span>0.75 rem · 12 px</span><span>--lh-xs: 1.4</span></div>
+        <p style="font-size:var(--text-xs); line-height:var(--lh-xs);">The quick brown fox. Metadata, overlines, labels.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-sm</code><span>0.875 rem · 14 px</span><span>--lh-sm: 1.5</span></div>
+        <p style="font-size:var(--text-sm); line-height:var(--lh-sm);">The quick brown fox. Captions, secondary UI text.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-base</code><span>1 rem · 16 px</span><span>--lh-base: 1.625</span></div>
+        <p style="font-size:var(--text-base); line-height:var(--lh-base);">The quick brown fox. Body copy — the workhorse of the scale.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-lg</code><span>1.125 rem · 18 px</span><span>--lh-lg: 1.55</span></div>
+        <p style="font-size:var(--text-lg); line-height:var(--lh-lg);">The quick brown fox. Large body, lead paragraphs.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-xl</code><span>1.25 rem · 20 px</span><span>--lh-xl: 1.5</span></div>
+        <p style="font-size:var(--text-xl); line-height:var(--lh-xl);">The quick brown fox. Subheadings, card titles.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-2xl</code><span>1.5 rem · 24 px</span><span>--lh-2xl: 1.4</span></div>
+        <p style="font-size:var(--text-2xl); line-height:var(--lh-2xl);">The quick brown fox. Section subheadings.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-3xl</code><span>1.875 rem · 30 px</span><span>--lh-3xl: 1.3</span></div>
+        <p style="font-size:var(--text-3xl); line-height:var(--lh-3xl);">The quick brown fox. Section headings.</p>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><code>--text-4xl</code><span>2.25 rem · 36 px</span><span>--lh-4xl: 1.2</span></div>
+        <p style="font-size:var(--text-4xl); line-height:var(--lh-4xl);">The quick brown fox. Page headings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Spacing ───────────────────────────────────────────────── -->
+  <section>
+    <h2>Spacing <span class="section-note">— 4 px base · --sp-N = N × 4 px</span></h2>
+    <div class="spacing-scale">
+      {[1,2,3,4,5,6,8,10,12,16,20,24,32].map(n => (
+        <div class="spacing-row">
+          <code class="sp-label">--sp-{n}</code>
+          <div class="sp-bar-wrap">
+            <div class="sp-bar" style={`width:var(--sp-${n}); min-width:2px;`}></div>
+          </div>
+          <span class="sp-value">{n * 4} px</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Border radii ──────────────────────────────────────────── -->
+  <section>
+    <h2>Border Radii</h2>
+    <div class="radius-row">
+      <div class="radius-sample" style="border-radius:var(--radius-sm);">
+        <code>--radius-sm</code>
+        <span>4 px · badges, inputs, code blocks</span>
+      </div>
+      <div class="radius-sample" style="border-radius:var(--radius-md);">
+        <code>--radius-md</code>
+        <span>8 px · cards, buttons, dialogs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Motion ───────────────────────────────────────────────── -->
+  <section>
+    <h2>Motion</h2>
+    <p class="section-desc">Hover each tile to see the transition in action.</p>
+    <div class="motion-row">
+      <div class="motion-demo motion-fast">
+        <code>--duration-fast</code>
+        <span>120 ms · hover, toggle</span>
+      </div>
+      <div class="motion-demo motion-mid">
+        <code>--duration-mid</code>
+        <span>240 ms · panel, modal</span>
+      </div>
+    </div>
+    <p class="motion-note">Easing: <code>--ease-default</code> · cubic-bezier(0.4, 0, 0.2, 1)</p>
+  </section>
+
+</main>
+
+</body>
+</html>
+
+<style>
+  @import '../styles/tokens.css';
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+    background: var(--surface-base);
+    padding: var(--sp-8);
+    max-width: 900px;
+    margin-inline: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    padding-block: var(--sp-8) var(--sp-6);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: var(--sp-8);
+  }
+  header h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--lh-3xl);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  header p {
+    margin-top: var(--sp-1);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+  }
+
+  main { display: flex; flex-direction: column; gap: var(--sp-16); }
+
+  section h2 {
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-4);
+  }
+  .section-note {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  .section-desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-5);
+    max-width: 60ch;
+  }
+
+  /* Swatches */
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+  .swatch {
+    width: 180px;
+    height: 120px;
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+  .swatch-name { font-size: var(--text-xs); font-weight: 600; font-family: monospace; }
+  .swatch-value { font-size: var(--text-xs); color: var(--text-secondary); font-family: monospace; }
+  .swatch-role { font-size: var(--text-xs); color: var(--text-tertiary); }
+
+  /* Borders */
+  .border-row { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .border-sample {
+    padding: var(--sp-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    font-size: var(--text-sm);
+  }
+  .border-sample code { font-size: var(--text-xs); min-width: 160px; }
+  .border-sample span { color: var(--text-secondary); }
+
+  /* Text samples */
+  .text-samples { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .text-samples p { display: flex; flex-direction: column; gap: 2px; }
+  .text-samples .label { font-size: var(--text-xs); color: var(--text-tertiary); font-weight: 400; }
+
+  /* Signal cards */
+  .signal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--sp-4);
+  }
+  .signal-card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .signal-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .signal-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .signal-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px var(--sp-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    align-self: flex-start;
+  }
+  .signal-tokens {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px var(--sp-3);
+    font-size: var(--text-xs);
+  }
+  .signal-tokens dt { font-family: monospace; color: var(--text-secondary); }
+  .signal-tokens dd { color: var(--text-tertiary); }
+
+  /* Type scale */
+  .type-scale { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--sp-4);
+    align-items: start;
+    padding-block: var(--sp-3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .type-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+  }
+  .type-meta code { font-size: var(--text-xs); color: var(--text-primary); }
+  .type-meta span { font-size: var(--text-xs); color: var(--text-tertiary); }
+  .type-row p { color: var(--text-primary); }
+
+  /* Spacing */
+  .spacing-scale { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .spacing-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .sp-label { font-size: var(--text-xs); color: var(--text-secondary); }
+  .sp-bar-wrap { height: 16px; display: flex; align-items: center; }
+  .sp-bar {
+    height: 8px;
+    background: var(--signal-green-fg);
+    border-radius: 2px;
+  }
+  .sp-value { font-size: var(--text-xs); color: var(--text-tertiary); text-align: right; }
+
+  /* Radii */
+  .radius-row { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
+  .radius-sample {
+    width: 160px;
+    height: 80px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .radius-sample code { font-size: var(--text-xs); color: var(--text-primary); }
+  .radius-sample span { font-size: var(--text-xs); color: var(--text-tertiary); text-align: center; }
+
+  /* Motion */
+  .motion-row { display: flex; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+  .motion-demo {
+    width: 200px;
+    height: 80px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition-property: background, border-color, transform;
+    transition-timing-function: var(--ease-default);
+  }
+  .motion-fast { transition-duration: var(--duration-fast); }
+  .motion-mid  { transition-duration: var(--duration-mid); }
+  .motion-demo:hover {
+    background: var(--signal-green-bg);
+    border-color: var(--signal-green-fg);
+    transform: translateY(-2px);
+  }
+  .motion-demo code { font-size: var(--text-xs); color: var(--text-primary); }
+  .motion-demo span { font-size: var(--text-xs); color: var(--text-tertiary); }
+  .motion-note { font-size: var(--text-sm); color: var(--text-secondary); }
+
+  /* CTA demo */
+  .demo-cta {
+    padding: 0.625rem 1.25rem;
+    background: var(--brand-cta);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-default);
+  }
+  .demo-cta:hover { background: var(--brand-cta-hover); }
+
+  code { font-family: var(--font-mono); }
+</style>

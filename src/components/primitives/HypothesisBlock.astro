@@ -1,0 +1,173 @@
+---
+export interface Hypothesis {
+  id: string;
+  name: string;
+  confidence: 'high' | 'medium' | 'low';
+  /** HTML string — wrap code symbols/paths in <code> tags */
+  description: string;
+  selected?: boolean;
+}
+
+interface Props {
+  hypotheses: Hypothesis[];
+  caption?: string;
+}
+
+const { hypotheses, caption } = Astro.props;
+
+const confidenceLabel: Record<Hypothesis['confidence'], string> = {
+  high:   'High confidence',
+  medium: 'Medium confidence',
+  low:    'Low confidence',
+};
+---
+
+<div class="hypothesis-block">
+  {hypotheses.map((h) => (
+    <article class:list={['hypothesis-card', { 'is-selected': h.selected }]}>
+      <div class="card-header">
+
+        <div class="card-meta">
+          <span class="card-id">HYPOTHESIS {h.id}</span>
+          <span class="card-name">{h.name}</span>
+        </div>
+
+        <div class="card-signals">
+          {h.selected && (
+            <svg
+              class="check-icon"
+              width="14" height="14" viewBox="0 0 14 14" fill="none"
+              aria-label="Highest-confidence hypothesis" role="img"
+            >
+              <circle cx="7" cy="7" r="6.5" />
+              <path d="M4 7l2 2 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          )}
+          <span class:list={['confidence-chip', `chip-${h.confidence}`]}>
+            {confidenceLabel[h.confidence]}
+          </span>
+        </div>
+
+      </div>
+      <p class="card-desc" set:html={h.description} />
+    </article>
+  ))}
+
+  {caption && <p class="block-caption">{caption}</p>}
+</div>
+
+<style>
+  .hypothesis-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  /* ── Card shell ─────────────────────────────────────────────────── */
+  .hypothesis-card {
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .hypothesis-card.is-selected {
+    border-color: var(--brand-cta);
+  }
+
+  /* ── Card header ────────────────────────────────────────────────── */
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-3);
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .card-id {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.07em;
+  }
+
+  .card-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+  }
+
+  /* ── Signals row (checkmark + chip) ─────────────────────────────── */
+  .card-signals {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .check-icon circle {
+    stroke: var(--signal-green-fg);
+    fill: var(--signal-green-bg);
+  }
+  .check-icon path {
+    stroke: var(--signal-green-fg);
+  }
+
+  /* ── Confidence chip ────────────────────────────────────────────── */
+  .confidence-chip {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .chip-high {
+    color: var(--signal-green-fg);
+    background: var(--signal-green-bg);
+  }
+
+  .chip-medium {
+    color: var(--signal-amber-fg);
+    background: var(--signal-amber-bg);
+  }
+
+  .chip-low {
+    color: var(--signal-red-fg);
+    background: var(--signal-red-bg);
+  }
+
+  /* ── Description + inline code tokens ──────────────────────────── */
+  .card-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .card-desc :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  /* ── Footer caption ─────────────────────────────────────────────── */
+  .block-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    padding-top: var(--sp-2);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+/**
+ * Stat — a typographic statistic.
+ *
+ * Value is rendered large in the primary sans. No ring, donut, gauge,
+ * or any decorative visualization. The number speaks for itself.
+ */
+
+interface Props {
+  value: string;
+  label: string;
+  sources?: string[];
+}
+
+const { value, label, sources } = Astro.props;
+---
+
+<div class="stat">
+  <p class="stat-value">{value}</p>
+  <p class="stat-label">{label}</p>
+  {sources && sources.length > 0 && (
+    <p class="stat-sources">{sources.join(' · ')}</p>
+  )}
+</div>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .stat-value {
+    font-family: var(--font-sans);
+    font-size: var(--text-4xl);
+    line-height: var(--lh-4xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    max-width: 20ch;
+  }
+
+  .stat-sources {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--sp-2);
+  }
+</style>

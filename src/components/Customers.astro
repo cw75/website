@@ -1,0 +1,85 @@
+---
+import { homepage } from '@/config/content';
+
+const { customers } = homepage;
+---
+
+<section class="customers">
+  <div class="container">
+    <p class="customers-intro">{customers.intro}</p>
+    <div class="logo-strip">
+      {customers.logos.map(logo => (
+        <div class="logo-item">
+          <img
+            src={logo.file}
+            alt={logo.name}
+            class="logo-img"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .customers {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--sp-8);
+  }
+
+  .customers-intro {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: var(--sp-8);
+  }
+
+  .logo-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--sp-8) var(--sp-12);
+  }
+
+  .logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+  }
+
+  .logo-img {
+    height: 100%;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    /* All logos are white-on-transparent — invert to dark for light mode */
+    filter: brightness(0);
+    opacity: 0.55;
+    transition: opacity var(--duration) var(--ease);
+  }
+
+  .logo-item:hover .logo-img {
+    opacity: 0.85;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .logo-img {
+      /* White logos look great on dark bg — just soften slightly */
+      filter: none;
+      opacity: 0.5;
+    }
+
+    .logo-item:hover .logo-img {
+      opacity: 0.85;
+    }
+  }
+</style>

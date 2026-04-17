@@ -1,0 +1,27 @@
+---
+import Section from '@/components/primitives/Section.astro';
+import Quote from '@/components/primitives/Quote.astro';
+import Stat from '@/components/primitives/Stat.astro';
+
+import { homepage } from '@/config/content';
+
+const { problem } = homepage;
+---
+
+<Section
+  number="02"
+  eyebrow="THE PROBLEM"
+  heading="Engineering teams spend half their time fighting fires."
+  layout="split-60-40"
+>
+  <Quote slot="primary" attribution={problem.quoteAuthor}>
+    {problem.quote}
+  </Quote>
+
+  <Stat
+    slot="secondary"
+    value={problem.stat}
+    label={problem.statCaption}
+    sources={[problem.sources]}
+  />
+</Section>

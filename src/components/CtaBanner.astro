@@ -1,0 +1,89 @@
+---
+import { brand } from '@/config/brand';
+import { homepage } from '@/config/content';
+
+const { ctaBanner } = homepage;
+---
+
+<section class="cta-banner">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="container cta-inner">
+    <h2 class="cta-headline">{ctaBanner.headline}</h2>
+    <p class="cta-sub">{ctaBanner.subheadline}</p>
+    <a href={brand.cta.primary.href} class="btn btn-cta">
+      {brand.cta.primary.label}
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    position: relative;
+    background: #070A13;
+    padding-block: var(--sp-24);
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(10, 64, 255, 0.12) 0%, transparent 70%),
+      radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px;
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sp-6);
+  }
+
+  .cta-headline {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #FFFFFF;
+  }
+
+  .cta-sub {
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.55);
+    max-width: 48ch;
+    line-height: 1.7;
+  }
+
+  /* Standalone CTA button — white on dark */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 0.875rem 1.75rem;
+    background: #fff;
+    color: #0B0E1A;
+    border: 1.5px solid #fff;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+    margin-top: var(--sp-2);
+  }
+
+  .btn-cta:hover {
+    background: rgba(255, 255, 255, 0.88);
+  }
+</style>

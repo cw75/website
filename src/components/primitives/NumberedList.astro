@@ -1,0 +1,90 @@
+---
+/**
+ * NumberedList — an ordered list where each row is:
+ *   {number in mono}  {title in sans}  {description in secondary}
+ *
+ * Used for step sequences, feature lists, and principles.
+ * Numbers are auto-generated from the item index.
+ */
+
+interface Item {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="numbered-list">
+  {items.map((item, i) => (
+    <li class="numbered-list-row">
+      <span class="row-number" aria-hidden="true">
+        {String(i + 1).padStart(2, '0')}
+      </span>
+      <span class="row-title">{item.title}</span>
+      <span class="row-desc">{item.description}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .numbered-list {
+    list-style: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .numbered-list-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 2fr;
+    gap: var(--sp-8);
+    align-items: baseline;
+    padding-block: var(--sp-6);
+    border-bottom: 1px solid var(--border-subtle);
+    transition:
+      background var(--duration-fast) var(--ease-default),
+      padding-inline var(--duration-fast) var(--ease-default);
+  }
+
+  .numbered-list-row:hover {
+    background: var(--surface-raised);
+    padding-inline: var(--sp-4);
+    margin-inline: calc(-1 * var(--sp-4));
+  }
+
+  .row-number {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 500;
+    color: var(--text-tertiary);
+    align-self: center;
+  }
+
+  .row-title {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .row-desc {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .numbered-list-row {
+      grid-template-columns: 2rem 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .row-desc {
+      grid-column: 2;
+    }
+  }
+</style>

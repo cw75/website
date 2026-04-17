@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"/Users/vikram/Downloads/RunLLM v2 [2024-01]/Blue-Black Lockup No Background.png\" \"/Users/vikram/Code/website/public/logo-light.png\")",
+      "Bash(cp \"/Users/vikram/Downloads/RunLLM v2 [2024-01]/White Lockup No Background.png\" \"/Users/vikram/Code/website/public/logo-dark.png\")",
+      "Bash(cp \"/Users/vikram/Downloads/RunLLM v2 [2024-01]/Blue Logo No Background.png\" \"/Users/vikram/Code/website/public/logo-icon.png\")",
+      "Bash(yarn dev *)",
+      "Bash(curl -s http://localhost:4321)",
+      "mcp__Claude_Preview__preview_start",
+      "WebFetch(domain:runllm.com)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(curl -s \"https://runllm.com\")",
+      "Bash(yarn add *)",
+      "WebFetch(domain:www.runllm.com)"
+    ]
+  }
+}

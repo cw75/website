@@ -1,0 +1,151 @@
+---
+import { brand } from '@/config/brand';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-main container">
+    <div class="footer-brand">
+      <a href="/" aria-label={brand.name}>
+        <picture>
+          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="/logo-light.png" alt={brand.name} height="24" />
+        </picture>
+      </a>
+      <p class="footer-tagline">{brand.tagline}</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <span class="footer-col-label">Company</span>
+        <ul>
+          {brand.nav.map(item => (
+            <li><a href={item.href} class="footer-link">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-label">Contact</span>
+        <ul>
+          <li>
+            <a href={`mailto:${brand.email}`} class="footer-link">{brand.email}</a>
+          </li>
+          <li>
+            <a href={brand.cta.primary.href} class="footer-link footer-link-cta">
+              {brand.cta.primary.label} →
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span class="footer-copy">© {year} {brand.name}. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <a href="/terms" class="footer-link">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding-block: var(--sp-16);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    max-width: 240px;
+  }
+
+  .footer-brand img {
+    height: 24px;
+    width: auto;
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .footer-cols {
+    display: flex;
+    gap: var(--sp-16);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .footer-col-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .footer-link {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .footer-link:hover {
+    color: var(--text);
+  }
+
+  .footer-link-cta {
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  .footer-link-cta:hover {
+    color: var(--brand-hover);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-block: var(--sp-5);
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  .footer-copy {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: var(--sp-6);
+  }
+</style>

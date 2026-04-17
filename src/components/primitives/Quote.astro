@@ -1,0 +1,45 @@
+---
+/**
+ * Quote — a pullquote.
+ *
+ * Not italicized. No em-dash prefix. No left border bar.
+ * No quotation mark decoration. Attribution in mono at --text-secondary.
+ */
+
+interface Props {
+  attribution: string;
+}
+
+const { attribution } = Astro.props;
+---
+
+<figure class="quote">
+  <blockquote class="quote-text">
+    <slot />
+  </blockquote>
+  <figcaption class="quote-attribution">{attribution}</figcaption>
+</figure>
+
+<style>
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+
+  .quote-text {
+    font-family: var(--font-sans);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  .quote-attribution {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import Section from '@/components/primitives/Section.astro';
+import NumberedList from '@/components/primitives/NumberedList.astro';
+
+import { homepage } from '@/config/content';
+
+const { features } = homepage;
+---
+
+<Section
+  number="03"
+  eyebrow="THE APPROACH"
+  heading="From reactive firefighting to proactive reliability."
+  layout="full"
+>
+  <NumberedList items={features.items} />
+</Section>

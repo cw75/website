@@ -1,0 +1,75 @@
+---
+import { brand } from '@/config/brand';
+---
+
+<header class="nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-logo" aria-label={brand.name}>
+      <picture>
+        <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+        <img src="/logo-light.png" alt={brand.name} height="28" />
+      </picture>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        {brand.nav.map(item => (
+          <li>
+            <a href={item.href} class="nav-link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={brand.cta.primary.href} class="btn btn-primary">
+      {brand.cta.primary.label}
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    gap: var(--sp-8);
+  }
+
+  .nav-logo img {
+    height: 28px;
+    width: auto;
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  .nav-link {
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+  }
+</style>

@@ -1,9 +1,29 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Hero from '@/components/Hero.astro';
+import Problem from '@/components/Problem.astro';
+import Features from '@/components/Features.astro';
+import WhyRunLLM from '@/components/WhyRunLLM.astro';
+import Customers from '@/components/Customers.astro';
+import Team from '@/components/Team.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Footer from '@/components/Footer.astro';
 ---
 
-<Layout title="Home">
+<Layout
+  title="Home"
+  description="Advanced AI agents trained on your product, infrastructure, and workflows to eliminate reactive work and shift your team to proactive discovery and prevention."
+>
+  <Nav />
   <main>
-    <h1>Welcome</h1>
+    <Hero />
+    <Customers />
+    <Problem />
+    <Features />
+    <WhyRunLLM />
+    <Team />
+    <CtaBanner />
   </main>
+  <Footer />
 </Layout>

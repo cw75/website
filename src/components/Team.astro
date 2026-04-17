@@ -1,0 +1,99 @@
+---
+import { homepage } from '@/config/content';
+
+const { team } = homepage;
+---
+
+<section class="team">
+  <div class="container">
+    <span class="section-label">{team.label}</span>
+    <div class="team-inner">
+      <p class="team-body">{team.body}</p>
+      <div class="team-stats">
+        {team.stats.map(stat => (
+          <div class="team-stat">
+            <span class="stat-num">{stat.number}</span>
+            <span class="stat-lbl">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="team-pedigree">
+        {team.pedigree.map((org, i) => (
+          <>
+            <span class="pedigree-item">{org}</span>
+            {i < team.pedigree.length - 1 && (
+              <span class="pedigree-sep" aria-hidden="true">·</span>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--sp-24);
+  }
+
+  .team-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10);
+    max-width: var(--container-narrow);
+    margin-top: var(--sp-8);
+  }
+
+  .team-body {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .team-stats {
+    display: flex;
+    gap: var(--sp-12);
+  }
+
+  .team-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-lbl {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .team-pedigree {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .pedigree-item {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .pedigree-sep {
+    color: var(--border-hover);
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+</style>

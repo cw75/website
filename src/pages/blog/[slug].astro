@@ -1,0 +1,668 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import { sanityClient, urlFor } from '@/sanity/client';
+import { toHTML } from '@portabletext/to-html';
+
+export async function getStaticPaths() {
+  const posts = await sanityClient.fetch(`
+    *[_type == "post" && status == "published"] { "slug": slug.current }
+  `);
+  return posts.map((p: { slug: string }) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+
+const post = await sanityClient.fetch(
+  `*[_type == "post" && slug.current == $slug && status == "published"][0] {
+    _id,
+    title,
+    slug,
+    publishedAt,
+    excerpt,
+    readingTimeMinutes,
+    mainImage { asset->{ url }, alt },
+    author->{ name, photo { asset->{ url }, alt }, role, twitter, linkedin, bio },
+    coAuthors[]->{ name, photo { asset->{ url }, alt }, role },
+    category->{ title, slug },
+    series->{ title, slug, description },
+    seriesOrder,
+    body,
+    seo,
+    canonicalUrl
+  }`,
+  { slug }
+);
+
+if (!post) {
+  return Astro.redirect('/blog');
+}
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+function escapeHtml(str: string) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const bodyHtml = post.body
+  ? toHTML(post.body, {
+      components: {
+        types: {
+          image: ({ value }: any) => {
+            if (!value?.asset?.url) return '';
+            const src = urlFor(value).width(1440).url();
+            const caption = value.caption
+              ? `<figcaption class="prose-caption">${escapeHtml(value.caption)}</figcaption>`
+              : '';
+            return `<figure class="prose-figure"><img src="${src}" alt="${escapeHtml(value.alt || '')}" loading="lazy" />${caption}</figure>`;
+          },
+          code: ({ value }: any) => {
+            const lang = escapeHtml(value?.language || '');
+            const filename = value?.filename
+              ? `<div class="code-filename">${escapeHtml(value.filename)}</div>`
+              : '';
+            const code = escapeHtml(value?.code || '');
+            return `<div class="prose-code-block">${filename}<pre><code class="language-${lang}">${code}</code></pre></div>`;
+          },
+        },
+        marks: {
+          code: ({ children }: any) =>
+            `<code class="prose-inline-code">${children}</code>`,
+          link: ({ value, children }: any) => {
+            const href = escapeHtml(value?.href || '');
+            const external = !href.startsWith('/');
+            return `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${children}</a>`;
+          },
+          strong: ({ children }: any) => `<strong>${children}</strong>`,
+          em: ({ children }: any) => `<em>${children}</em>`,
+          underline: ({ children }: any) => `<u>${children}</u>`,
+          'strike-through': ({ children }: any) => `<s>${children}</s>`,
+        },
+        block: {
+          h2: ({ children }: any) => `<h2>${children}</h2>`,
+          h3: ({ children }: any) => `<h3>${children}</h3>`,
+          h4: ({ children }: any) => `<h4>${children}</h4>`,
+          blockquote: ({ children }: any) => `<blockquote>${children}</blockquote>`,
+          normal: ({ children }: any) => `<p>${children}</p>`,
+        },
+      },
+    })
+  : '';
+
+const allAuthors = [
+  post.author,
+  ...(post.coAuthors || []),
+].filter(Boolean);
+
+const metaTitle = post.seo?.metaTitle || post.title;
+const metaDescription = post.seo?.metaDescription || post.excerpt || '';
+---
+
+<Layout title={metaTitle} description={metaDescription}>
+  <Nav />
+  <main>
+    <article>
+      <!-- Post header -->
+      <header class="post-header">
+        <div class="post-header-inner container-narrow">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/blog">Blog</a>
+            {post.category && (
+              <>
+                <span class="breadcrumb-sep">/</span>
+                <span>{post.category.title}</span>
+              </>
+            )}
+          </nav>
+
+          <h1 class="post-title">{post.title}</h1>
+
+          {post.excerpt && (
+            <p class="post-excerpt">{post.excerpt}</p>
+          )}
+
+          <div class="post-meta">
+            <div class="meta-line">
+              {allAuthors.map((author: any, i: number) => (
+                <span>
+                  {i > 0 && <span class="meta-sep"> · </span>}
+                  <span class="author-name">{author.name}</span>
+                  {author.role && <><span class="meta-sep"> · </span><span class="author-role">{author.role}</span></>}
+                </span>
+              ))}
+            </div>
+            <div class="meta-line">
+              {post.publishedAt && (
+                <time datetime={post.publishedAt} class="meta-date">
+                  {formatDate(post.publishedAt)}
+                </time>
+              )}
+              {post.readingTimeMinutes && (
+                <><span class="meta-sep"> · </span><span class="meta-reading">{post.readingTimeMinutes} min read</span></>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main image -->
+      {post.mainImage?.asset?.url && (
+        <div class="post-hero-image container">
+          <img
+            src={urlFor(post.mainImage).width(1200).height(630).fit('crop').url()}
+            alt={post.mainImage.alt || post.title}
+            loading="eager"
+          />
+        </div>
+      )}
+
+      <!-- Series banner -->
+      {post.series && (
+        <div class="series-banner container-narrow">
+          <span class="series-label">Series</span>
+          <span class="series-title">{post.series.title}</span>
+          {post.seriesOrder && (
+            <span class="series-part">Part {post.seriesOrder}</span>
+          )}
+        </div>
+      )}
+
+      <!-- Body -->
+      <div class="post-body container-narrow">
+        <div class="prose" set:html={bodyHtml} />
+      </div>
+
+      <!-- Author bio -->
+      {allAuthors.length > 0 && (
+        <footer class="post-footer container-narrow">
+          <div class="author-bios">
+            {allAuthors.filter((a: any) => a.bio).map((author: any) => (
+              <div class="author-bio-card">
+                {author.photo?.asset?.url && (
+                  <img
+                    src={urlFor(author.photo).width(80).height(80).fit('crop').url()}
+                    alt={author.name}
+                    class="bio-avatar"
+                  />
+                )}
+                <div class="bio-content">
+                  <div class="bio-header">
+                    <span class="bio-name">{author.name}</span>
+                    {author.role && <span class="bio-role">{author.role}</span>}
+                    <div class="bio-links">
+                      {author.twitter && (
+                        <a
+                          href={`https://twitter.com/${author.twitter.replace('@', '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="bio-link"
+                        >
+                          X / Twitter
+                        </a>
+                      )}
+                      {author.linkedin && (
+                        <a
+                          href={author.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="bio-link"
+                        >
+                          LinkedIn
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <p class="bio-text">{author.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="back-link">
+            <a href="/blog">← All posts</a>
+          </div>
+        </footer>
+      )}
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Layout helpers ──────────────────────────────────────────── */
+  .container-narrow {
+    width: 100%;
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--sp-8);
+  }
+
+  /* ── Post header ─────────────────────────────────────────────── */
+  .post-header {
+    padding-block: var(--sp-12) var(--sp-10);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-bottom: var(--sp-5);
+  }
+
+  .breadcrumb a {
+    color: var(--text-tertiary);
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--text-secondary);
+  }
+
+  .breadcrumb-sep {
+    color: var(--border-default);
+  }
+
+  .post-category {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-3);
+  }
+
+  .post-title {
+    font-size: var(--text-4xl);
+    line-height: var(--lh-4xl);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-5);
+  }
+
+  .post-excerpt {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-8);
+  }
+
+  /* ── Post meta ───────────────────────────────────────────────── */
+  .post-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .meta-line {
+    display: flex;
+    align-items: center;
+  }
+
+  .meta-author {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .author-role {
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  .meta-date,
+  .meta-reading {
+    color: var(--text-tertiary);
+  }
+
+  /* ── Hero image ──────────────────────────────────────────────── */
+  .post-hero-image {
+    margin-block: var(--sp-10);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .post-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Series banner ───────────────────────────────────────────── */
+  .series-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    margin-block: var(--sp-8);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .series-label {
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .series-title {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .series-part {
+    color: var(--text-tertiary);
+    margin-left: auto;
+  }
+
+  /* ── Prose body ──────────────────────────────────────────────── */
+  .post-body {
+    padding-block: var(--sp-10) var(--sp-16);
+  }
+
+  .prose {
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: var(--text-primary);
+  }
+
+  .prose :global(p) {
+    margin-bottom: var(--sp-6);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--text-2xl);
+    line-height: var(--lh-2xl);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-top: var(--sp-12);
+    margin-bottom: var(--sp-4);
+  }
+
+  .prose :global(h3) {
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-top: var(--sp-10);
+    margin-bottom: var(--sp-3);
+  }
+
+  .prose :global(h4) {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: var(--sp-8);
+    margin-bottom: var(--sp-2);
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .prose :global(em) {
+    font-style: italic;
+  }
+
+  .prose :global(a) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-default);
+    transition: text-decoration-color var(--duration-fast) var(--ease-default);
+  }
+
+  .prose :global(a:hover) {
+    text-decoration-color: var(--text-primary);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: var(--sp-6);
+    padding-left: var(--sp-6);
+  }
+
+  .prose :global(ul) {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .prose :global(li) {
+    margin-bottom: var(--sp-2);
+    line-height: 1.7;
+  }
+
+  .prose :global(blockquote) {
+    margin-block: var(--sp-8);
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+  }
+
+  .prose :global(blockquote p) {
+    margin-bottom: 0;
+  }
+
+  /* Inline code */
+  .prose :global(.prose-inline-code),
+  .prose :global(code:not(pre code)) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.15em 0.4em;
+    color: var(--text-primary);
+  }
+
+  /* Code blocks */
+  .prose :global(.prose-code-block) {
+    margin-block: var(--sp-8);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .prose :global(.code-filename) {
+    padding: var(--sp-2) var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-base);
+  }
+
+  .prose :global(pre) {
+    padding: var(--sp-5) var(--sp-6);
+    overflow-x: auto;
+    margin: 0;
+    background: transparent;
+  }
+
+  .prose :global(pre code) {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--text-primary);
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  /* Images in prose */
+  .prose :global(.prose-figure) {
+    margin-block: var(--sp-10);
+  }
+
+  .prose :global(.prose-figure img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .prose :global(.prose-caption) {
+    display: block;
+    margin-top: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+
+  /* ── Post footer / author bio ────────────────────────────────── */
+  .post-footer {
+    padding-block: var(--sp-10) var(--sp-16);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .author-bios {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    margin-bottom: var(--sp-10);
+  }
+
+  .author-bio-card {
+    display: flex;
+    gap: var(--sp-5);
+    padding: var(--sp-6);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .bio-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .bio-content {
+    flex: 1;
+  }
+
+  .bio-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-2);
+  }
+
+  .bio-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .bio-role {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .bio-links {
+    display: flex;
+    gap: var(--sp-3);
+    margin-left: auto;
+  }
+
+  .bio-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: var(--border-default);
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .bio-link:hover {
+    color: var(--text-primary);
+  }
+
+  .bio-text {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .back-link a {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .back-link a:hover {
+    color: var(--text-primary);
+  }
+
+  /* ── Responsive ──────────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .post-title {
+      font-size: var(--text-3xl);
+    }
+
+    .post-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .author-bio-card {
+      flex-direction: column;
+    }
+  }
+</style>

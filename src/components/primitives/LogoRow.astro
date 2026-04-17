@@ -1,0 +1,97 @@
+---
+/**
+ * LogoRow — the customer logo strip.
+ *
+ * Label is in mono at --text-secondary. Not brand blue.
+ * Logos are expected to be white-on-transparent SVG or WebP;
+ * CSS handles light/dark inversion.
+ */
+
+interface Logo {
+  name: string;
+  file: string;
+}
+
+interface Props {
+  label: string;
+  logos: Logo[];
+}
+
+const { label, logos } = Astro.props;
+---
+
+<div class="logo-row">
+  <p class="logo-row-label">{label}</p>
+  <div class="logo-strip">
+    {logos.map(logo => (
+      <div class="logo-item">
+        <img
+          src={logo.file}
+          alt={logo.name}
+          class="logo-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .logo-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-8);
+  }
+
+  .logo-row-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .logo-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--sp-8) var(--sp-12);
+  }
+
+  .logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+  }
+
+  .logo-img {
+    height: 100%;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    filter: brightness(0);
+    opacity: 0.55;
+    transition: opacity var(--duration-fast) var(--ease-default);
+  }
+
+  .logo-item:hover .logo-img {
+    opacity: 0.85;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .logo-img {
+      filter: none;
+      opacity: 0.5;
+    }
+
+    .logo-item:hover .logo-img {
+      opacity: 0.85;
+    }
+  }
+</style>
