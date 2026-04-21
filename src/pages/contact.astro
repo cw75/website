@@ -1,0 +1,152 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import ContactForm from '@/components/ContactForm.astro';
+---
+
+<Layout seo={{
+  title: 'Contact',
+  description: 'Get in touch with the RunLLM team to learn how our AI agents can help your engineering team move from reactive to proactive.',
+}}>
+  <Nav />
+  <main>
+    <div class="contact-page">
+      <div class="container contact-grid">
+
+        <!-- Left: copy -->
+        <div class="contact-copy">
+          <p class="contact-eyebrow">Get in touch</p>
+          <h1 class="contact-heading">Let's talk about your incidents.</h1>
+          <p class="contact-body">
+            RunLLM trains AI agents on your product, infrastructure, and workflows
+            — so your team spends less time fighting fires and more time building.
+          </p>
+
+          <ul class="contact-details" aria-label="What to expect">
+            <li class="contact-detail">
+              <span class="detail-marker" aria-hidden="true">01</span>
+              <span>One of our team will follow up within one business day.</span>
+            </li>
+            <li class="contact-detail">
+              <span class="detail-marker" aria-hidden="true">02</span>
+              <span>We'll schedule a 30-minute call to understand your environment.</span>
+            </li>
+            <li class="contact-detail">
+              <span class="detail-marker" aria-hidden="true">03</span>
+              <span>You'll get a tailored view of how RunLLM fits your stack.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: form card -->
+        <div class="contact-card">
+          <ContactForm />
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .contact-page {
+    background: var(--surface-base);
+    padding-block: var(--sp-24);
+    min-height: calc(100vh - 64px);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  /* ── Left copy ──────────────────────────────────────────────────── */
+  .contact-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    padding-top: var(--sp-4);
+  }
+
+  .contact-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .contact-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-4xl));
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    max-width: 18ch;
+  }
+
+  .contact-body {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+    max-width: 44ch;
+  }
+
+  /* ── Numbered detail list ───────────────────────────────────────── */
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .contact-detail {
+    display: grid;
+    grid-template-columns: 2ch 1fr;
+    gap: var(--sp-4);
+    align-items: baseline;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  .detail-marker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Form card — form manages its own container ─────────────────── */
+  .contact-card {
+    min-width: 0;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .contact-page {
+      padding-block: var(--sp-16);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+    }
+
+    .contact-heading {
+      max-width: none;
+    }
+
+    .contact-body {
+      max-width: none;
+    }
+  }
+</style>

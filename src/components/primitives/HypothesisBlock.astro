@@ -160,6 +160,26 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
     padding: 0.1em var(--sp-1);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    .hypothesis-card {
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .card-header {
+      flex-wrap: nowrap;
+    }
+
+    .confidence-chip {
+      font-size: 0.625rem;
+      padding: 2px var(--sp-1);
+    }
+
+    .card-desc {
+      font-size: var(--text-xs);
+    }
   }
 
   /* ── Footer caption ─────────────────────────────────────────────── */

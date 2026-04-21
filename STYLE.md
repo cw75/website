@@ -134,6 +134,47 @@ The structural shell. Always uses `--surface-base` as background. Padding comes 
 
 ---
 
+## Breadcrumbs
+
+Use the same breadcrumb pattern on all content pages (blog, legal, etc.). Do not invent variants.
+
+**HTML structure:**
+
+```html
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/parent">Parent</a>
+  <span class="breadcrumb-sep">/</span>
+  <span>Current Section</span>
+</nav>
+```
+
+**CSS — copy verbatim:**
+
+```css
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: var(--sp-5);
+}
+.breadcrumb a {
+  color: var(--text-tertiary);
+  transition: color var(--duration-fast) var(--ease-default);
+}
+.breadcrumb a:hover { color: var(--text-secondary); }
+.breadcrumb-sep { color: var(--border-default); }
+```
+
+Rules:
+- Separator is always `/` via `.breadcrumb-sep`. Never `›`, `>`, or `—`.
+- Font is always `--font-mono` at `--text-xs`. Never sans-serif or a larger size.
+- The last item (current page/section) is always a plain `<span>`, never a link.
+
+---
+
 ## Token Migration Notes
 
 The `BACKWARD-COMPATIBILITY ALIASES` section in `tokens.css` maps old token names (`--bg`, `--text`, `--border`, etc.) to their canonical new equivalents (`--surface-base`, `--text-primary`, `--border-subtle`). Existing components continue to work unchanged. As components are refactored, migrate them to the new names and remove the corresponding alias. When all aliases are gone, delete that section entirely.

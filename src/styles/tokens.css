@@ -229,5 +229,14 @@
     --signal-red-bg:   rgba(224, 68, 85, 0.12);
 
     --nav-bg: rgba(11, 14, 28, 0.88);
+
+    /* Brand blue lightened for legibility on dark surfaces */
+    --brand-cta:      #6B9BFA;
+    --brand-cta-hover:#90B4FC;
+    --brand-cta-ring: rgba(107, 155, 250, 0.30);
+    --brand:          var(--brand-cta);
+    --brand-hover:    var(--brand-cta-hover);
+    --brand-subtle:   rgba(107, 155, 250, 0.10);
+    --brand-border:   rgba(107, 155, 250, 0.25);
   }
 }

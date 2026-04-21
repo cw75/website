@@ -3,25 +3,33 @@ import Section from '@/components/primitives/Section.astro';
 import Quote from '@/components/primitives/Quote.astro';
 import Stat from '@/components/primitives/Stat.astro';
 
-import { homepage } from '@/config/content';
+interface Props {
+  eyebrow: string;
+  heading: string;
+  stat: string;
+  statCaption: string;
+  quote: string;
+  quoteAuthor: string;
+  sources: string;
+}
 
-const { problem } = homepage;
+const { eyebrow, heading, stat, statCaption, quote, quoteAuthor, sources } = Astro.props;
 ---
 
 <Section
   number="02"
-  eyebrow="THE PROBLEM"
-  heading="Engineering teams spend half their time fighting fires."
+  eyebrow={eyebrow}
+  heading={heading}
   layout="split-60-40"
 >
-  <Quote slot="primary" attribution={problem.quoteAuthor}>
-    {problem.quote}
+  <Quote slot="primary" attribution={quoteAuthor}>
+    {quote}
   </Quote>
 
   <Stat
     slot="secondary"
-    value={problem.stat}
-    label={problem.statCaption}
-    sources={[problem.sources]}
+    value={stat}
+    label={statCaption}
+    sources={[sources]}
   />
 </Section>

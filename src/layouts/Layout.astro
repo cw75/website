@@ -1,12 +1,43 @@
 ---
 import { brand } from '@/config/brand';
 
-interface Props {
+interface SeoProps {
   title: string;
   description?: string;
+  noindex?: boolean;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogUrl?: string;
+  ogType?: string;
+  twitterCard?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
 }
 
-const { title, description = 'Advanced AI agents for SRE teams.' } = Astro.props;
+interface Props {
+  seo: SeoProps;
+}
+
+const { seo } = Astro.props;
+const siteUrl = `https://${brand.domain}`;
+const defaultDescription = 'Advanced AI agents for SRE teams.';
+
+const title       = seo.title;
+const description = seo.description ?? defaultDescription;
+const noindex     = seo.noindex ?? false;
+const canonical   = seo.canonical;
+const ogTitle       = seo.ogTitle       ?? title;
+const ogDescription = seo.ogDescription ?? description;
+const ogImage       = seo.ogImage;
+const ogUrl         = seo.ogUrl ?? seo.canonical ?? undefined;
+const ogType        = seo.ogType ?? 'website';
+const twitterCard        = seo.twitterCard        ?? 'summary_large_image';
+const twitterTitle       = seo.twitterTitle       ?? ogTitle;
+const twitterDescription = seo.twitterDescription ?? ogDescription;
+const twitterImage       = seo.twitterImage       ?? ogImage;
 ---
 
 <!doctype html>
@@ -14,12 +45,29 @@ const { title, description = 'Advanced AI agents for SRE teams.' } = Astro.props
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — {brand.name}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/logo-icon.png" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content={ogType} />
+    <meta property="og:site_name"   content={brand.name} />
+    <meta property="og:title"       content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    {ogUrl   && <meta property="og:url"   content={ogUrl} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card"        content={twitterCard} />
+    <meta name="twitter:title"       content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    {twitterImage && <meta name="twitter:image" content={twitterImage} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={brand.fonts.googleFontsUrl} rel="stylesheet" />
-    <title>{title} — {brand.name}</title>
   </head>
   <body>
     <slot />

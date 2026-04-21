@@ -11,7 +11,17 @@
       "mcp__Claude_in_Chrome__tabs_context_mcp",
       "Bash(curl -s \"https://runllm.com\")",
       "Bash(yarn add *)",
-      "WebFetch(domain:www.runllm.com)"
+      "WebFetch(domain:www.runllm.com)",
+      "Bash(identify /Users/vikram/Code/website/public/logos/motherduck.webp)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx|astro|css|js\\)$\")",
+      "Bash(grep -E \"\\\\.\\(ts|js\\)$\")",
+      "Bash(printenv SANITY_TEST_TOKEN)",
+      "Bash(pip3 install *)",
+      "Bash(SANITY_TOKEN=\"sk9RCwCKQeElUgtWBkrnMcelNj0cboNZKRZWYTMOabXHc74vxva3Smhg258pEvTdzzypab8ebEz7ihY6jXSmPAxokp8gHV8p7yWVkHsf7wMtg1J1xIkHopVYbNnv9zK6TrP39p2L5XBFxvZwvk1cshGFQNW3nOeLc0kE9bIyeJDc4UoZY9yb\" python3 scripts/migrate_blog.py)",
+      "Bash(python3 -m playwright install chromium)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('publishedAt:', d['publishedAt']\\); print\\('author_name:', d['author_name']\\); print\\('excerpt:', d['excerpt'][:100]\\); print\\('first 5 body blocks:'\\); [print\\(json.dumps\\(b, indent=2\\)\\) for b in d['body_blocks'][:5]]\")",
+      "Bash(sed -n '5,15p' /Users/vikram/Code/website/src/pages/contact.astro)",
+      "Bash(sed -n '53,62p' /Users/vikram/Code/website/src/pages/lp/linkedin.astro)"
     ]
   }
 }

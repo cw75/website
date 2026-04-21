@@ -1,14 +1,17 @@
 ---
-import { homepage } from '@/config/content';
+interface Props {
+  label: string;
+  items: Array<{ title: string; description: string }>;
+}
 
-const { why } = homepage;
+const { label, items } = Astro.props;
 ---
 
 <section class="why">
   <div class="container">
-    <span class="section-label">{why.label}</span>
+    <span class="section-label">{label}</span>
     <div class="why-grid">
-      {why.items.map(item => (
+      {items.map(item => (
         <div class="why-card">
           <div class="why-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -85,5 +88,11 @@ const { why } = homepage;
     font-size: var(--text-sm);
     color: var(--text-muted);
     line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

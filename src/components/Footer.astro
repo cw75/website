@@ -14,6 +14,7 @@ const year = new Date().getFullYear();
         </picture>
       </a>
       <p class="footer-tagline">{brand.tagline}</p>
+      <p class="footer-copy">© {year} {brand.name}. All rights reserved.</p>
     </div>
 
     <div class="footer-cols">
@@ -38,15 +39,12 @@ const year = new Date().getFullYear();
           </li>
         </ul>
       </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div class="container footer-bottom-inner">
-      <span class="footer-copy">© {year} {brand.name}. All rights reserved.</span>
-      <div class="footer-legal">
-        <a href="/privacy" class="footer-link">Privacy Policy</a>
-        <a href="/terms" class="footer-link">Terms of Service</a>
+      <div class="footer-col">
+        <span class="footer-col-label">Legal</span>
+        <ul>
+          <li><a href="/legal/privacy" class="footer-link">Privacy Policy</a></li>
+          <li><a href="/legal/terms" class="footer-link">Terms of Service</a></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -127,25 +125,32 @@ const year = new Date().getFullYear();
     color: var(--brand-hover);
   }
 
-  .footer-bottom {
-    border-top: 1px solid var(--border);
-    padding-block: var(--sp-5);
-  }
-
-  .footer-bottom-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-8);
-  }
-
   .footer-copy {
     font-size: var(--text-xs);
     color: var(--text-muted);
   }
 
-  .footer-legal {
-    display: flex;
-    gap: var(--sp-6);
+  @media (max-width: 768px) {
+    .footer-main {
+      flex-direction: column;
+      gap: var(--sp-10);
+      padding-block: var(--sp-10);
+    }
+
+    .footer-brand {
+      max-width: 100%;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-8);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-cols {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

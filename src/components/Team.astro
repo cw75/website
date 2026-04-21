@@ -1,16 +1,21 @@
 ---
-import { homepage } from '@/config/content';
+interface Props {
+  label: string;
+  body: string;
+  stats: Array<{ number: string; label: string }>;
+  pedigree: string[];
+}
 
-const { team } = homepage;
+const { label, body, stats, pedigree } = Astro.props;
 ---
 
 <section class="team">
   <div class="container">
-    <span class="section-label">{team.label}</span>
+    <span class="section-label">{label}</span>
     <div class="team-inner">
-      <p class="team-body">{team.body}</p>
+      <p class="team-body">{body}</p>
       <div class="team-stats">
-        {team.stats.map(stat => (
+        {stats.map(stat => (
           <div class="team-stat">
             <span class="stat-num">{stat.number}</span>
             <span class="stat-lbl">{stat.label}</span>
@@ -18,10 +23,10 @@ const { team } = homepage;
         ))}
       </div>
       <div class="team-pedigree">
-        {team.pedigree.map((org, i) => (
+        {pedigree.map((org, i) => (
           <>
             <span class="pedigree-item">{org}</span>
-            {i < team.pedigree.length - 1 && (
+            {i < pedigree.length - 1 && (
               <span class="pedigree-sep" aria-hidden="true">·</span>
             )}
           </>
@@ -95,5 +100,17 @@ const { team } = homepage;
     color: var(--border-hover);
     font-size: var(--text-lg);
     line-height: 1;
+  }
+
+  @media (max-width: 640px) {
+    .team-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-8);
+    }
+
+    .stat-num {
+      font-size: var(--text-2xl);
+    }
   }
 </style>

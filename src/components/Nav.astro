@@ -7,7 +7,7 @@ import { brand } from '@/config/brand';
     <a href="/" class="nav-logo" aria-label={brand.name}>
       <picture>
         <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
-        <img src="/logo-light.png" alt={brand.name} height="28" />
+        <img src="/logo-light.png" alt={brand.name} height="20" />
       </picture>
     </a>
 
@@ -21,11 +21,46 @@ import { brand } from '@/config/brand';
       </ul>
     </nav>
 
-    <a href={brand.cta.primary.href} class="btn btn-primary">
+    <a href={brand.cta.primary.href} class="btn btn-primary nav-cta">
+      {brand.cta.primary.label}
+    </a>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul class="mobile-links">
+      {brand.nav.map(item => (
+        <li>
+          <a href={item.href} class="mobile-link">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a href={brand.cta.primary.href} class="btn btn-primary mobile-cta">
       {brand.cta.primary.label}
     </a>
   </div>
 </header>
+
+<script>
+  const hamburger = document.querySelector<HTMLButtonElement>('.hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger?.addEventListener('click', () => {
+    const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!isOpen));
+    hamburger.classList.toggle('is-open', !isOpen);
+    if (isOpen) {
+      mobileMenu?.setAttribute('hidden', '');
+    } else {
+      mobileMenu?.removeAttribute('hidden');
+    }
+  });
+</script>
 
 <style>
   .nav {
@@ -46,7 +81,7 @@ import { brand } from '@/config/brand';
   }
 
   .nav-logo img {
-    height: 28px;
+    height: 20px;
     width: auto;
   }
 
@@ -71,5 +106,92 @@ import { brand } from '@/config/brand';
 
   .nav-link:hover {
     color: var(--text);
+  }
+
+  /* Hamburger button — hidden on desktop */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
+  }
+
+  .hamburger.is-open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .hamburger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.is-open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-6) var(--sp-6);
+    border-top: 1px solid var(--border);
+    background-color: var(--nav-bg);
+  }
+
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-link {
+    display: block;
+    padding: var(--sp-3) 0;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .mobile-link:hover {
+    color: var(--text);
+  }
+
+  .mobile-cta {
+    margin-top: var(--sp-2);
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    nav,
+    .nav-cta {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+    }
   }
 </style>

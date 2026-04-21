@@ -1,20 +1,42 @@
 /**
- * Homepage content — hardcoded now, migrates to Sanity CMS later.
+ * Homepage content — fallback defaults used when Sanity has no published document.
  * Each top-level key maps directly to a component in src/components/.
  */
 export const homepage = {
   hero: {
-    label: "AI SRE Platform",
-    headline: ["The AI SRE That", "Plays Offense."],
+    eyebrow: "01 — The AI SRE",
+    headline: "Stop reacting. Start preventing.",
     subheadline:
-      "Advanced AI agents trained on your product, infrastructure, and workflows to eliminate reactive work and shift your team to proactive discovery and prevention.",
+      "RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.",
+    secondaryLinkText: "See a sample investigation →",
+    metaBadge: "SOC 2 Type II",
+    hypotheses: [
+      {
+        id: "A",
+        name: "SchemaDrift",
+        confidence: "high" as const,
+        selected: true,
+        description:
+          '<code>JiraToolConfig</code> was updated without a migration — <code>GET /api/external-tools/{id}/config</code> ' +
+          'returns schema <code>2.1</code> but callers expect <code>1.4</code>, causing silent null failures on <code>auth_method</code>.',
+      },
+      {
+        id: "B",
+        name: "StaleCredentialCache",
+        confidence: "medium" as const,
+        description:
+          'The <code>external_tool_auth</code> TTL dropped from <code>3600s</code> to <code>300s</code> in <code>v2.3.1</code>, ' +
+          'so tokens may expire mid-request and produce the intermittent <code>401</code>s on <code>/api/external-tools/{id}/config</code>.',
+      },
+    ],
+    hypothesisCaption: "From a real investigation. Customer name redacted.",
   },
 
   problem: {
-    label: "STUCK ON DEFENSE",
+    eyebrow: "THE PROBLEM",
+    heading: "Engineering teams spend half their time fighting fires.",
     stat: "30–50%",
     statCaption: "of engineering time lost to reactive work",
-    body: "Engineering teams lose 30–50% of their time to reactive work that blocks them from shipping more features.",
     quote:
       "When incidents pile up, product development stops, and people burn out.",
     quoteAuthor: "Director of SRE, Enterprise CX Automation",
@@ -22,7 +44,8 @@ export const homepage = {
   },
 
   features: {
-    label: "SHIFT TO OFFENSE",
+    eyebrow: "THE APPROACH",
+    heading: "From reactive firefighting to proactive reliability.",
     items: [
       {
         title: "Prevent Incidents",

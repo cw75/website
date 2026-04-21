@@ -9,7 +9,7 @@ export const brand = {
   email: "sales@runllm.com",
 
   cta: {
-    primary: { label: "Book a Demo", href: "https://runllm.com/demo" },
+    primary: { label: "Book a Demo", href: "/contact" },
   },
 
   nav: [
@@ -25,7 +25,9 @@ export const brand = {
    * The CSS layer in Layout.astro reads these via inline style injection.
    */
   colors: {
-    brand: "#0A40FF",
+    brand:          "#0A40FF",
+    brandDark:      "#6B9BFA", /* lightened for legibility on dark surfaces */
+    brandDarkHover: "#90B4FC",
   },
 
   /**

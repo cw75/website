@@ -1,0 +1,571 @@
+---
+/**
+ * ContactForm — reusable lead-capture form.
+ *
+ * HubSpot integration: pass hubspotPortalId + hubspotFormId to submit
+ * directly to HubSpot's Forms API v3. Omit both to handle submission
+ * via the onSubmitCallback global or show the built-in success state.
+ */
+
+interface Props {
+  hubspotPortalId?: string;
+  hubspotFormId?: string;
+  /** Name of a globally-defined JS function to call on valid submission.
+   *  Receives a FormData-like plain object of field values.
+   *  Ignored when HubSpot props are provided. */
+  onSubmitCallback?: string;
+}
+
+const { hubspotPortalId, hubspotFormId, onSubmitCallback } = Astro.props;
+
+const BLOCKED_DOMAINS = [
+  'gmail.com', 'googlemail.com',
+  'yahoo.com', 'yahoo.co.uk', 'yahoo.fr', 'yahoo.de',
+  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr',
+  'outlook.com', 'live.com', 'msn.com',
+  'aol.com',
+  'icloud.com', 'me.com', 'mac.com',
+  'protonmail.com', 'proton.me',
+  'mail.com',
+  'yandex.com', 'yandex.ru',
+  'inbox.com', 'zoho.com',
+];
+
+const INCIDENTS_OPTIONS = [
+  { value: '',       label: 'select range…'         },
+  { value: '1-10',   label: '1–10 / month'           },
+  { value: '11-50',  label: '11–50 / month'          },
+  { value: '51-200', label: '51–200 / month'         },
+  { value: '201-500',label: '201–500 / month'        },
+  { value: '500+',   label: '500+ / month'           },
+];
+---
+
+<form
+  class="contact-form"
+  id="contact-form"
+  novalidate
+  aria-label="Contact RunLLM"
+>
+
+  <!-- ── File tab header ───────────────────────────────────────────── -->
+  <div class="form-tabbar" aria-hidden="true">
+    <div class="form-tab">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1"/>
+        <path d="M3 4h6M3 6h4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      inquiry.ts
+    </div>
+  </div>
+
+  <!-- ── Fields ────────────────────────────────────────────────────── -->
+  <div class="form-fields">
+
+    <!-- full_name -->
+    <div class="field-row">
+      <div class="field-meta">
+        <span class="field-linenum">01</span>
+        <label class="field-key" for="cf-name">full_name</label>
+        <span class="field-type">string</span>
+      </div>
+      <div class="field-control">
+        <input
+          class="field-input"
+          id="cf-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder="Jane Smith"
+          required
+        />
+      </div>
+      <p class="field-error" id="cf-name-error" role="alert" aria-live="polite"></p>
+    </div>
+
+    <!-- work_email -->
+    <div class="field-row">
+      <div class="field-meta">
+        <span class="field-linenum">02</span>
+        <label class="field-key" for="cf-email">work_email</label>
+        <span class="field-type">string</span>
+      </div>
+      <div class="field-control">
+        <input
+          class="field-input"
+          id="cf-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="jane@company.com"
+          required
+        />
+      </div>
+      <p class="field-error" id="cf-email-error" role="alert" aria-live="polite"></p>
+    </div>
+
+    <!-- incidents_per_month -->
+    <div class="field-row">
+      <div class="field-meta">
+        <span class="field-linenum">03</span>
+        <label class="field-key" for="cf-incidents">incidents_per_month</label>
+        <span class="field-type">enum</span>
+      </div>
+      <div class="field-control">
+        <div class="field-select-wrap">
+          <select
+            class="field-input field-select"
+            id="cf-incidents"
+            name="incidents_per_month"
+            required
+          >
+            {INCIDENTS_OPTIONS.map(opt => (
+              <option value={opt.value} disabled={opt.value === ''} selected={opt.value === ''}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <svg class="select-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <p class="field-error" id="cf-incidents-error" role="alert" aria-live="polite"></p>
+    </div>
+
+    <!-- use_case (optional) -->
+    <div class="field-row field-row--last">
+      <div class="field-meta">
+        <span class="field-linenum">04</span>
+        <label class="field-key" for="cf-usecase">use_case</label>
+        <span class="field-type field-type--optional">string?</span>
+      </div>
+      <div class="field-control">
+        <textarea
+          class="field-input field-textarea"
+          id="cf-usecase"
+          name="use_case"
+          rows="3"
+          placeholder="describe your environment and incident patterns…"
+        ></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Run bar ────────────────────────────────────────────────────── -->
+  <div class="form-runbar">
+    <button type="submit" class="run-btn" id="cf-submit">
+      <span class="run-sigil" aria-hidden="true">$</span>
+      <span class="run-cmd">submit</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── Success ────────────────────────────────────────────────────── -->
+  <div class="form-success" id="cf-success" aria-live="polite" hidden>
+    <div class="success-inner">
+      <p class="success-status">
+        <span class="success-exit" aria-hidden="true">exit 0</span>
+        <span class="success-check" aria-hidden="true">✓</span>
+      </p>
+      <p class="success-heading">We'll be in touch soon.</p>
+      <p class="success-sub">
+        Thanks for reaching out — someone from the RunLLM team will follow up within one business day.
+      </p>
+    </div>
+  </div>
+
+</form>
+
+<script define:vars={{ hubspotPortalId, hubspotFormId, onSubmitCallback, BLOCKED_DOMAINS }}>
+  const form    = document.getElementById('contact-form');
+  const success = document.getElementById('cf-success');
+  const submit  = document.getElementById('cf-submit');
+
+  const EMAIL_RE = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+
+  function fieldError(id, message) {
+    const el    = document.getElementById(id + '-error');
+    const input = document.getElementById(id);
+    if (!el || !input) return;
+    el.textContent = message;
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    input.closest('.field-row').classList.toggle('field-row--error', !!message);
+  }
+
+  function validate(data) {
+    let ok = true;
+
+    if (!data.name.trim()) {
+      fieldError('cf-name', 'required');
+      ok = false;
+    } else {
+      fieldError('cf-name', '');
+    }
+
+    const email = data.email.trim().toLowerCase();
+    if (!email) {
+      fieldError('cf-email', 'required');
+      ok = false;
+    } else if (!EMAIL_RE.test(email)) {
+      fieldError('cf-email', 'invalid email address');
+      ok = false;
+    } else {
+      const domain = email.split('@')[1];
+      if (BLOCKED_DOMAINS.includes(domain)) {
+        fieldError('cf-email', 'work email required');
+        ok = false;
+      } else {
+        fieldError('cf-email', '');
+      }
+    }
+
+    if (!data.incidents_per_month) {
+      fieldError('cf-incidents', 'required');
+      ok = false;
+    } else {
+      fieldError('cf-incidents', '');
+    }
+
+    return ok;
+  }
+
+  async function submitToHubspot(data) {
+    const url = `https://api.hsforms.com/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
+    const fields = Object.entries(data)
+      .filter(([, v]) => v)
+      .map(([name, value]) => ({ name, value }));
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields,
+        context: { pageUri: window.location.href, pageName: document.title },
+      }),
+    });
+
+    if (!res.ok) throw new Error(`HubSpot error ${res.status}`);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const fd   = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    if (!validate(data)) return;
+
+    const cmdSpan = submit.querySelector('.run-cmd');
+    submit.disabled = true;
+    cmdSpan.textContent = 'sending…';
+
+    try {
+      if (hubspotPortalId && hubspotFormId) {
+        await submitToHubspot(data);
+      } else if (onSubmitCallback && typeof window[onSubmitCallback] === 'function') {
+        await window[onSubmitCallback](data);
+      }
+
+      form.querySelector('.form-fields').style.display = 'none';
+      form.querySelector('.form-runbar').style.display = 'none';
+      success.hidden = false;
+    } catch (err) {
+      console.error('Form submission failed:', err);
+      submit.disabled = false;
+      cmdSpan.textContent = 'submit';
+
+      let errNote = form.querySelector('.form-submit-error');
+      if (!errNote) {
+        errNote = document.createElement('p');
+        errNote.className = 'form-submit-error';
+        form.querySelector('.form-runbar').after(errNote);
+      }
+      errNote.textContent = '! error — please retry or email us directly';
+    }
+  });
+
+  form.querySelectorAll('.field-input').forEach(input => {
+    input.addEventListener('input', () => fieldError(input.id, ''));
+  });
+</script>
+
+<style>
+  /* ── Outer shell ────────────────────────────────────────────────── */
+  .contact-form {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Tab bar ────────────────────────────────────────────────────── */
+  .form-tabbar {
+    display: flex;
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-default);
+    padding-inline: var(--sp-1);
+    padding-top: var(--sp-1);
+  }
+
+  .form-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-bottom: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    translate: 0 1px;
+  }
+
+  .form-tab svg {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+
+  /* ── Fields container ───────────────────────────────────────────── */
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Field row ──────────────────────────────────────────────────── */
+  .field-row {
+    padding: var(--sp-4) var(--sp-5);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    transition: background var(--duration-fast) var(--ease-default);
+  }
+
+  .field-row--last {
+    border-bottom: none;
+  }
+
+  .field-row:focus-within {
+    background: rgba(10, 64, 255, 0.02);
+  }
+
+  /* ── Field metadata line ────────────────────────────────────────── */
+  .field-meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+  }
+
+  .field-linenum {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    min-width: 1.5rem;
+    user-select: none;
+  }
+
+  .field-key {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .field-row:focus-within .field-key {
+    color: var(--text-primary);
+  }
+
+  .field-type {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-left: auto;
+  }
+
+  .field-type--optional {
+    font-style: italic;
+  }
+
+  /* ── Field control (input area) ─────────────────────────────────── */
+  .field-control {
+    padding-left: calc(1.5rem + var(--sp-3));
+  }
+
+  /* ── Inputs: underline only ─────────────────────────────────────── */
+  .field-input {
+    width: 100%;
+    padding: var(--sp-2) 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-default);
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .field-input::placeholder {
+    color: var(--text-tertiary);
+    font-style: italic;
+  }
+
+  .field-input:hover {
+    border-color: var(--border-hover);
+  }
+
+  .field-input:focus {
+    border-color: var(--brand-cta);
+  }
+
+  .field-row--error .field-input {
+    border-color: var(--signal-red-fg);
+  }
+
+  /* ── Select ─────────────────────────────────────────────────────── */
+  .field-select-wrap {
+    position: relative;
+  }
+
+  .field-select {
+    padding-right: var(--sp-6);
+    cursor: pointer;
+  }
+
+  .select-chevron {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    pointer-events: none;
+  }
+
+  /* ── Textarea ───────────────────────────────────────────────────── */
+  .field-textarea {
+    resize: vertical;
+    min-height: 5.5rem;
+  }
+
+  /* ── Errors ─────────────────────────────────────────────────────── */
+  .field-error {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--signal-red-fg);
+    padding-left: calc(1.5rem + var(--sp-3));
+    min-height: 1em;
+  }
+
+  .field-error:not(:empty)::before {
+    content: '! ';
+  }
+
+  /* ── Run bar ────────────────────────────────────────────────────── */
+  .form-runbar {
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-default);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .run-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-5);
+    background: var(--brand-cta);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-default),
+                opacity var(--duration-fast) var(--ease-default);
+  }
+
+  .run-btn:hover {
+    background: var(--brand-cta-hover);
+  }
+
+  .run-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .run-sigil {
+    color: rgba(255, 255, 255, 0.55);
+    user-select: none;
+  }
+
+  /* ── Success ────────────────────────────────────────────────────── */
+  .form-success[hidden] { display: none; }
+
+  .form-success {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-16) var(--sp-8);
+  }
+
+  .success-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    max-width: 36ch;
+  }
+
+  .success-status {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .success-exit {
+    color: var(--text-tertiary);
+  }
+
+  .success-check {
+    color: var(--signal-green-fg);
+  }
+
+  .success-heading {
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .success-sub {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  /* ── Submit-level error ─────────────────────────────────────────── */
+  .form-submit-error {
+    padding: var(--sp-3) var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--signal-red-fg);
+  }
+</style>

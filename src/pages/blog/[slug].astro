@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import Breadcrumb from '@/components/primitives/Breadcrumb.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { toHTML } from '@portabletext/to-html';
 
@@ -109,22 +110,17 @@ const metaTitle = post.seo?.metaTitle || post.title;
 const metaDescription = post.seo?.metaDescription || post.excerpt || '';
 ---
 
-<Layout title={metaTitle} description={metaDescription}>
+<Layout seo={{ title: metaTitle, description: metaDescription }}>
   <Nav />
   <main>
     <article>
       <!-- Post header -->
       <header class="post-header">
         <div class="post-header-inner container-narrow">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/blog">Blog</a>
-            {post.category && (
-              <>
-                <span class="breadcrumb-sep">/</span>
-                <span>{post.category.title}</span>
-              </>
-            )}
-          </nav>
+          <Breadcrumb items={[
+            { label: 'Blog', href: '/blog' },
+            ...(post.category ? [{ label: post.category.title }] : []),
+          ]} />
 
           <h1 class="post-title">{post.title}</h1>
 
@@ -253,29 +249,6 @@ const metaDescription = post.seo?.metaDescription || post.excerpt || '';
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-    margin-bottom: var(--sp-5);
-  }
-
-  .breadcrumb a {
-    color: var(--text-tertiary);
-    transition: color var(--duration-fast) var(--ease-default);
-  }
-
-  .breadcrumb a:hover {
-    color: var(--text-secondary);
-  }
-
-  .breadcrumb-sep {
-    color: var(--border-default);
-  }
-
   .post-category {
     display: inline-block;
     font-family: var(--font-mono);
@@ -316,6 +289,11 @@ const metaDescription = post.seo?.metaDescription || post.excerpt || '';
   .meta-line {
     display: flex;
     align-items: center;
+  }
+
+  .meta-sep {
+    margin-inline: var(--sp-1);
+    color: var(--border-default);
   }
 
   .meta-author {

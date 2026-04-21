@@ -1,0 +1,290 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Customers from '@/components/Customers.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import WhyRunLLM from '@/components/WhyRunLLM.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { sanityClient, urlFor } from '@/sanity/client';
+import { homepage } from '@/config/content';
+
+export async function getStaticPaths() {
+  const pages = await sanityClient.fetch<Array<{ slug: string }>>(
+    `*[_type == "landingPage" && defined(slug.current)]{ "slug": slug.current }`
+  );
+  return pages.map(({ slug }) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const page = await sanityClient.fetch(
+  `*[_type == "landingPage" && slug.current == $slug][0]`,
+  { slug }
+);
+
+if (!page) return Astro.redirect('/404');
+
+const customers = {
+  intro: page.customers?.intro ?? homepage.customers.intro,
+  logos: homepage.customers.logos,
+};
+const why       = page.why?.items?.length ? page.why : homepage.why;
+const ctaBanner = page.ctaBanner?.headline ? page.ctaBanner : homepage.ctaBanner;
+
+const seoTitle       = page.seo?.title       ?? page.hero?.headline ?? 'RunLLM';
+const seoDescription = page.seo?.description ?? page.hero?.subheadline ?? '';
+const seoOgImage     = page.seo?.ogImage ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url() : undefined;
+---
+
+<Layout seo={{ title: seoTitle, description: seoDescription, noindex: true, ogImage: seoOgImage }}>
+  <Nav />
+  <main>
+
+    <!-- ① H1 + Contact Form ─────────────────────────────────────────── -->
+    <section class="lp-hero">
+      <div class="container lp-hero-inner">
+        <div class="lp-hero-copy">
+          {page.hero?.eyebrow && <span class="section-label">{page.hero.eyebrow}</span>}
+          <h1 class="lp-headline">{page.hero?.headline}</h1>
+          {page.hero?.subheadline && <p class="lp-subheadline">{page.hero.subheadline}</p>}
+        </div>
+        <div class="lp-hero-form">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+
+    <!-- ② Customer logos ────────────────────────────────────────────── -->
+    <Customers {...customers} />
+
+    <!-- ③ Page-specific content ─────────────────────────────────────── -->
+    {page.content && (
+      <section class="lp-content">
+        <div class="container">
+          {page.content.eyebrow && <span class="section-label">{page.content.eyebrow}</span>}
+          {page.content.heading && <h2 class="lp-content-heading">{page.content.heading}</h2>}
+          {page.content.body    && <p  class="lp-content-body">{page.content.body}</p>}
+          {page.content.items?.length > 0 && (
+            <ol class="lp-items">
+              {page.content.items.map((item: { title: string; description?: string }) => (
+                <li class="lp-item">
+                  <strong class="lp-item-title">{item.title}</strong>
+                  {item.description && <span class="lp-item-desc">{item.description}</span>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- ④ Quote / Metric ────────────────────────────────────────────── -->
+    {page.proof && (page.proof.quote || page.proof.stat) && (
+      <section class="lp-proof">
+        <div class="container lp-proof-inner">
+          {page.proof.stat && (
+            <div class="lp-stat">
+              <span class="lp-stat-number">{page.proof.stat}</span>
+              {page.proof.statCaption && (
+                <span class="lp-stat-caption">{page.proof.statCaption}</span>
+              )}
+            </div>
+          )}
+          {page.proof.quote && (
+            <blockquote class="lp-quote">
+              <p class="lp-quote-text">"{page.proof.quote}"</p>
+              {page.proof.quoteAuthor && (
+                <cite class="lp-quote-author">— {page.proof.quoteAuthor}</cite>
+              )}
+            </blockquote>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- ⑤ CTA ──────────────────────────────────────────────────────── -->
+    <CtaBanner {...ctaBanner} />
+
+    <!-- ⑥ Why RunLLM ───────────────────────────────────────────────── -->
+    <WhyRunLLM {...why} />
+
+    <!-- ⑦ CTA ──────────────────────────────────────────────────────── -->
+    <CtaBanner {...ctaBanner} />
+
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────────────────── */
+  .lp-hero {
+    padding-block: var(--sp-24) var(--sp-16);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+    align-items: center;
+  }
+
+  .lp-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .lp-headline {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .lp-subheadline {
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 48ch;
+  }
+
+  /* ── Page-specific content ────────────────────────────────────────── */
+  .lp-content {
+    padding-block: var(--sp-24);
+  }
+
+  .lp-content-heading {
+    margin-top: var(--sp-4);
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text);
+    max-width: 40ch;
+  }
+
+  .lp-content-body {
+    margin-top: var(--sp-6);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 64ch;
+  }
+
+  .lp-items {
+    margin-top: var(--sp-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    counter-reset: lp-counter;
+    list-style: none;
+  }
+
+  .lp-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding-left: var(--sp-10);
+    position: relative;
+    counter-increment: lp-counter;
+  }
+
+  .lp-item::before {
+    content: counter(lp-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  .lp-item-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .lp-item-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* ── Proof (quote / metric) ───────────────────────────────────────── */
+  .lp-proof {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--sp-24);
+  }
+
+  .lp-proof-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-16);
+  }
+
+  .lp-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .lp-stat-number {
+    font-size: clamp(var(--text-4xl), 5vw, var(--text-6xl));
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--brand);
+  }
+
+  .lp-stat-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    max-width: 18ch;
+  }
+
+  .lp-quote {
+    border-left: 3px solid var(--border-hover);
+    padding-left: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .lp-quote-text {
+    font-size: var(--text-xl);
+    line-height: 1.55;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .lp-quote-author {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-style: normal;
+  }
+
+  /* ── Responsive ───────────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .lp-hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-proof-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-10);
+    }
+  }
+</style>

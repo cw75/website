@@ -9,21 +9,41 @@ import Customers from '@/components/Customers.astro';
 import Team from '@/components/Team.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Footer from '@/components/Footer.astro';
+import { sanityClient, urlFor } from '@/sanity/client';
+import { homepage } from '@/config/content';
+
+const cms = await sanityClient.fetch(
+  `*[_type == "homePage" && _id == $id][0]`,
+  { id: 'singleton-homePage' }
+);
+
+const hero      = cms?.hero      ?? homepage.hero;
+const customers = {
+  intro: cms?.customers?.intro ?? homepage.customers.intro,
+  logos: homepage.customers.logos,
+};
+const problem   = cms?.problem   ?? homepage.problem;
+const features  = cms?.features  ?? homepage.features;
+const why       = cms?.why       ?? homepage.why;
+const team      = cms?.team      ?? homepage.team;
+const ctaBanner = cms?.ctaBanner ?? homepage.ctaBanner;
+
+const seoTitle       = cms?.seo?.title       ?? 'RunLLM — The AI SRE That Plays Offense';
+const seoDescription = cms?.seo?.description ?? homepage.hero.subheadline;
+const seoOgImage     = cms?.seo?.ogImage ? urlFor(cms.seo.ogImage).width(1200).height(630).fit('crop').url() : undefined;
+const canonical      = Astro.url.href;
 ---
 
-<Layout
-  title="Home"
-  description="Advanced AI agents trained on your product, infrastructure, and workflows to eliminate reactive work and shift your team to proactive discovery and prevention."
->
+<Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
   <Nav />
   <main>
-    <Hero />
-    <Customers />
-    <Problem />
-    <Features />
-    <WhyRunLLM />
-    <Team />
-    <CtaBanner />
+    <Hero {...hero} />
+    <Customers {...customers} />
+    <Problem {...problem} />
+    <Features {...features} />
+    <WhyRunLLM {...why} />
+    <Team {...team} />
+    <CtaBanner {...ctaBanner} />
   </main>
   <Footer />
 </Layout>

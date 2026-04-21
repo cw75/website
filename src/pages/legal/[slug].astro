@@ -1,0 +1,246 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Breadcrumb from '@/components/primitives/Breadcrumb.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map(doc => ({
+    params: { slug: doc.id.replace(/\.mdx?$/, '') },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout seo={{ title: doc.data.title, description: doc.data.description }}>
+  <Nav />
+
+  <main class="legal-page">
+    <div class="legal-container">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Legal' }]} />
+
+      <header class="legal-header">
+        <h1 class="legal-title">{doc.data.title}</h1>
+        {(doc.data.effectiveDate || doc.data.lastUpdated) && (
+          <dl class="legal-meta">
+            {doc.data.effectiveDate && (
+              <>
+                <dt>Effective date</dt>
+                <dd>{fmt(doc.data.effectiveDate)}</dd>
+              </>
+            )}
+            {doc.data.lastUpdated && (
+              <>
+                <dt>Last updated</dt>
+                <dd>{fmt(doc.data.lastUpdated)}</dd>
+              </>
+            )}
+          </dl>
+        )}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .legal-page {
+    padding-block: var(--sp-16);
+  }
+
+  .legal-container {
+    width: 100%;
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--sp-8);
+  }
+
+  /* ── Header ─────────────────────────────────────────────────────── */
+  .legal-header {
+    margin-bottom: var(--sp-12);
+    padding-bottom: var(--sp-8);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .legal-title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-4);
+  }
+
+  .legal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-6);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .legal-meta dt { font-weight: 500; }
+  .legal-meta dt::after { content: ':'; }
+  .legal-meta dd { color: var(--text-tertiary); }
+
+  /* ── Prose ──────────────────────────────────────────────────────── */
+  .prose {
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    line-height: 1.75;
+  }
+
+  .prose :global(h2) {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: var(--sp-12);
+    margin-bottom: var(--sp-4);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .prose :global(h3) {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: var(--sp-8);
+    margin-bottom: var(--sp-3);
+  }
+
+  .prose :global(h4) {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: var(--sp-6);
+    margin-bottom: var(--sp-2);
+  }
+
+  .prose :global(p) {
+    margin-bottom: var(--sp-5);
+    color: var(--text-secondary);
+  }
+
+  .prose :global(a) {
+    color: var(--brand-cta);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .prose :global(a:hover) { color: var(--brand-cta-hover); }
+
+  .prose :global(strong) { font-weight: 600; color: var(--text-primary); }
+  .prose :global(em) { font-style: italic; }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: var(--sp-5);
+    padding-left: var(--sp-6);
+    color: var(--text-secondary);
+  }
+
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+
+  .prose :global(li) {
+    margin-bottom: var(--sp-2);
+    line-height: 1.7;
+  }
+
+  .prose :global(li > ul),
+  .prose :global(li > ol) {
+    margin-top: var(--sp-2);
+    margin-bottom: 0;
+  }
+
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--border-default);
+    padding-left: var(--sp-5);
+    margin-block: var(--sp-6);
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+  }
+
+  .prose :global(pre) {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    overflow-x: auto;
+    margin-block: var(--sp-6);
+  }
+
+  .prose :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .prose :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin-block: var(--sp-10);
+  }
+
+  /* ── Tables ─────────────────────────────────────────────────────── */
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    margin-block: var(--sp-6);
+    overflow-x: auto;
+    display: block;
+  }
+
+  .prose :global(thead) {
+    background: var(--surface-raised);
+    border-bottom: 2px solid var(--border-default);
+  }
+
+  .prose :global(th) {
+    padding: var(--sp-3) var(--sp-4);
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .prose :global(td) {
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  .prose :global(tbody tr:last-child td) { border-bottom: none; }
+
+  .prose :global(tbody tr:hover td) {
+    background: var(--surface-raised);
+  }
+</style>

@@ -3,25 +3,17 @@ import { brand } from '@/config/brand';
 import HypothesisBlock from './primitives/HypothesisBlock.astro';
 import type { Hypothesis } from './primitives/HypothesisBlock.astro';
 
-const hypotheses: Hypothesis[] = [
-  {
-    id: 'A',
-    name: 'SchemaDrift',
-    confidence: 'high',
-    selected: true,
-    description:
-      '<code>JiraToolConfig</code> was updated without a migration — <code>GET /api/external-tools/{id}/config</code> ' +
-      'returns schema <code>2.1</code> but callers expect <code>1.4</code>, causing silent null failures on <code>auth_method</code>.',
-  },
-  {
-    id: 'B',
-    name: 'StaleCredentialCache',
-    confidence: 'medium',
-    description:
-      'The <code>external_tool_auth</code> TTL dropped from <code>3600s</code> to <code>300s</code> in <code>v2.3.1</code>, ' +
-      'so tokens may expire mid-request and produce the intermittent <code>401</code>s on <code>/api/external-tools/{id}/config</code>.',
-  },
-];
+interface Props {
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  secondaryLinkText: string;
+  metaBadge: string;
+  hypotheses: Hypothesis[];
+  hypothesisCaption: string;
+}
+
+const { eyebrow, headline, subheadline, secondaryLinkText, metaBadge, hypotheses, hypothesisCaption } = Astro.props;
 ---
 
 <section class="hero">
@@ -29,16 +21,11 @@ const hypotheses: Hypothesis[] = [
 
     <!-- ── Left column: messaging ─────────────────────────────────── -->
     <div class="hero-left">
-      <span class="hero-eyebrow">01 — The AI SRE</span>
+      <span class="hero-eyebrow">{eyebrow}</span>
 
-      <h1 class="hero-headline">
-        Stop reacting.<br />
-        Start preventing.
-      </h1>
+      <h1 class="hero-headline">{headline}</h1>
 
-      <p class="hero-sub">
-        RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.
-      </p>
+      <p class="hero-sub">{subheadline}</p>
 
       <div class="hero-actions">
         <a href={brand.cta.primary.href} class="btn btn-primary btn-lg">
@@ -48,17 +35,17 @@ const hypotheses: Hypothesis[] = [
                   stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#sample" class="hero-text-link">See a sample investigation →</a>
+        <a href="#sample" class="hero-text-link">{secondaryLinkText}</a>
       </div>
 
-      <p class="hero-meta">SOC 2 Type II</p>
+      <p class="hero-meta">{metaBadge}</p>
     </div>
 
     <!-- ── Right column: product artifact ────────────────────────── -->
     <div class="hero-right">
       <HypothesisBlock
         hypotheses={hypotheses}
-        caption="From a real investigation. Customer name redacted."
+        caption={hypothesisCaption}
       />
     </div>
 
@@ -68,8 +55,19 @@ const hypotheses: Hypothesis[] = [
 <style>
   .hero {
     padding-block: var(--sp-20);
-    background: var(--surface-base);
+    background:
+      linear-gradient(to top right, rgba(10, 64, 255, 0.07) 0%, transparent 65%),
+      var(--surface-base);
     border-bottom: 1px solid var(--border-subtle);
+    overflow-x: hidden;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hero {
+      background:
+        linear-gradient(to top right, rgba(107, 155, 250, 0.09) 0%, transparent 65%),
+        var(--surface-base);
+    }
   }
 
   /* ── 60 / 40 split grid ─────────────────────────────────────────── */
@@ -148,16 +146,46 @@ const hypotheses: Hypothesis[] = [
   /* ── Mobile: stack, artifact below text ─────────────────────────── */
   @media (max-width: 768px) {
     .hero {
-      padding-block: var(--sp-16);
+      padding-block: var(--sp-12);
     }
 
     .hero-inner {
       grid-template-columns: 1fr;
-      gap: var(--sp-10);
+      gap: var(--sp-8);
+    }
+
+    .hero-left,
+    .hero-right {
+      min-width: 0;
+    }
+
+    .hero-left {
+      gap: var(--sp-4);
     }
 
     .hero-headline {
       font-size: var(--text-3xl);
+    }
+
+    .hero-sub {
+      max-width: 100%;
+      font-size: var(--text-base);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-3);
+      width: 100%;
+    }
+
+    .hero-actions .btn {
+      justify-content: center;
+    }
+
+    .hero-text-link {
+      align-self: center;
+      width: auto;
     }
   }
 </style>

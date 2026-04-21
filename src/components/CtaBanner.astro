@@ -1,15 +1,19 @@
 ---
 import { brand } from '@/config/brand';
-import { homepage } from '@/config/content';
 
-const { ctaBanner } = homepage;
+interface Props {
+  headline: string;
+  subheadline: string;
+}
+
+const { headline, subheadline } = Astro.props;
 ---
 
 <section class="cta-banner">
   <div class="cta-bg" aria-hidden="true"></div>
   <div class="container cta-inner">
-    <h2 class="cta-headline">{ctaBanner.headline}</h2>
-    <p class="cta-sub">{ctaBanner.subheadline}</p>
+    <h2 class="cta-headline">{headline}</h2>
+    <p class="cta-sub">{subheadline}</p>
     <a href={brand.cta.primary.href} class="btn btn-cta">
       {brand.cta.primary.label}
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -85,5 +89,22 @@ const { ctaBanner } = homepage;
 
   .btn-cta:hover {
     background: rgba(255, 255, 255, 0.88);
+  }
+
+  @media (max-width: 640px) {
+    .cta-headline {
+      font-size: var(--text-2xl);
+    }
+
+    .cta-sub {
+      max-width: 32ch;
+      font-size: var(--text-base);
+    }
+
+    .btn-cta {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>

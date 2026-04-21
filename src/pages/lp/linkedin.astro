@@ -1,0 +1,265 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Customers from '@/components/Customers.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import WhyRunLLM from '@/components/WhyRunLLM.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { homepage } from '@/config/content';
+
+const hero = {
+  eyebrow: 'New Feature: Log & Telemetry Analysis!',
+  headline: 'The AI SRE you want by your side at 3 a.m.',
+  subheadline:
+    'RunLLM is an always-on AI SRE that integrates with your stack, investigates alerts, and gets your team to root cause in minutes — not hours.',
+};
+
+const customers = {
+  intro: homepage.customers.intro,
+  logos: homepage.customers.logos,
+};
+
+const content = {
+  heading: 'Observability tells you something broke. RunLLM tells you why.',
+  body: "Your team already has Datadog, Grafana, PagerDuty. Those tools are excellent at collecting signals and firing alerts. The bottleneck isn't data — it's the manual work of correlating it, forming hypotheses, and deciding what to do next. RunLLM sits across your entire stack and does that reasoning work automatically. Every investigation is evidence-linked, steerable by your engineers, and learns from every incident to get better over time.",
+  items: [
+    {
+      title: 'Faster incident resolution',
+      description:
+        'Correlates logs, metrics, deploys, and tickets into a clear causal timeline. Evidence-backed root cause in minutes, not hours.',
+    },
+    {
+      title: 'Less alert noise and burnout',
+      description:
+        'Groups correlated alerts, suppresses false positives, and answers engineering questions that interrupt teams.',
+    },
+    {
+      title: 'Fewer repeat incidents',
+      description:
+        'Detects anomalies before alerts trigger and identifies recurring patterns for prevention focus.',
+    },
+  ],
+};
+
+const proof = {
+  quote:
+    'Our observability tools are great at alerting, not at helping us figure out what actually happened.',
+  quoteAuthor: 'Director of SRE, Enterprise Software Company',
+};
+
+const ctaBanner = homepage.ctaBanner;
+const why       = homepage.why;
+---
+
+<Layout seo={{
+  title: 'The AI SRE you want by your side at 3 a.m.',
+  description: hero.subheadline,
+  noindex: true,
+}}>
+  <Nav />
+  <main>
+
+    <!-- ① H1 + Contact Form ─────────────────────────────────────────── -->
+    <section class="lp-hero">
+      <div class="container lp-hero-inner">
+        <div class="lp-hero-copy">
+          <span class="section-label">{hero.eyebrow}</span>
+          <h1 class="lp-headline">{hero.headline}</h1>
+          <p class="lp-subheadline">{hero.subheadline}</p>
+        </div>
+        <div class="lp-hero-form">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+
+    <!-- ② Customer logos ────────────────────────────────────────────── -->
+    <Customers {...customers} />
+
+    <!-- ③ Page-specific content ─────────────────────────────────────── -->
+    <section class="lp-content">
+      <div class="container">
+        <h2 class="lp-content-heading">{content.heading}</h2>
+        <p class="lp-content-body">{content.body}</p>
+        <ol class="lp-items">
+          {content.items.map(item => (
+            <li class="lp-item">
+              <strong class="lp-item-title">{item.title}</strong>
+              <span class="lp-item-desc">{item.description}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ④ Quote ─────────────────────────────────────────────────────── -->
+    <section class="lp-proof">
+      <div class="container lp-proof-inner">
+        <blockquote class="lp-quote">
+          <p class="lp-quote-text">"{proof.quote}"</p>
+          <cite class="lp-quote-author">— {proof.quoteAuthor}</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ⑤ CTA ──────────────────────────────────────────────────────── -->
+    <CtaBanner {...ctaBanner} />
+
+    <!-- ⑥ Why RunLLM ───────────────────────────────────────────────── -->
+    <WhyRunLLM {...why} />
+
+    <!-- ⑦ CTA ──────────────────────────────────────────────────────── -->
+    <CtaBanner {...ctaBanner} />
+
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────────────────── */
+  .lp-hero {
+    padding-block: var(--sp-24) var(--sp-16);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+    align-items: center;
+  }
+
+  .lp-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .lp-headline {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .lp-subheadline {
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 48ch;
+  }
+
+  /* ── Page-specific content ────────────────────────────────────────── */
+  .lp-content {
+    padding-block: var(--sp-24);
+  }
+
+  .lp-content-heading {
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text);
+    max-width: 40ch;
+  }
+
+  .lp-content-body {
+    margin-top: var(--sp-6);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 64ch;
+  }
+
+  .lp-items {
+    margin-top: var(--sp-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    counter-reset: lp-counter;
+    list-style: none;
+  }
+
+  .lp-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding-left: var(--sp-10);
+    position: relative;
+    counter-increment: lp-counter;
+  }
+
+  .lp-item::before {
+    content: counter(lp-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  .lp-item-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .lp-item-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* ── Proof ────────────────────────────────────────────────────────── */
+  .lp-proof {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--sp-24);
+  }
+
+  .lp-proof-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-16);
+  }
+
+  .lp-quote {
+    border-left: 3px solid var(--border-hover);
+    padding-left: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .lp-quote-text {
+    font-size: var(--text-xl);
+    line-height: 1.55;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .lp-quote-author {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-style: normal;
+  }
+
+  /* ── Responsive ───────────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .lp-hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-proof-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

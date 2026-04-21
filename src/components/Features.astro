@@ -2,16 +2,20 @@
 import Section from '@/components/primitives/Section.astro';
 import NumberedList from '@/components/primitives/NumberedList.astro';
 
-import { homepage } from '@/config/content';
+interface Props {
+  eyebrow: string;
+  heading: string;
+  items: Array<{ title: string; description: string }>;
+}
 
-const { features } = homepage;
+const { eyebrow, heading, items } = Astro.props;
 ---
 
 <Section
   number="03"
-  eyebrow="THE APPROACH"
-  heading="From reactive firefighting to proactive reliability."
+  eyebrow={eyebrow}
+  heading={heading}
   layout="full"
 >
-  <NumberedList items={features.items} />
+  <NumberedList items={items} />
 </Section>

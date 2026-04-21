@@ -1,22 +1,32 @@
 ---
-import { homepage } from '@/config/content';
+interface Props {
+  intro: string;
+  logos: Array<{ name: string; file: string }>;
+}
 
-const { customers } = homepage;
+const { intro, logos } = Astro.props;
+const mid  = Math.ceil(logos.length / 2);
+const row1 = logos.slice(0, mid);
+const row2 = logos.slice(mid);
 ---
 
 <section class="customers">
   <div class="container">
-    <p class="customers-intro">{customers.intro}</p>
-    <div class="logo-strip">
-      {customers.logos.map(logo => (
-        <div class="logo-item">
-          <img
-            src={logo.file}
-            alt={logo.name}
-            class="logo-img"
-            loading="eager"
-            decoding="async"
-          />
+    <p class="customers-intro">{intro}</p>
+    <div class="logo-grid">
+      {[row1, row2].map(row => (
+        <div class="logo-row">
+          {row.map(logo => (
+            <div class="logo-item" data-logo={logo.name.toLowerCase().replace(/\s+/g, '-')}>
+              <img
+                src={logo.file}
+                alt={logo.name}
+                class="logo-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -41,25 +51,45 @@ const { customers } = homepage;
     margin-bottom: var(--sp-8);
   }
 
-  .logo-strip {
+  .logo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-8);
+  }
+
+  .logo-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--sp-8) var(--sp-12);
+    justify-content: space-between;
+    gap: var(--sp-6);
   }
 
   .logo-item {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 24px;
+    width: 110px;
+    height: 26px;
+  }
+
+  @media (max-width: 640px) {
+    .logo-row {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--sp-6) var(--sp-8);
+    }
+
+    .logo-item {
+      width: 72px;
+      height: 16px;
+    }
   }
 
   .logo-img {
-    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     width: auto;
-    max-width: 120px;
+    height: auto;
     object-fit: contain;
     /* All logos are white-on-transparent — invert to dark for light mode */
     filter: brightness(0);
@@ -69,6 +99,11 @@ const { customers } = homepage;
 
   .logo-item:hover .logo-img {
     opacity: 0.85;
+  }
+
+  /* MotherDuck's webp has large transparent padding — scale up the content */
+  .logo-item[data-logo="motherduck"] .logo-img {
+    transform: scale(2.25);
   }
 
   @media (prefers-color-scheme: dark) {
