@@ -16,6 +16,8 @@ const dataAttributes = { 'data-translations': JSON.stringify(pagefindTranslation
 if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash'] = '';
 ---
 
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+
 <site-search class={Astro.props.class} {...dataAttributes}>
   <button
     data-open-modal
@@ -51,110 +53,148 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 </site-search>
 
 <script is:inline>
-  (() => {
-    const openBtn = document.querySelector('button[data-open-modal]');
-    const shortcut = openBtn?.querySelector('kbd');
-    if (!openBtn || !(shortcut instanceof HTMLElement)) return;
-    const platformKey = shortcut.querySelector('kbd');
-    if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
-      platformKey.textContent = '⌘';
-      openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+  (function () {
+    var pagefindConfig = {
+      ranking: {
+        pageLength: 0.1,
+        termFrequency: 0.1,
+        termSaturation: 2,
+        termSimilarity: 9,
+      },
+    };
+
+    function loadPagefindUI() {
+      if (window.PagefindUI) return Promise.resolve();
+      if (window.__runllmPagefindUILoading) return window.__runllmPagefindUILoading;
+
+      window.__runllmPagefindUILoading = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = '/pagefind/pagefind-ui.js';
+        script.async = true;
+        script.onload = function () { resolve(); };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+
+      return window.__runllmPagefindUILoading;
     }
-    shortcut.style.display = '';
-  })();
-</script>
 
-<script>
-  import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
+    function stripTrailingSlash(path) {
+      return path.replace(/(.)\/(#.*)?$/, '$1$2');
+    }
 
-  class SiteSearch extends HTMLElement {
-    constructor() {
-      super();
+    function initSearch(root) {
+      var openBtn = root.querySelector('button[data-open-modal]');
+      var closeBtn = root.querySelector('button[data-close-modal]');
+      var dialog = root.querySelector('dialog');
+      var dialogFrame = root.querySelector('.dialog-frame');
+      var shortcut = openBtn && openBtn.querySelector('kbd');
+      var translations = {};
+      var shouldStrip = root.dataset.stripTrailingSlash !== undefined;
 
-      const openBtn = this.querySelector('button[data-open-modal]');
-      const closeBtn = this.querySelector('button[data-close-modal]');
-      const dialog = this.querySelector('dialog');
-      const dialogFrame = this.querySelector('.dialog-frame');
       if (!openBtn || !closeBtn || !dialog || !dialogFrame) return;
+      if (root.dataset.searchReady === 'true') return;
+      root.dataset.searchReady = 'true';
 
-      const closeModal = () => dialog.close();
-      const onClick = (event) => {
-        const isLink = 'href' in (event.target || {});
+      if (shortcut instanceof HTMLElement) {
+        var platformKey = shortcut.querySelector('kbd');
+        if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+          platformKey.textContent = '⌘';
+          openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+        }
+        shortcut.style.display = '';
+      }
+
+      try {
+        translations = JSON.parse(root.dataset.translations || '{}');
+      } catch (error) {
+        translations = {};
+      }
+
+      function formatURL(path) {
+        return shouldStrip ? stripTrailingSlash(path) : path;
+      }
+
+      function closeModal() {
+        dialog.close();
+      }
+
+      function onClick(event) {
+        var isLink = 'href' in (event.target || {});
         if (
           isLink ||
           (document.body.contains(event.target) && !dialogFrame.contains(event.target))
         ) {
           closeModal();
         }
-      };
+      }
 
-      const openModal = (event) => {
+      function ensurePagefind() {
+        if (root.dataset.pagefindReady === 'true') return;
+        root.dataset.pagefindReady = 'true';
+
+        loadPagefindUI().then(function () {
+          window.PagefindUI && new window.PagefindUI(Object.assign({}, pagefindConfig, {
+            element: '#starlight__search',
+            baseUrl: '/',
+            bundlePath: '/pagefind/',
+            showImages: false,
+            translations: translations,
+            showSubResults: true,
+            processResult: function (result) {
+              result.url = formatURL(result.url);
+              result.sub_results = result.sub_results.map(function (subResult) {
+                subResult.url = formatURL(subResult.url);
+                return subResult;
+              });
+            },
+          }));
+        });
+      }
+
+      function openModal(event) {
         dialog.showModal();
         document.body.toggleAttribute('data-search-modal-open', true);
-        this.querySelector('input')?.focus();
-        event?.stopPropagation();
+        ensurePagefind();
+        setTimeout(function () {
+          var input = root.querySelector('input');
+          if (input) input.focus();
+        }, 0);
+        if (event) event.stopPropagation();
         window.addEventListener('click', onClick);
-      };
+      }
 
       openBtn.addEventListener('click', openModal);
       openBtn.disabled = false;
       closeBtn.addEventListener('click', closeModal);
 
-      dialog.addEventListener('close', () => {
+      dialog.addEventListener('close', function () {
         document.body.toggleAttribute('data-search-modal-open', false);
         window.removeEventListener('click', onClick);
       });
 
-      window.addEventListener('keydown', (event) => {
+      window.addEventListener('keydown', function (event) {
         if ((event.metaKey === true || event.ctrlKey === true) && event.key === 'k') {
           dialog.open ? closeModal() : openModal();
           event.preventDefault();
         }
       });
-
-      let translations = {};
-      try {
-        translations = JSON.parse(this.dataset.translations || '{}');
-      } catch {}
-
-      const shouldStrip = this.dataset.stripTrailingSlash !== undefined;
-      const stripTrailingSlash = (path) => path.replace(/(.)\/(#.*)?$/, '$1$2');
-      const formatURL = shouldStrip ? stripTrailingSlash : (path) => path;
-
-      window.addEventListener('DOMContentLoaded', () => {
-        if (import.meta.env.DEV) return;
-        const onIdle = window.requestIdleCallback || ((callback) => setTimeout(callback, 1));
-        onIdle(async () => {
-          const { PagefindUI } = await import('@pagefind/default-ui');
-          new PagefindUI({
-            ...pagefindUserConfig,
-            element: '#starlight__search',
-            baseUrl: import.meta.env.BASE_URL,
-            bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
-            showImages: false,
-            translations,
-            showSubResults: true,
-            processResult: (result) => {
-              result.url = formatURL(result.url);
-              result.sub_results = result.sub_results.map((subResult) => {
-                subResult.url = formatURL(subResult.url);
-                return subResult;
-              });
-            },
-          });
-        });
-      });
     }
-  }
 
-  if (!customElements.get('site-search')) {
-    customElements.define('site-search', SiteSearch);
-  }
+    function initAllSearches() {
+      var searches = document.querySelectorAll('site-search');
+      for (var i = 0; i < searches.length; i += 1) initSearch(searches[i]);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAllSearches);
+    } else {
+      initAllSearches();
+    }
+  })();
 </script>
 
 <style>
-  @import url('@pagefind/default-ui/css/ui.css');
-
   @layer starlight.core {
     site-search {
       display: contents;
