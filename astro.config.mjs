@@ -8,6 +8,14 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
   adapter: vercel(),
+  vite: {
+    esbuild: {
+      supported: {
+        'optional-chain': false,
+        'nullish-coalescing': false,
+      },
+    },
+  },
   integrations: [
     sanity({
       projectId: 'b3uvbvvc',
