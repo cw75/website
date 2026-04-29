@@ -29,6 +29,7 @@ export default defineConfig({
       ],
       components: {
         Header: './src/components/docs/Header.astro',
+        Search: './src/components/docs/Search.astro',
         Footer: './src/components/docs/Footer.astro',
         PageTitle: './src/components/docs/PageTitle.astro',
       },
