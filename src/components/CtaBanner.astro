@@ -4,104 +4,263 @@ import { brand } from '@/config/brand';
 interface Props {
   headline: string;
   subheadline: string;
+  eyebrow?: string;
+  approachLabel?: string;
+  approachSteps?: Array<{
+    number?: string;
+    title?: string;
+    description?: string;
+  }>;
+  summary?: string;
 }
 
-const { headline, subheadline } = Astro.props;
+const {
+  headline,
+  subheadline,
+  eyebrow = 'The AI SRE built for the unknown',
+  approachLabel = 'Herald approach',
+  approachSteps = [],
+  summary = 'See how Herald moves from an unknown incident to an evidence-backed answer.',
+} = Astro.props;
+
+const defaultApproachSteps = [
+  {
+    number: '01',
+    title: 'Predicts before thresholds fire',
+    description: 'Find validated problems from weak signals across your stack.',
+  },
+  {
+    number: '02',
+    title: 'Investigates without runbooks',
+    description: 'Build context from services, deploys, docs, owners, and dependencies.',
+  },
+  {
+    number: '03',
+    title: 'Returns a root cause',
+    description: 'Test likely causes against evidence and surface the next step.',
+  },
+];
+
+const renderedApproachSteps = approachSteps.length > 0 ? approachSteps : defaultApproachSteps;
 ---
 
 <section class="cta-banner">
-  <div class="cta-bg" aria-hidden="true"></div>
-  <div class="container cta-inner">
-    <h2 class="cta-headline">{headline}</h2>
-    <p class="cta-sub">{subheadline}</p>
-    <a href={brand.cta.primary.href} class="btn btn-cta">
-      {brand.cta.primary.label}
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
+  <div class="container">
+    <div class="cta-panel">
+      <div class="cta-copy">
+        {eyebrow && <p class="cta-eyebrow">{eyebrow}</p>}
+        <h2 class="cta-headline">{headline}</h2>
+        <p class="cta-sub">{subheadline}</p>
+        <a href={brand.cta.primary.href} class="btn btn-primary btn-lg cta-action">
+          {brand.cta.primary.label}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="cta-evidence" aria-hidden="true">
+        {approachLabel && (
+          <div class="cta-evidence-head">
+            <span>{approachLabel}</span>
+          </div>
+        )}
+
+        <ol class="cta-step-list">
+          {renderedApproachSteps.map((step, i) => (
+            <li class="cta-step-row">
+              <span class="cta-step-index">{step.number || String(i + 1).padStart(2, '0')}</span>
+              <span class="cta-step-copy">
+                {step.title && <strong>{step.title}</strong>}
+                {step.description && <span>{step.description}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        {summary && <p class="cta-evidence-summary">{summary}</p>}
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .cta-banner {
-    position: relative;
-    background: #070A13;
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-subtle);
     padding-block: var(--sp-24);
-    overflow: hidden;
   }
 
-  .cta-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(10, 64, 255, 0.12) 0%, transparent 70%),
-      radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 28px 28px;
-    pointer-events: none;
+  .cta-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: var(--sp-12);
+    align-items: stretch;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--sp-12);
   }
 
-  .cta-inner {
-    position: relative;
+  .cta-copy {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--sp-6);
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--sp-5);
+  }
+
+  .cta-eyebrow {
+    max-width: 38ch;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
   .cta-headline {
+    max-width: 20ch;
     font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.1;
-    color: #FFFFFF;
+    color: var(--text-primary);
   }
 
   .cta-sub {
+    max-width: 42ch;
     font-size: var(--text-lg);
-    color: rgba(255, 255, 255, 0.55);
-    max-width: 48ch;
-    line-height: 1.7;
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
   }
 
-  /* Standalone CTA button — white on dark */
-  .btn-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: 0.875rem 1.75rem;
-    background: #fff;
-    color: #0B0E1A;
-    border: 1.5px solid #fff;
-    border-radius: var(--radius-lg);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background var(--duration) var(--ease),
-                color var(--duration) var(--ease);
+  .cta-action {
     margin-top: var(--sp-2);
   }
 
-  .btn-cta:hover {
-    background: rgba(255, 255, 255, 0.88);
+  .cta-action:focus-visible {
+    outline: 3px solid var(--brand-cta-ring);
+    outline-offset: 2px;
+  }
+
+  .cta-evidence {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-6);
+    border-left: 1px solid var(--border-subtle);
+    padding-left: var(--sp-12);
+  }
+
+  .cta-evidence-head {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .cta-step-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cta-step-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cta-step-index {
+    display: inline-grid;
+    place-items: center;
+    width: var(--sp-6);
+    height: var(--sp-6);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--surface-raised);
+  }
+
+  .cta-step-copy {
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .cta-step-copy strong {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .cta-step-copy span {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .cta-evidence-summary {
+    max-width: 42ch;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .cta-banner {
+      padding-block: var(--sp-12);
+    }
+
+    .cta-panel {
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+      padding: var(--sp-8);
+    }
+
+    .cta-headline {
+      max-width: 18ch;
+      font-size: var(--text-3xl);
+    }
+
+    .cta-evidence {
+      border-top: 1px solid var(--border-subtle);
+      border-left: 0;
+      padding-top: var(--sp-8);
+      padding-left: 0;
+    }
   }
 
   @media (max-width: 640px) {
+    .cta-panel {
+      padding: var(--sp-6);
+    }
+
     .cta-headline {
       font-size: var(--text-2xl);
     }
 
-    .cta-sub {
-      max-width: 32ch;
+    .cta-sub,
+    .cta-evidence-summary {
       font-size: var(--text-base);
     }
 
-    .btn-cta {
+    .cta-action {
       display: flex;
       width: 100%;
       justify-content: center;

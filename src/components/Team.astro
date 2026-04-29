@@ -7,17 +7,69 @@ interface Props {
 }
 
 const { label, heading, body, videoUrl } = Astro.props;
+
+function toEmbedUrl(url?: string) {
+  if (!url) return undefined;
+
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+
+    if (host === 'youtu.be') {
+      const id = parsed.pathname.split('/').filter(Boolean)[0];
+      return id ? `https://www.youtube.com/embed/${id}?rel=0` : url;
+    }
+
+    if (host.endsWith('youtube.com')) {
+      if (parsed.pathname === '/watch') {
+        const id = parsed.searchParams.get('v');
+        return id ? `https://www.youtube.com/embed/${id}?rel=0` : url;
+      }
+
+      if (parsed.pathname.startsWith('/embed/')) {
+        parsed.searchParams.set('rel', '0');
+        return parsed.toString();
+      }
+    }
+  } catch {
+    return url;
+  }
+
+  return url;
+}
+
+const embedUrl = toEmbedUrl(videoUrl);
+const videoPath = embedUrl?.replace(/^https?:\/\//, '');
 ---
 
 <section class="team">
   <div class="container">
-    <span class="section-label">{label}</span>
-    <div class="team-inner">
-      {heading && <h2 class="team-heading">{heading}</h2>}
-      <p class="team-body">{body}</p>
-      {videoUrl && (
-        <div class="team-video">
-          <iframe src={videoUrl} allowfullscreen loading="lazy" />
+    <div class:list={['team-inner', embedUrl && 'has-video']}>
+      <div class="team-copy">
+        <span class="section-label">{label}</span>
+        {heading && <h2 class="team-heading">{heading}</h2>}
+        <p class="team-body">{body}</p>
+      </div>
+      {embedUrl && (
+        <div class="team-video-shell">
+          <div class="team-video-toolbar" aria-hidden="true">
+            <span class="team-video-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="team-video-path">{videoPath}</span>
+            <span class="team-video-status">ready</span>
+          </div>
+          <div class="team-video">
+            <iframe
+              src={embedUrl}
+              title="Team behind Herald video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            />
+          </div>
         </div>
       )}
     </div>
@@ -35,15 +87,30 @@ const { label, heading, body, videoUrl } = Astro.props;
   .team-inner {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-10);
+    gap: var(--sp-8);
     max-width: var(--container-narrow);
-    margin-top: var(--sp-8);
+  }
+
+  .team-inner.has-video {
+    display: flex;
+    gap: var(--sp-10);
+    max-width: none;
+  }
+
+  .team-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .team-inner.has-video .team-copy {
+    max-width: 900px;
   }
 
   .team-heading {
     font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     color: var(--text-primary);
     line-height: 1.2;
   }
@@ -54,12 +121,66 @@ const { label, heading, body, videoUrl } = Astro.props;
     line-height: 1.75;
   }
 
+  .team-video-shell {
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .team-video-toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: var(--sp-10);
+    padding-inline: var(--sp-4);
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+  }
+
+  .team-video-dots {
+    display: flex;
+    gap: var(--sp-1);
+  }
+
+  .team-video-dots span {
+    width: var(--sp-2);
+    height: var(--sp-2);
+    border-radius: 50%;
+    background: var(--border-default);
+  }
+
+  .team-video-dots span:first-child {
+    background: var(--signal-red-fg);
+  }
+
+  .team-video-dots span:nth-child(2) {
+    background: var(--signal-amber-fg);
+  }
+
+  .team-video-dots span:last-child {
+    background: var(--signal-green-fg);
+  }
+
+  .team-video-path {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .team-video-status {
+    color: var(--signal-green-fg);
+  }
+
   .team-video {
     position: relative;
     aspect-ratio: 16 / 9;
-    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid var(--border);
+    background: var(--text-primary);
   }
 
   .team-video iframe {
@@ -68,5 +189,33 @@ const { label, heading, body, videoUrl } = Astro.props;
     width: 100%;
     height: 100%;
     border: none;
+  }
+
+  @media (max-width: 768px) {
+    .team {
+      padding-block: var(--sp-12);
+    }
+
+    .team-copy {
+      gap: var(--sp-5);
+    }
+
+    .team-heading {
+      font-size: var(--text-3xl);
+    }
+
+    .team-body {
+      font-size: var(--text-base);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .team-video-toolbar {
+      grid-template-columns: auto 1fr;
+    }
+
+    .team-video-status {
+      display: none;
+    }
   }
 </style>

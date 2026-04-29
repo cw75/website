@@ -7,6 +7,7 @@ import ContactForm from '@/components/ContactForm.astro';
 import WhyRunLLM from '@/components/WhyRunLLM.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import { homepage } from '@/config/content';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
 
 const hero = {
   eyebrow: 'New Feature: Log & Telemetry Analysis!',
@@ -48,7 +49,7 @@ const proof = {
   quoteAuthor: 'Director of SRE, Enterprise Software Company',
 };
 
-const ctaBanner = homepage.ctaBanner;
+const ctaBanner = await getGlobalCtaBanner();
 const why       = homepage.why;
 ---
 

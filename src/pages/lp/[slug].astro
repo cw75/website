@@ -7,6 +7,7 @@ import ContactForm from '@/components/ContactForm.astro';
 import WhyRunLLM from '@/components/WhyRunLLM.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
 import { homepage } from '@/config/content';
 
 export async function getStaticPaths() {
@@ -29,7 +30,7 @@ const customers = {
   logos: homepage.customers.logos,
 };
 const why       = page.why?.items?.length ? page.why : homepage.why;
-const ctaBanner = page.ctaBanner?.headline ? page.ctaBanner : homepage.ctaBanner;
+const ctaBanner = await getGlobalCtaBanner();
 
 const seoTitle       = page.seo?.title       ?? page.hero?.headline ?? 'RunLLM';
 const seoDescription = page.seo?.description ?? page.hero?.subheadline ?? '';

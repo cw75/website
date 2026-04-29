@@ -66,30 +66,30 @@ export const homepage = {
   },
 
   features: {
-    eyebrow: "THE APPROACH",
-    heading: "From reactive firefighting to proactive reliability.",
+    number: "03",
+    eyebrow: "THE HERALD APPROACH",
+    heading: "Stop reacting. Start preventing.",
     items: [
       {
-        title: "Prevent Incidents",
+        title: "Build Context",
         description:
-          "Identify recurring incident patterns to prevent future problems",
+          "Herald learns what normal looks like across your services, deploys, docs, ownership, and dependencies before an alert fires.",
+        artifact:
+          "context: Jira tool 65 · config read path · <code>CUST-8291-X</code>",
       },
       {
-        title: "Detect Silent Issues",
-        description: "Get a beat on brewing issues before they trigger alerts",
-      },
-      {
-        title: "Reduce MTTR",
-        description: "Drop incident resolution from hours to minutes",
-      },
-      {
-        title: "Cut Alert Noise",
-        description: "Focus on real problems, not false positives",
-      },
-      {
-        title: "Scale Expertise",
+        title: "Detect Issues",
         description:
-          "Leverage resolution history and tribal knowledge to help every on-call",
+          "It correlates weak signals across logs, metrics, traces, and customer impact to surface validated problems instead of noisy thresholds.",
+        artifact:
+          "validated signal: HTTP 500s rose to <strong>18–26%</strong> over 22 minutes while other tenants stayed flat",
+      },
+      {
+        title: "Root Cause",
+        description:
+          "Herald tests likely causes against the evidence, then returns the suspected source, supporting trail, and next step.",
+        artifact:
+          "RCA: <strong>Schema Drift</strong> · legacy Vault keys rejected after <code>PR #4275</code>",
       },
     ],
   },
@@ -156,6 +156,7 @@ export const homepage = {
   team: {
     label: "TEAM EXPERIENCE",
     body: "Founded by UC Berkeley Professors and PhDs based on 10 years of AI systems research. Team includes veterans from ServiceNow, Lightstep, HackerOne, and Flurry. Production-proven AI handling live incidents for 2+ years, resolving 1M+ technical issues across enterprise customers.",
+    videoUrl: "https://www.youtube.com/watch?v=MyjT2nBpbE8",
     stats: [
       { number: "10+", label: "Years of AI research" },
       { number: "1M+", label: "Incidents resolved" },
@@ -165,8 +166,30 @@ export const homepage = {
   },
 
   ctaBanner: {
-    headline: "Ready to play offense?",
+    eyebrow: "The AI SRE built for the unknown",
+    headline: "See Herald handle the unknown.",
     subheadline:
-      "Join engineering teams that have shifted from reactive firefighting to proactive reliability.",
+      "Evaluate how it predicts issues before thresholds fire, investigates without runbooks, and returns evidence-backed RCA.",
+    approachLabel: "Herald approach",
+    approachSteps: [
+      {
+        number: "01",
+        title: "Predicts before thresholds fire",
+        description: "Find validated problems from weak signals across your stack.",
+      },
+      {
+        number: "02",
+        title: "Investigates without runbooks",
+        description:
+          "Build context from services, deploys, docs, owners, and dependencies.",
+      },
+      {
+        number: "03",
+        title: "Returns a root cause",
+        description: "Test likely causes against evidence and surface the next step.",
+      },
+    ],
+    summary:
+      "See how Herald moves from an unknown incident to an evidence-backed answer.",
   },
 };

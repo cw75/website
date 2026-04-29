@@ -1,26 +1,60 @@
 ---
+import BlogPostCard from '@/components/BlogPostCard.astro';
+import { sanityClient } from '@/sanity/client';
+
 interface Props {
   eyebrow: string;
   heading: string;
 }
 
 const { eyebrow, heading } = Astro.props;
+
+const posts = await sanityClient.fetch(`
+  *[_type == "post" && status == "published" && defined(publishedAt)] | order(publishedAt desc)[0...3] {
+    _id,
+    title,
+    slug,
+    publishedAt,
+    excerpt,
+    readingTimeMinutes,
+    mainImage { asset->{ url }, alt },
+    author->{ name, photo { asset->{ url }, alt }, role },
+    category->{ title, slug }
+  }
+`);
 ---
 
-<section class="blog-section">
-  <div class="container">
-    <span class="blog-eyebrow">{eyebrow}</span>
-    <h2 class="blog-heading">{heading}</h2>
-    <div class="blog-cards">
-      <!-- Blog cards rendered here once blog content type is set up -->
+{posts.length > 0 && (
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-header">
+        <div>
+          <span class="blog-eyebrow">{eyebrow}</span>
+          <h2 class="blog-heading">{heading}</h2>
+        </div>
+        <a href="/blog" class="blog-link">View all posts</a>
+      </div>
+      <div class="blog-cards">
+        {posts.map((post: any) => (
+          <BlogPostCard post={post} />
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <style>
   .blog-section {
     border-top: 1px solid var(--border);
     padding-block: var(--sp-24);
+  }
+
+  .blog-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-12);
   }
 
   .blog-eyebrow {
@@ -40,6 +74,41 @@ const { eyebrow, heading } = Astro.props;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     line-height: 1.15;
-    margin-bottom: var(--sp-12);
+  }
+
+  .blog-link {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .blog-link:hover {
+    color: var(--text-primary);
+  }
+
+  .blog-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-6);
+  }
+
+  @media (max-width: 900px) {
+    .blog-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .blog-header {
+      align-items: start;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .blog-cards {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

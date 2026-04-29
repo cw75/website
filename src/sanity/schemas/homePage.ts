@@ -134,9 +134,9 @@ export default defineType({
       title: 'Approach Section (03)',
       type: 'object',
       fields: [
+        defineField({ name: 'number', title: 'Section Number', type: 'string', description: 'e.g. "03". Leave empty to hide the number.' }),
         defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string', description: 'Do not include the section number — it is added automatically.' }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
-        defineField({ name: 'intro', title: 'Intro Paragraph', type: 'text', rows: 4 }),
         defineField({
           name: 'items',
           title: 'Steps',
@@ -147,13 +147,18 @@ export default defineType({
               fields: [
                 defineField({ name: 'title', title: 'Title', type: 'string' }),
                 defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+                defineField({
+                  name: 'artifact',
+                  title: 'Artifact Line',
+                  type: 'text',
+                  rows: 2,
+                  description: 'Optional. Supports inline HTML <code> and <strong> tags for technical identifiers and signal emphasis.',
+                }),
               ],
               preview: { select: { title: 'title', subtitle: 'description' } },
             },
           ],
         }),
-        defineField({ name: 'ctaText', title: 'CTA Label', type: 'string' }),
-        defineField({ name: 'ctaHref', title: 'CTA Link URL', type: 'string' }),
       ],
     }),
 
@@ -163,6 +168,7 @@ export default defineType({
       type: 'object',
       fields: [
         defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
         defineField({ name: 'intro', title: 'Intro Paragraph', type: 'text', rows: 4 }),
         defineField({
           name: 'stats',
@@ -200,16 +206,33 @@ export default defineType({
     }),
 
     defineField({
-      name: 'eval',
-      title: 'Evaluating AI SREs Section',
+      name: 'ctaBanner',
+      title: 'CTA Banner',
       type: 'object',
+      description: 'Final CTA panel. Copy and approach rows are editable as one object.',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
-        defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
-        defineField({ name: 'pullQuote', title: 'Pull Quote', type: 'text', rows: 2 }),
-        defineField({ name: 'body', title: 'Body Text', type: 'text', rows: 3 }),
-        defineField({ name: 'ctaText', title: 'CTA Label', type: 'string' }),
-        defineField({ name: 'ctaHref', title: 'CTA Link URL', type: 'string' }),
+        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({ name: 'headline', title: 'Headline', type: 'string' }),
+        defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
+        defineField({ name: 'approachLabel', title: 'Approach Label', type: 'string' }),
+        defineField({
+          name: 'approachSteps',
+          title: 'Approach Rows',
+          type: 'array',
+          description: 'Rows shown on the right side of the CTA panel.',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({ name: 'number', title: 'Number', type: 'string', description: 'e.g. "01". Optional; generated from order if empty.' }),
+                defineField({ name: 'title', title: 'Title', type: 'string' }),
+                defineField({ name: 'description', title: 'Description', type: 'text', rows: 2 }),
+              ],
+              preview: { select: { title: 'title', subtitle: 'description' } },
+            },
+          ],
+        }),
+        defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 2 }),
       ],
     }),
 

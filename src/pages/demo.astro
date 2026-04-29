@@ -4,9 +4,10 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import DemoInvestigation from '@/components/DemoInvestigation.astro';
-import { homepage } from '@/config/content';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
 
 const canonical = Astro.url.href;
+const ctaBanner = await getGlobalCtaBanner();
 ---
 
 <Layout
@@ -21,7 +22,7 @@ const canonical = Astro.url.href;
   <Nav />
   <main>
     <DemoInvestigation />
-    <CtaBanner {...homepage.ctaBanner} />
+    <CtaBanner {...ctaBanner} />
   </main>
   <!-- is:inline: Astro skips bundling; default <script> in components became a TS module that did not run correctly in the browser. -->
   <script is:inline>

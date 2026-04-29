@@ -102,17 +102,6 @@ export default defineType({
     }),
 
     defineField({
-      name: 'ctaBanner',
-      title: 'CTA Banner',
-      type: 'object',
-      description: 'Appears twice — between the proof section and Why RunLLM, and again at the very bottom.',
-      fields: [
-        defineField({ name: 'headline', title: 'Headline', type: 'string' }),
-        defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
-      ],
-    }),
-
-    defineField({
       name: 'why',
       title: 'Why RunLLM (Override)',
       type: 'object',

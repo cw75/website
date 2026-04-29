@@ -8,14 +8,15 @@ interface Stat {
 
 interface Props {
   eyebrow: string;
+  heading?: string;
   intro: string;
   stats: Stat[];
 }
 
-const { eyebrow, intro, stats } = Astro.props;
+const { eyebrow, heading, intro, stats } = Astro.props;
 ---
 
-<Section eyebrow={eyebrow} layout="full">
+<Section eyebrow={eyebrow} heading={heading} layout="full">
   <div class="in-production">
     <p class="intro">{intro}</p>
 
