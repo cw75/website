@@ -17,6 +17,7 @@ export default defineConfig({
     }),
     starlight({
       title: 'RunLLM',
+      pagefind: false,
       logo: {
         src: './src/assets/runllm-blue.png',
       },
@@ -30,6 +31,7 @@ export default defineConfig({
         Header: './src/components/docs/Header.astro',
         Footer: './src/components/docs/Footer.astro',
         PageTitle: './src/components/docs/PageTitle.astro',
+        Search: './src/components/docs/EmptySearch.astro',
       },
       sidebar: [
         { label: 'Overview', link: '/docs/' },
