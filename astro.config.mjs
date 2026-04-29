@@ -5,6 +5,8 @@ import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
 
+const shouldEmbedStudio = process.env.VERCEL !== '1';
+
 // https://astro.build/config
 export default defineConfig({
   adapter: vercel(),
@@ -13,8 +15,12 @@ export default defineConfig({
       projectId: 'b3uvbvvc',
       dataset: 'production',
       useCdn: false,
-      studioBasePath: '/studio',
-      studioRouterHistory: 'hash',
+      ...(shouldEmbedStudio
+        ? {
+            studioBasePath: '/studio',
+            studioRouterHistory: 'hash',
+          }
+        : {}),
     }),
     starlight({
       title: 'RunLLM',
