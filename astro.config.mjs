@@ -8,24 +8,16 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
   adapter: vercel(),
-  vite: {
-    esbuild: {
-      supported: {
-        'optional-chain': false,
-        'nullish-coalescing': false,
-      },
-    },
-  },
   integrations: [
     sanity({
       projectId: 'b3uvbvvc',
       dataset: 'production',
       useCdn: false,
-      studioBasePath: '/studio'
+      studioBasePath: '/studio',
+      studioRouterHistory: 'hash',
     }),
     starlight({
       title: 'RunLLM',
-      pagefind: false,
       logo: {
         src: './src/assets/runllm-blue.png',
       },
@@ -39,7 +31,6 @@ export default defineConfig({
         Header: './src/components/docs/Header.astro',
         Footer: './src/components/docs/Footer.astro',
         PageTitle: './src/components/docs/PageTitle.astro',
-        Search: './src/components/docs/EmptySearch.astro',
       },
       sidebar: [
         { label: 'Overview', link: '/docs/' },
