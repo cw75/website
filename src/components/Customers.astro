@@ -2,6 +2,7 @@
 interface Props {
   intro: string;
   logos: Array<{ name: string; file: string }>;
+  stats?: never; // stats moved to InProduction section
 }
 
 const { intro, logos } = Astro.props;
@@ -47,7 +48,7 @@ const row2 = logos.slice(mid);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-muted);
-    text-align: center;
+    text-align: left;
     margin-bottom: var(--sp-8);
   }
 

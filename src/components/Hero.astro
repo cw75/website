@@ -11,9 +11,21 @@ interface Props {
   metaBadge: string;
   hypotheses: Hypothesis[];
   hypothesisCaption: string;
+  hypothesisCaptionMoreHref?: string;
+  hypothesisCaptionMoreLabel?: string;
 }
 
-const { eyebrow, headline, subheadline, secondaryLinkText, metaBadge, hypotheses, hypothesisCaption } = Astro.props;
+const {
+  eyebrow,
+  headline,
+  subheadline,
+  secondaryLinkText,
+  metaBadge,
+  hypotheses,
+  hypothesisCaption,
+  hypothesisCaptionMoreHref = '/demo',
+  hypothesisCaptionMoreLabel = 'See more',
+} = Astro.props;
 ---
 
 <section class="hero">
@@ -35,7 +47,7 @@ const { eyebrow, headline, subheadline, secondaryLinkText, metaBadge, hypotheses
                   stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#sample" class="hero-text-link">{secondaryLinkText}</a>
+        <a href="/demo" class="hero-text-link">{secondaryLinkText}</a>
       </div>
 
       <p class="hero-meta">{metaBadge}</p>
@@ -46,6 +58,8 @@ const { eyebrow, headline, subheadline, secondaryLinkText, metaBadge, hypotheses
       <HypothesisBlock
         hypotheses={hypotheses}
         caption={hypothesisCaption}
+        captionMoreHref={hypothesisCaptionMoreHref}
+        captionMoreLabel={hypothesisCaptionMoreLabel}
       />
     </div>
 

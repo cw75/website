@@ -77,6 +77,18 @@ export default defineType({
           ],
         }),
         defineField({ name: 'hypothesisCaption', title: 'Hypothesis Block Caption', type: 'string' }),
+        defineField({
+          name: 'hypothesisCaptionMoreHref',
+          title: 'Hypothesis Caption — “See more” link URL',
+          type: 'string',
+          description: 'Optional. Leave empty to hide the inline link.',
+        }),
+        defineField({
+          name: 'hypothesisCaptionMoreLabel',
+          title: 'Hypothesis Caption — “See more” link label',
+          type: 'string',
+          description: 'e.g. “See more”. Only used when the URL above is set.',
+        }),
       ],
     }),
 
@@ -84,61 +96,77 @@ export default defineType({
       name: 'customers',
       title: 'Customers Strip',
       type: 'object',
-      description: 'Logo images are managed in code (public/logos/). Only the intro text is CMS-driven.',
+      description: 'Logo images are managed in code (public/logos/). Only the label is CMS-driven.',
       fields: [
-        defineField({ name: 'intro', title: 'Intro Text', type: 'string' }),
+        defineField({ name: 'intro', title: 'Intro Label', type: 'string' }),
       ],
     }),
 
     defineField({
-      name: 'problem',
-      title: 'Problem Section',
+      name: 'whyOthers',
+      title: 'Why Others Don\'t Work Section (02)',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string', description: 'e.g. "02 - Why Other AI SREs Don\'t Work"' }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
-        defineField({ name: 'stat', title: 'Stat Value', type: 'string', description: 'e.g. "30–50%"' }),
-        defineField({ name: 'statCaption', title: 'Stat Caption', type: 'string' }),
-        defineField({ name: 'quote', title: 'Pull Quote', type: 'text', rows: 3 }),
-        defineField({ name: 'quoteAuthor', title: 'Quote Attribution', type: 'string' }),
-        defineField({ name: 'sources', title: 'Sources', type: 'string' }),
+        defineField({
+          name: 'cards',
+          title: 'Comparison Cards',
+          type: 'array',
+          description: 'Two cards comparing what competitors require. Displayed side by side.',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({ name: 'title', title: 'Card Title', type: 'string' }),
+                defineField({ name: 'description', title: 'Card Description', type: 'text', rows: 4 }),
+              ],
+              preview: { select: { title: 'title', subtitle: 'description' } },
+            },
+          ],
+        }),
+        defineField({ name: 'closingText', title: 'Closing Paragraph', type: 'text', rows: 2, description: 'Text shown below the cards.' }),
       ],
     }),
 
     defineField({
       name: 'features',
-      title: 'Features Section',
+      title: 'Approach Section (03)',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string', description: 'Do not include the section number — it is added automatically.' }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
+        defineField({ name: 'intro', title: 'Intro Paragraph', type: 'text', rows: 4 }),
         defineField({
           name: 'items',
-          title: 'Features',
+          title: 'Steps',
           type: 'array',
           of: [
             {
               type: 'object',
               fields: [
                 defineField({ name: 'title', title: 'Title', type: 'string' }),
-                defineField({ name: 'description', title: 'Description', type: 'text', rows: 2 }),
+                defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
               ],
               preview: { select: { title: 'title', subtitle: 'description' } },
             },
           ],
         }),
+        defineField({ name: 'ctaText', title: 'CTA Label', type: 'string' }),
+        defineField({ name: 'ctaHref', title: 'CTA Link URL', type: 'string' }),
       ],
     }),
 
     defineField({
-      name: 'why',
-      title: 'Why RunLLM Section',
+      name: 'inProduction',
+      title: 'In Production Section (04)',
       type: 'object',
       fields: [
-        defineField({ name: 'label', title: 'Section Label', type: 'string' }),
+        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'intro', title: 'Intro Paragraph', type: 'text', rows: 4 }),
         defineField({
-          name: 'items',
-          title: 'Value Props',
+          name: 'stats',
+          title: 'Result Stats',
           type: 'array',
           of: [
             {
@@ -160,39 +188,38 @@ export default defineType({
       type: 'object',
       fields: [
         defineField({ name: 'label', title: 'Section Label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
         defineField({ name: 'body', title: 'Body Text', type: 'text', rows: 4 }),
         defineField({
-          name: 'stats',
-          title: 'Stats',
-          type: 'array',
-          of: [
-            {
-              type: 'object',
-              fields: [
-                defineField({ name: 'number', title: 'Number', type: 'string' }),
-                defineField({ name: 'label', title: 'Label', type: 'string' }),
-              ],
-              preview: { select: { title: 'number', subtitle: 'label' } },
-            },
-          ],
-        }),
-        defineField({
-          name: 'pedigree',
-          title: 'Pedigree Organizations',
-          type: 'array',
-          of: [{ type: 'string' }],
-          description: 'Displayed as a separator-delimited list.',
+          name: 'videoUrl',
+          title: 'Thought Leadership Video URL',
+          type: 'url',
+          description: 'Embed URL (e.g. YouTube or Loom). Leave empty to hide.',
         }),
       ],
     }),
 
     defineField({
-      name: 'ctaBanner',
-      title: 'CTA Banner',
+      name: 'eval',
+      title: 'Evaluating AI SREs Section',
       type: 'object',
       fields: [
-        defineField({ name: 'headline', title: 'Headline', type: 'string' }),
-        defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
+        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
+        defineField({ name: 'pullQuote', title: 'Pull Quote', type: 'text', rows: 2 }),
+        defineField({ name: 'body', title: 'Body Text', type: 'text', rows: 3 }),
+        defineField({ name: 'ctaText', title: 'CTA Label', type: 'string' }),
+        defineField({ name: 'ctaHref', title: 'CTA Link URL', type: 'string' }),
+      ],
+    }),
+
+    defineField({
+      name: 'blog',
+      title: 'Blog Section',
+      type: 'object',
+      fields: [
+        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
       ],
     }),
   ],

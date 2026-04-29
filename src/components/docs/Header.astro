@@ -1,0 +1,142 @@
+---
+/**
+ * Custom Starlight header. Replaces the default header with one that
+ * mirrors the marketing-site Nav (logo + section links + CTA) while
+ * keeping Starlight's Search and ThemeSelect intact.
+ */
+import config from 'virtual:starlight/user-config';
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { brand } from '@/config/brand';
+
+const shouldRenderSearch =
+  config.pagefind ||
+  config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="docs-header">
+  <a href="/" class="docs-header-logo" aria-label={brand.name}>
+    <picture>
+      <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+      <img src="/logo-light.png" alt={brand.name} height="20" />
+    </picture>
+  </a>
+
+  <nav class="docs-header-nav" aria-label="Site navigation">
+    <ul>
+      {brand.nav.map(item => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+    </ul>
+  </nav>
+
+  <div class="docs-header-search print:sl-hidden">
+    {shouldRenderSearch && <Search />}
+  </div>
+
+  <div class="docs-header-actions print:sl-hidden">
+    <ThemeSelect />
+    <a href={brand.cta.primary.href} class="docs-header-cta">
+      {brand.cta.primary.label}
+    </a>
+  </div>
+</div>
+
+<style>
+  .docs-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 1.25rem;
+    height: 100%;
+  }
+
+  .docs-header-logo {
+    display: inline-flex;
+    align-items: center;
+  }
+  .docs-header-logo img {
+    height: 20px;
+    width: auto;
+    display: block;
+  }
+
+  .docs-header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .docs-header-nav a {
+    display: inline-block;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .docs-header-nav a:hover {
+    color: var(--sl-color-text-accent);
+  }
+  .docs-header-nav a[aria-current='page'] {
+    color: var(--sl-color-text-accent);
+    background: transparent !important;
+  }
+
+  .docs-header-search {
+    min-width: 0;
+  }
+
+  .docs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .docs-header-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #0A40FF;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .docs-header-cta:hover {
+    background: #0830CC;
+  }
+  :global([data-theme='dark']) .docs-header-cta {
+    background: #6B9BFA;
+    color: #0B0E1C;
+  }
+  :global([data-theme='dark']) .docs-header-cta:hover {
+    background: #90B4FC;
+  }
+
+  /* Tablet and below — hide marketing nav links; sidebar hamburger is preserved by Starlight */
+  @media (max-width: 60rem) {
+    .docs-header {
+      grid-template-columns: auto 1fr auto;
+      gap: 0.75rem;
+    }
+    .docs-header-nav,
+    .docs-header-cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .docs-header-actions :global(starlight-theme-select) {
+      display: none;
+    }
+  }
+</style>

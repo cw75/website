@@ -1,0 +1,141 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import DemoInvestigation from '@/components/DemoInvestigation.astro';
+import { homepage } from '@/config/content';
+
+const canonical = Astro.url.href;
+---
+
+<Layout
+  seo={{
+    title: 'Sample investigation',
+    description:
+      'A stylized preview of how RunLLM structures an investigation timeline, hypotheses, and generated report.',
+    noindex: true,
+    canonical,
+  }}
+>
+  <Nav />
+  <main>
+    <DemoInvestigation />
+    <CtaBanner {...homepage.ctaBanner} />
+  </main>
+  <!-- is:inline: Astro skips bundling; default <script> in components became a TS module that did not run correctly in the browser. -->
+  <script is:inline>
+    (function () {
+      function randHoursAgo() {
+        return 5.5 + Math.random() * 1;
+      }
+      function formatLocale(d) {
+        return d.toLocaleString(undefined, {
+          month: 'numeric',
+          day: 'numeric',
+          year: '2-digit',
+          hour: 'numeric',
+          minute: '2-digit',
+        });
+      }
+      function relMinutesLater(from, to) {
+        const m = Math.round((to.getTime() - from.getTime()) / 60000);
+        return m + 'm later';
+      }
+      function relHoursAgo(d) {
+        const h = (Date.now() - d.getTime()) / 3600000;
+        if (h < 1) {
+          const min = Math.round(h * 60);
+          return min + 'm ago';
+        }
+        const rounded = Math.round(h * 10) / 10;
+        return rounded + 'h ago';
+      }
+      function initDemoInvestigation() {
+        const hoursAgo = randHoursAgo();
+        const t0 = new Date(Date.now() - hoursAgo * 3600000);
+        const t1 = new Date(t0.getTime() + 4 * 60000);
+        const tToolSingle = new Date(t1.getTime() + 3 * 60000);
+        const tVault = new Date(t1.getTime() + 2 * 60000);
+        const tJira = new Date(t1.getTime() + 4 * 60000);
+        const t2 = new Date(t1.getTime() + 7 * 60000);
+        const triggerEl = document.querySelector('[data-demo-ts="trigger"]');
+        if (triggerEl instanceof HTMLTimeElement) {
+          triggerEl.dateTime = t0.toISOString();
+          triggerEl.textContent = relHoursAgo(t0);
+        }
+        const afterTrigger = document.querySelector('[data-demo-ts="after-trigger"]');
+        if (afterTrigger) afterTrigger.textContent = relMinutesLater(t0, t1);
+        const afterHypA = document.querySelector('[data-demo-ts="after-hypotheses-a"]');
+        if (afterHypA) afterHypA.textContent = relMinutesLater(t1, tToolSingle);
+        const afterHypB0 = document.querySelector('[data-demo-ts="after-hypotheses-b0"]');
+        if (afterHypB0) afterHypB0.textContent = relMinutesLater(t1, tVault);
+        const betweenB = document.querySelector('[data-demo-ts="between-tool-calls-b"]');
+        if (betweenB) betweenB.textContent = relMinutesLater(tVault, tJira);
+        const afterHypC = document.querySelector('[data-demo-ts="after-hypotheses-c"]');
+        if (afterHypC) afterHypC.textContent = relMinutesLater(t1, tToolSingle);
+        const afterToolCallsEl = document.querySelector('[data-demo-ts="after-tool-calls"]');
+        function setAfterToolCallsLabel(key) {
+          if (!afterToolCallsEl) return;
+          if (key === 'b') afterToolCallsEl.textContent = relMinutesLater(tJira, t2);
+          else afterToolCallsEl.textContent = relMinutesLater(tToolSingle, t2);
+        }
+        const genEl = document.querySelector('[data-demo-ts="generated"]');
+        if (genEl instanceof HTMLTimeElement) {
+          genEl.dateTime = t2.toISOString();
+          genEl.textContent = formatLocale(t2);
+        }
+        const buttons = document.querySelectorAll('[data-report]');
+        const panels = {
+          a: document.querySelector('[data-report-content="a"]'),
+          b: document.querySelector('[data-report-content="b"]'),
+          c: document.querySelector('[data-report-content="c"]'),
+        };
+        const evidencePanels = {
+          a: document.querySelector('[data-evidence-content="a"]'),
+          b: document.querySelector('[data-evidence-content="b"]'),
+          c: document.querySelector('[data-evidence-content="c"]'),
+        };
+        function setToolCallRows(key) {
+          document.querySelectorAll('[data-tool-calls-row]').forEach(function (row) {
+            const rk = row.getAttribute('data-tool-calls-row');
+            let show = false;
+            if (key === 'a' && rk === 'a') show = true;
+            if (key === 'c' && rk === 'c') show = true;
+            if (key === 'b' && (rk === 'b0' || rk === 'b1')) show = true;
+            row.hidden = !show;
+          });
+        }
+        function setReport(key) {
+          ['a', 'b', 'c'].forEach(function (k) {
+            const el = panels[k];
+            if (el) el.hidden = k !== key;
+            const ev = evidencePanels[k];
+            if (ev) ev.hidden = k !== key;
+          });
+          setToolCallRows(key);
+          setAfterToolCallsLabel(key);
+          buttons.forEach(function (btn) {
+            const k = btn.getAttribute('data-report');
+            const on = k === key;
+            btn.classList.toggle('is-selected', on);
+            btn.setAttribute('aria-checked', on ? 'true' : 'false');
+          });
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const k = btn.getAttribute('data-report');
+            if (k === 'a' || k === 'b' || k === 'c') setReport(k);
+          });
+        });
+        setReport('a');
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDemoInvestigation);
+      } else {
+        initDemoInvestigation();
+      }
+    })();
+  </script>
+  <Footer />
+</Layout>

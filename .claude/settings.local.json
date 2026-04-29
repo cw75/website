@@ -21,7 +21,18 @@
       "Bash(python3 -m playwright install chromium)",
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('publishedAt:', d['publishedAt']\\); print\\('author_name:', d['author_name']\\); print\\('excerpt:', d['excerpt'][:100]\\); print\\('first 5 body blocks:'\\); [print\\(json.dumps\\(b, indent=2\\)\\) for b in d['body_blocks'][:5]]\")",
       "Bash(sed -n '5,15p' /Users/vikram/Code/website/src/pages/contact.astro)",
-      "Bash(sed -n '53,62p' /Users/vikram/Code/website/src/pages/lp/linkedin.astro)"
+      "Bash(sed -n '53,62p' /Users/vikram/Code/website/src/pages/lp/linkedin.astro)",
+      "Bash(cp ~/Code/docs/static/img/*.png /Users/vikram/Code/website/public/img/)",
+      "Bash(cp ~/Code/docs/static/img/*.svg /Users/vikram/Code/website/public/img/)",
+      "Bash(cp ~/Code/docs/static/img/*.jpg /Users/vikram/Code/website/public/img/)",
+      "Bash(python3)",
+      "Bash(node -e \"const s = require\\('./node_modules/@astrojs/starlight/schema.js'\\); console.log\\(Object.keys\\(s\\)\\)\")",
+      "Bash(mv docs/*.md docs/docs/)",
+      "Bash(mv docs/data-sources/knowledge/*.md docs/docs/data-sources/knowledge/)",
+      "Bash(mv docs/data-sources/sre-tools/*.md docs/docs/data-sources/sre-tools/)",
+      "Bash(mv docs/deployments/*.md docs/docs/deployments/)",
+      "Bash(xargs sed *)",
+      "Bash(curl -s -X POST https://b3uvbvvc.api.sanity.io/v2024-01-01/data/mutate/production -H 'Content-Type: application/json' -H 'Authorization: Bearer sknBSEUInMICPA3m85AzNzQwY8YHAyr17v3YNKTpPRsQrcPK1npvAkOMJBuk3I24X6JbDsdAD0Cwb1JIK0AcUIljgPIvCeLtmtkbxCDh2V4tbQMwx3HIlzvIPYnpWNy7Fr8rtgWEj2DXBUvbgH01tIwRuU1KB9IDZ1cns9ICicgtHN6YDynJ' -d @/tmp/sanity-mutation.json)"
     ]
   }
 }

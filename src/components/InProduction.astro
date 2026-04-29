@@ -1,0 +1,84 @@
+---
+import Section from '@/components/primitives/Section.astro';
+
+interface Stat {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  eyebrow: string;
+  intro: string;
+  stats: Stat[];
+}
+
+const { eyebrow, intro, stats } = Astro.props;
+---
+
+<Section eyebrow={eyebrow} layout="full">
+  <div class="in-production">
+    <p class="intro">{intro}</p>
+
+    {stats.length > 0 && (
+      <ul class="stats">
+        {stats.map(stat => (
+          <li class="stat">
+            <span class="stat-title">{stat.title}</span>
+            <span class="stat-desc">{stat.description}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Section>
+
+<style>
+  .in-production {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+  }
+
+  .intro {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: 1.75;
+    max-width: 60ch;
+  }
+
+  .stats {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--sp-8);
+    align-items: baseline;
+    padding-block: var(--sp-6);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .stat-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .stat-desc {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .stat {
+      grid-template-columns: 1fr;
+      gap: var(--sp-2);
+    }
+  }
+</style>

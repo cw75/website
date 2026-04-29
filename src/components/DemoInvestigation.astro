@@ -1,0 +1,1315 @@
+---
+import { brand } from '@/config/brand';
+
+/** Static demo copy — mirrors product investigation structure */
+const triggerDetail =
+  'Over the trailing 45 minutes, predictive detection measured HTTP 500s on <code>GET /api/external-tools/65/config</code> ' +
+  'climbing from a near-zero baseline to <strong>18–26%</strong> of requests in a <strong>22-minute window</strong> ' +
+  '(14:41–15:03 UTC). The spike isolated to <strong>external tool 65</strong> (Jira) and ' +
+  '<code>customer_id CUST-8291-X</code>; other tools and tenants stayed flat in the same interval.';
+
+const hypotheses = [
+  {
+    key: 'a' as const,
+    id: 'A',
+    name: 'Schema Drift',
+    confidence: 'high' as const,
+    selected: true,
+    description:
+      'A deployment changed <code>JiraToolConfig</code> to forbid/rename fields, but existing Vault-stored Jira configs still include legacy keys (<code>jira_pat</code>, <code>api_version</code>, <code>fast_thread_token</code>), causing <code>extra_forbidden</code> and 500s on <code>GET /api/external-tools/{id}/config</code>.',
+  },
+  {
+    key: 'b' as const,
+    id: 'B',
+    name: 'Bad Vault Data',
+    confidence: 'medium' as const,
+    description:
+      'Vault data for tool 65 is malformed or contains unexpected keys for <code>JiraToolConfig</code> (e.g., incorrectly written secret template/automation), independent of any recent code change, leading to Pydantic validation failure.',
+  },
+  {
+    key: 'c' as const,
+    id: 'C',
+    name: 'Tool Type Bug',
+    confidence: 'medium' as const,
+    description:
+      'The endpoint incorrectly selects <code>JiraToolConfig</code> for tool id 65 (wrong tool type mapping / DB record mismatch), so Vault data for a different tool type is parsed as Jira and rejected as extra fields.',
+  },
+];
+
+const confidenceLabel: Record<'high' | 'medium' | 'low', string> = {
+  high: 'High confidence',
+  medium: 'Medium confidence',
+  low: 'Low confidence',
+};
+
+/** Same alert framing for every hypothesis view */
+const reportAlertSummary =
+  'A <code>GET /api/external-tools/65/config</code> request in GKE (<code>runllm-prod</code>, ' +
+  '<code>app/server</code>, <code>us-central1</code>) returned HTTP 500 due to a Pydantic validation ' +
+  'failure when parsing Jira external tool config from Vault (GCP Errors).';
+
+const investigationPlanA =
+  'Treat this as a schema-drift check: align deploy time and PR <code>37ceda3</code> with the error window, ' +
+  'compare Vault payloads for tool 65 to the tightened <code>JiraToolConfig</code> model ' +
+  '(<code>ConfigDict(extra=&quot;forbid&quot;)</code>), and use Grafana route metrics to confirm the blast radius ' +
+  'matches a single read path.';
+
+const investigationPlanB =
+  'Rule out bad Vault data: verify whether configuration for tool 65 could be malformed or carry unexpected keys ' +
+  'for <code>JiraToolConfig</code> independent of a recent application deploy.';
+
+const investigationPlanC =
+  'Rule out a tool-type mismatch: verify whether <code>JiraToolConfig</code> is being applied to the wrong record ' +
+  'or whether id 65 maps to a different integration in the database.';
+
+type DemoToolCall = {
+  tool: string;
+  callBlock: string;
+  resultSummary: string;
+  fullData: string;
+};
+
+/** Invented-but-plausible tool invocations aligned to each hypothesis report */
+const toolCallsA: DemoToolCall[] = [
+  {
+    tool: 'Grafana · Prometheus query',
+    callBlock: `POST /api/ds/query HTTP/1.1
+Host: grafana.runllm.internal
+Content-Type: application/json
+Cookie: grafana_session=***
+
+{
+  "queries": [
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "expr": "sum(rate(http_server_requests_seconds_count{cluster=\\"runllm-prod\\",job=\\"app/server\\",route=\\"/api/external-tools/65/config\\",status=\\"500\\"}[5m]))",
+      "refId": "A",
+      "legendFormat": "500s — route"
+    }
+  ],
+  "from": "now-2h",
+  "to": "now"
+}`,
+    resultSummary:
+      'Non-zero 500 rate on the config read route beginning shortly after deploy marker <code>37ceda3</code>; peak ~20% of requests in the incident window vs flat baseline the prior day.',
+    fullData: `{
+  "results": {
+    "A": {
+      "frames": [
+        {
+          "schema": {
+            "name": "http_server_requests_seconds_count",
+            "fields": [
+              { "name": "Time", "type": "time", "typeInfo": { "frame": "time.Time" } },
+              { "name": "Value", "type": "number", "labels": { "route": "/api/external-tools/65/config", "status": "500" } }
+            ]
+          },
+          "data": {
+            "values": [
+              [1704129600000,1704130200000,1704130800000,1704131400000,1704132000000],
+              [0,0.02,0.19,0.24,0.21]
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  }
+}`,
+  },
+];
+
+const toolCallsB: DemoToolCall[] = [
+  {
+    tool: 'Vault · KV v2 read',
+    callBlock: `$ export VAULT_ADDR=https://vault.runllm.internal:8200
+$ vault kv get -mount=secret -format=json external-tools/65/jira`,
+    resultSummary:
+      'JSON decodes cleanly. Top-level keys include <code>jira_pat</code>, <code>api_version</code>, and <code>fast_thread_token</code> — the same names surfaced in the Pydantic <code>extra_forbidden</code> list.',
+    fullData: `{
+  "request_id": "a4f2c8e1-0c3b-4f91-9d2a-7e6b5c4d3a21",
+  "lease_id": "",
+  "data": {
+    "data": {
+      "jira_pat": "vault:v1:AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/==",
+      "api_version": "3",
+      "fast_thread_token": "vault:v1:ZzYyXxWwVuUtTsSrRqQpPoOnNmMlLkKjJ",
+      "site_url": "https://acme.atlassian.net",
+      "updated_at": "2025-11-02T18:44:12Z"
+    },
+    "metadata": {
+      "created_time": "2024-06-11T09:15:03.771Z",
+      "version": 14,
+      "custom_metadata": null
+    }
+  }
+}`,
+  },
+  {
+    tool: 'Jira Cloud REST · credential probe',
+    callBlock: `GET /rest/api/3/myself HTTP/1.1
+Host: acme.atlassian.net
+Authorization: Bearer ***
+Accept: application/json
+X-Atlassian-Token: no-check`,
+    resultSummary:
+      '<code>200 OK</code>. Account id and email match the expected automation user; no auth or connectivity failure — inconsistent with corrupted or missing secret material.',
+    fullData: `HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 8f3c1a2b-4d5e-6f70-8a9b-0c1d2e3f4a5b
+
+{
+  "account_id": "712020:deadbeef-cafe-babe-0000-111122223333",
+  "email": "runllm-jira-bot@acme.corp",
+  "display_name": "RunLLM Jira Integration",
+  "active": true,
+  "time_zone": "Etc/UTC"
+}`,
+  },
+];
+
+const toolCallsC: DemoToolCall[] = [
+  {
+    tool: 'MySQL · read-only replica',
+    callBlock: `mysql> SELECT et.id,
+    ->        et.tool_type_id,
+    ->        tt.slug AS tool_slug,
+    ->        eta.vault_secret_path
+    -> FROM external_tools et
+    -> INNER JOIN tool_types tt ON tt.id = et.tool_type_id
+    -> LEFT JOIN external_tool_auth eta ON eta.external_tool_id = et.id
+    -> WHERE et.id = 65\\G`,
+    resultSummary:
+      'Row exists; <code>tool_slug = jira</code>. <code>vault_secret_path</code> points at the same KV prefix validated under Hypothesis B — no evidence of a mismatched tool type or orphan foreign key.',
+    fullData: `*************************** 1. row ***************************
+               id: 65
+     tool_type_id: 12
+        tool_slug: jira
+vault_secret_path: secret/data/external-tools/65/jira
+        row_count: 1`,
+  },
+];
+---
+
+
+<section class="demo-inv" aria-labelledby="demo-inv-title">
+  <div class="container demo-inv-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Demo</span>
+    </nav>
+
+    <header class="demo-inv-header">
+      <p class="demo-inv-eyebrow">Sample investigation</p>
+      <p class="demo-inv-disclosure" id="demo-inv-disclosure">
+        This is a real investigation performed on RunLLM&rsquo;s production infrastructure. Potentially sensitive
+        information has been redacted.
+      </p>
+      <h1 id="demo-inv-title" class="demo-inv-title" aria-describedby="demo-inv-disclosure">
+        Elevated 500 rate —{' '}
+        <code class="demo-inv-title-route">/api/external-tools/65/config</code>{' '}
+        <span class="demo-inv-title-detail">(Jira)</span>
+      </h1>
+    </header>
+
+    <div class="demo-inv-body">
+      <!-- Timeline -->
+      <div class="demo-timeline">
+        <!-- 1. Trigger -->
+        <div class="demo-row">
+          <time class="demo-ts" data-demo-ts="trigger" datetime="">—</time>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot demo-line-dot--trigger" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <div class="demo-block-head">
+              <span class="demo-block-label">Triggered by RunLLM Predictive Issue Detection</span>
+            </div>
+            <div class="demo-trigger-box">
+              <div class="demo-trigger-brand">
+                <span class="demo-trigger-meta">SOURCE: PREDICTIVE DETECTION</span>
+                <img
+                  class="demo-trigger-mark"
+                  src="/favicon.svg"
+                  alt=""
+                  width="28"
+                  height="28"
+                  decoding="async"
+                />
+              </div>
+              <p class="demo-trigger-text" set:html={triggerDetail} />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Hypotheses -->
+        <div class="demo-row">
+          <span class="demo-ts demo-ts-rel" data-demo-ts="after-trigger">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-block-label">Generate hypotheses</p>
+            <p class="demo-hypothesis-hint">
+              Select a hypothesis to update the tool calls and report below.
+            </p>
+            <div
+              class="hypothesis-block"
+              role="radiogroup"
+              aria-label="Choose which hypothesis to preview"
+            >
+              {hypotheses.map((h) => (
+                <button
+                  type="button"
+                  class:list={['hypothesis-card', { 'is-selected': h.key === 'a' }]}
+                  data-report={h.key}
+                  role="radio"
+                  aria-checked={h.key === 'a' ? 'true' : 'false'}
+                >
+                  <div class="card-header">
+                    <div class="card-meta">
+                      <span class="card-id">HYPOTHESIS {h.id}</span>
+                      <span class="card-name-row">
+                        <span class="card-name">{h.name}</span>
+                        {h.key === 'a' && (
+                          <svg
+                            class="validate-check"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3 7l2.5 2.5L11 4"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        )}
+                        {(h.key === 'b' || h.key === 'c') && (
+                          <svg
+                            class="dismiss-x"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3.5 3.5l7 7M10.5 3.5l-7 7"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                        )}
+                      </span>
+                    </div>
+                    <div class="card-signals">
+                      <span class:list={['confidence-chip', `chip-${h.confidence}`]}>
+                        {confidenceLabel[h.confidence]}
+                      </span>
+                    </div>
+                  </div>
+                  <p class="card-desc" set:html={h.description} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- 3a. Hypothesis A — tool call -->
+        <div class="demo-row" data-tool-calls-row="a">
+          <span class="demo-ts demo-ts-rel" data-demo-ts="after-hypotheses-a">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-hypothesis-context">
+              Hypothesis {hypotheses[0].id} — {hypotheses[0].name}
+            </p>
+            <p class="demo-block-label demo-block-label--tool-call">
+              <span class="demo-tool-call-prefix">Tool call:</span>{' '}
+              <span class="demo-tool-call-name-inline">{toolCallsA[0].tool}</span>
+            </p>
+            <div class="demo-tool-calls-shell" aria-live="polite">
+              <article class="demo-tool-call demo-tool-call--single">
+                <pre class="demo-tool-call-pre"><code>{toolCallsA[0].callBlock}</code></pre>
+                <p class="demo-tool-call-result-label">Result (summary)</p>
+                <p class="demo-tool-call-result-p" set:html={toolCallsA[0].resultSummary} />
+                <details class="demo-tool-call-details">
+                  <summary class="demo-tool-call-summary-btn">See full data</summary>
+                  <pre class="demo-tool-call-pre demo-tool-call-pre--full"><code>{toolCallsA[0].fullData}</code></pre>
+                </details>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3b. Hypothesis B — tool call 1 -->
+        <div class="demo-row" data-tool-calls-row="b0" hidden>
+          <span class="demo-ts demo-ts-rel" data-demo-ts="after-hypotheses-b0">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-hypothesis-context">
+              Hypothesis {hypotheses[1].id} — {hypotheses[1].name}
+            </p>
+            <p class="demo-block-label demo-block-label--tool-call">
+              <span class="demo-tool-call-prefix">Tool call:</span>{' '}
+              <span class="demo-tool-call-name-inline">{toolCallsB[0].tool}</span>
+            </p>
+            <div class="demo-tool-calls-shell" aria-live="polite">
+              <article class="demo-tool-call demo-tool-call--single">
+                <pre class="demo-tool-call-pre"><code>{toolCallsB[0].callBlock}</code></pre>
+                <p class="demo-tool-call-result-label">Result (summary)</p>
+                <p class="demo-tool-call-result-p" set:html={toolCallsB[0].resultSummary} />
+                <details class="demo-tool-call-details">
+                  <summary class="demo-tool-call-summary-btn">See full data</summary>
+                  <pre class="demo-tool-call-pre demo-tool-call-pre--full"><code>{toolCallsB[0].fullData}</code></pre>
+                </details>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3b. Hypothesis B — tool call 2 -->
+        <div class="demo-row" data-tool-calls-row="b1" hidden>
+          <span class="demo-ts demo-ts-rel" data-demo-ts="between-tool-calls-b">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-block-label demo-block-label--tool-call">
+              <span class="demo-tool-call-prefix">Tool call:</span>{' '}
+              <span class="demo-tool-call-name-inline">{toolCallsB[1].tool}</span>
+            </p>
+            <div class="demo-tool-calls-shell" aria-live="polite">
+              <article class="demo-tool-call demo-tool-call--single">
+                <pre class="demo-tool-call-pre"><code>{toolCallsB[1].callBlock}</code></pre>
+                <p class="demo-tool-call-result-label">Result (summary)</p>
+                <p class="demo-tool-call-result-p" set:html={toolCallsB[1].resultSummary} />
+                <details class="demo-tool-call-details">
+                  <summary class="demo-tool-call-summary-btn">See full data</summary>
+                  <pre class="demo-tool-call-pre demo-tool-call-pre--full"><code>{toolCallsB[1].fullData}</code></pre>
+                </details>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3c. Hypothesis C — tool call -->
+        <div class="demo-row" data-tool-calls-row="c" hidden>
+          <span class="demo-ts demo-ts-rel" data-demo-ts="after-hypotheses-c">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-hypothesis-context">
+              Hypothesis {hypotheses[2].id} — {hypotheses[2].name}
+            </p>
+            <p class="demo-block-label demo-block-label--tool-call">
+              <span class="demo-tool-call-prefix">Tool call:</span>{' '}
+              <span class="demo-tool-call-name-inline">{toolCallsC[0].tool}</span>
+            </p>
+            <div class="demo-tool-calls-shell" aria-live="polite">
+              <article class="demo-tool-call demo-tool-call--single">
+                <pre class="demo-tool-call-pre"><code>{toolCallsC[0].callBlock}</code></pre>
+                <p class="demo-tool-call-result-label">Result (summary)</p>
+                <p class="demo-tool-call-result-p" set:html={toolCallsC[0].resultSummary} />
+                <details class="demo-tool-call-details">
+                  <summary class="demo-tool-call-summary-btn">See full data</summary>
+                  <pre class="demo-tool-call-pre demo-tool-call-pre--full"><code>{toolCallsC[0].fullData}</code></pre>
+                </details>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Generate report -->
+        <div class="demo-row">
+          <span class="demo-ts demo-ts-rel" data-demo-ts="after-tool-calls">—</span>
+          <div class="demo-line-cell">
+            <span class="demo-line-dot demo-line-dot--end" aria-hidden="true"></span>
+          </div>
+          <div class="demo-block">
+            <p class="demo-block-label">Generate report</p>
+            <div class="demo-answer-meta">
+              <div class="demo-answer-meta-row">
+                <span class="demo-k">Generated</span>
+                <time data-demo-ts="generated" datetime="">—</time>
+              </div>
+              <div class="demo-answer-meta-row">
+                <span class="demo-k">Actions</span>
+                <span>5</span>
+              </div>
+              <div class="demo-evidence-sources" aria-live="polite">
+                <span class="demo-k">Evidence sources</span>
+                <div class="demo-evidence-panel" data-evidence-content="a">
+                  <ul class="demo-evidence-list">
+                    <li>
+                      <img
+                        class="demo-evidence-logo"
+                        src="https://cdn.simpleicons.org/grafana/FF4680"
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        Grafana &mdash; request &amp; route logs (<code>runllm-prod</code> /{' '}
+                        <code>app/server</code>) tied to deploy window and 500 rate
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="demo-evidence-panel" data-evidence-content="b" hidden>
+                  <ul class="demo-evidence-list">
+                    <li>
+                      <span class="demo-evidence-icon-pair" aria-hidden="true">
+                        <img
+                          class="demo-evidence-logo"
+                          src="https://cdn.simpleicons.org/openapiinitiative/6BA539"
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <img
+                          class="demo-evidence-logo"
+                          src="https://cdn.simpleicons.org/kubernetes/326CE5"
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                      <span>
+                        REST API surface + GKE &mdash; ingress &amp; pod events for{' '}
+                        <code>GET /api/external-tools/65/config</code> and the backing workload (
+                        <code>us-central1</code>)
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="demo-evidence-panel" data-evidence-content="c" hidden>
+                  <ul class="demo-evidence-list">
+                    <li>
+                      <img
+                        class="demo-evidence-logo"
+                        src="https://cdn.simpleicons.org/mysql/4479A1"
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        MySQL &mdash; <code>external_tools</code>, <code>external_tool_auth</code>, and tool-type joins for id
+                        65
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-report-shell" aria-live="polite">
+              <div class="demo-report" data-report-content="a">
+                <p class="demo-report-overline">Full report</p>
+                <h2 class="demo-report-h">Alert summary</h2>
+                <p class="demo-report-p" set:html={reportAlertSummary} />
+                <h2 class="demo-report-h">Investigation plan</h2>
+                <p class="demo-report-p" set:html={investigationPlanA} />
+                <h2 class="demo-report-h">Root cause hypothesis</h2>
+                <p class="demo-report-p">
+                  The handler crashes in <code>read_from_vault(...)</code> → <code>JiraToolConfig(**data)</code> with{' '}
+                  <code>ConfigDict(extra=&quot;forbid&quot;)</code>. The raised <code>pydantic_core.ValidationError</code>{' '}
+                  lists unrecognized keys: <code>jira_pat</code>, <code>api_version</code>, and{' '}
+                  <code>fast_thread_token</code>. Commit <code>37ceda3</code> (<code>PR #4275</code>) tightened the{' '}
+                  <code>JiraToolConfig</code> schema; Grafana route metrics show the failure rate at ~20% on the day of
+                  deploy vs 0% the prior day.
+                </p>
+                <h2 class="demo-report-h">Remediation suggestions</h2>
+                <p class="demo-report-p">
+                  Implement backward-compatible read handling: map legacy Vault keys to the new fields, or migrate stored
+                  payloads to the updated schema before enforcing <code>extra=&quot;forbid&quot;</code> on read paths.
+                </p>
+              </div>
+
+              <div class="demo-report demo-report--alt" data-report-content="b" hidden>
+                <p class="demo-report-overline">Full report</p>
+                <h2 class="demo-report-h">Alert summary</h2>
+                <p class="demo-report-p" set:html={reportAlertSummary} />
+                <h2 class="demo-report-h">Investigation plan</h2>
+                <p class="demo-report-p" set:html={investigationPlanB} />
+                <h2 class="demo-report-h">Hypothesis validation</h2>
+                <p class="demo-report-p">
+                  We read the live Vault entry for tool 65 and validated JSON shape and key set against the expected
+                  template. The payload was well-formed; no spurious or corrupted fields were detected. The agent ran an
+                  authenticated probe against Jira using the stored credential reference; the request completed
+                  successfully, confirming the secret material resolves and authorizes correctly.
+                </p>
+                <h2 class="demo-report-h">Conclusion</h2>
+                <p class="demo-report-p">
+                  Hypothesis B (Bad Vault Data) is not supported by evidence: the Vault entry is not malformed, and the
+                  credential check passed.
+                </p>
+              </div>
+
+              <div class="demo-report demo-report--alt" data-report-content="c" hidden>
+                <p class="demo-report-overline">Full report</p>
+                <h2 class="demo-report-h">Alert summary</h2>
+                <p class="demo-report-p" set:html={reportAlertSummary} />
+                <h2 class="demo-report-h">Investigation plan</h2>
+                <p class="demo-report-p" set:html={investigationPlanC} />
+                <h2 class="demo-report-h">Hypothesis validation</h2>
+                <p class="demo-report-p">
+                  We inspected the <code>external_tools</code> record for id 65 and verified <code>tool_type_id</code>{' '}
+                  matches the Jira integration. Related auth and deployment rows were consistent; there was no
+                  cross-type mapping or stale foreign key that would load another tool type&rsquo;s Vault payload.
+                </p>
+                <h2 class="demo-report-h">Conclusion</h2>
+                <p class="demo-report-p">
+                  Hypothesis C (Tool Type Bug) is not supported by evidence: the database row is valid and consistent
+                  with a Jira external tool.
+                </p>
+              </div>
+            </div>
+
+            <p class="demo-feedback-hint">
+              <span class="demo-feedback-muted">Add feedback</span> — this is a static demo of {brand.name}.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo-inv {
+    padding-block: var(--sp-12);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .demo-inv-inner {
+    max-width: var(--container);
+    min-width: 0;
+  }
+
+  /* Breadcrumb — STYLE.md */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-bottom: var(--sp-5);
+  }
+  .breadcrumb a {
+    color: var(--text-tertiary);
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+  .breadcrumb a:hover {
+    color: var(--text-secondary);
+  }
+  .breadcrumb-sep {
+    color: var(--border-default);
+  }
+
+  .demo-inv-header {
+    margin-bottom: var(--sp-10);
+  }
+
+  .demo-inv-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-2);
+  }
+
+  .demo-inv-disclosure {
+    margin: 0;
+    padding-bottom: var(--sp-6);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .demo-inv-title {
+    font-size: clamp(var(--text-xl), 2.5vw, var(--text-2xl));
+    font-weight: 700;
+    line-height: var(--lh-2xl);
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  /** Route segment: mono at headline scale so it reads like an alert title, not body code */
+  .demo-inv-title-route {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .demo-inv-title-detail {
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .demo-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10);
+  }
+
+  .demo-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1.25rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: flex-start;
+  }
+
+  /* [hidden] alone loses to .demo-row { display: grid }; keep non-selected tool steps out of layout */
+  .demo-row[hidden] {
+    display: none;
+  }
+
+  .demo-ts {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    padding-top: 0.2rem;
+    text-align: right;
+  }
+
+  .demo-line-cell {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 100%;
+    padding-top: 0.35rem;
+  }
+
+  .demo-line-cell::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: calc(-1 * var(--sp-10));
+    width: 1px;
+    background: var(--border-subtle);
+  }
+
+  .demo-row:last-child .demo-line-cell::before {
+    bottom: 0.5rem;
+  }
+
+  .demo-line-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-default);
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .demo-line-dot--trigger {
+    background: var(--signal-amber-fg);
+    box-shadow: 0 0 0 3px var(--signal-amber-bg);
+  }
+
+  .demo-line-dot--end {
+    background: var(--signal-green-fg);
+    box-shadow: 0 0 0 3px var(--signal-green-bg);
+  }
+
+  /* minmax(0,1fr) on .demo-row + min-width here lets long <pre> scroll instead of widening the page */
+  .demo-block {
+    min-width: 0;
+  }
+
+  .demo-block-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-3);
+    display: block;
+  }
+
+  .demo-hypothesis-hint {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-sm);
+    color: var(--text-tertiary);
+    margin: 0 0 var(--sp-4);
+    max-width: 42rem;
+  }
+
+  .demo-hypothesis-context {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .demo-block-label--tool-call {
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .demo-tool-call-prefix {
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .demo-tool-call-name-inline {
+    font-weight: 500;
+    color: var(--text-primary);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .demo-block-head {
+    margin-bottom: var(--sp-3);
+  }
+
+  .demo-trigger-box {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .demo-trigger-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-3);
+  }
+
+  .demo-trigger-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  .demo-trigger-mark {
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+  }
+
+  .demo-trigger-text {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .demo-trigger-text :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .demo-trigger-text :global(strong) {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Hypothesis cards — aligned with HypothesisBlock.astro */
+  .hypothesis-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .hypothesis-card {
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default);
+    font: inherit;
+    color: inherit;
+  }
+
+  .hypothesis-card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .hypothesis-card.is-selected:hover {
+    border-color: var(--brand-cta);
+    background: color-mix(in srgb, var(--brand-cta) 6%, var(--surface-raised));
+  }
+
+  .hypothesis-card:focus-visible {
+    outline: 2px solid var(--brand-cta-ring);
+    outline-offset: 2px;
+  }
+
+  .hypothesis-card.is-selected {
+    border-color: var(--brand-cta);
+    background: color-mix(in srgb, var(--brand-cta) 4%, var(--surface-raised));
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-3);
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .card-id {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.07em;
+  }
+
+  .card-name-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+  }
+
+  .card-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+  }
+
+  .validate-check {
+    color: var(--signal-green-fg);
+    flex-shrink: 0;
+  }
+
+  .dismiss-x {
+    color: var(--signal-red-fg);
+    flex-shrink: 0;
+  }
+
+  .card-signals {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .confidence-chip {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .chip-high {
+    color: var(--signal-green-fg);
+    background: var(--signal-green-bg);
+  }
+
+  .chip-medium {
+    color: var(--signal-amber-fg);
+    background: var(--signal-amber-bg);
+  }
+
+  .card-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .card-desc :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .demo-answer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5) var(--sp-8);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    padding: var(--sp-4) var(--sp-5);
+    margin-bottom: var(--sp-4);
+  }
+
+  .demo-answer-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 8rem;
+  }
+
+  .demo-k {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .demo-answer-meta-row time,
+  .demo-answer-meta-row span:last-child {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .demo-evidence-sources {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding-top: var(--sp-4);
+    margin-top: var(--sp-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .demo-evidence-panel[hidden] {
+    display: none;
+  }
+
+  .demo-evidence-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .demo-evidence-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .demo-evidence-list li > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .demo-evidence-logo {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .demo-evidence-icon-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .demo-evidence-list :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .demo-report-shell {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .demo-tool-calls-shell {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .demo-report-overline {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: var(--sp-5);
+  }
+
+  .demo-report-h {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-2);
+    margin-top: var(--sp-5);
+  }
+
+  .demo-report-h:first-of-type {
+    margin-top: 0;
+  }
+
+  .demo-report-p {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .demo-report-p :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .demo-tool-call--single {
+    margin: 0;
+  }
+
+  .demo-tool-call-pre {
+    margin: 0 0 var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--surface-base);
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    color: var(--text-primary);
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .demo-tool-call-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+  }
+
+  .demo-tool-call-result-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: var(--sp-2);
+  }
+
+  .demo-tool-call-details {
+    margin-top: var(--sp-3);
+  }
+
+  .demo-tool-call-summary-btn {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    cursor: pointer;
+    list-style: none;
+    padding: var(--sp-2) 0;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .demo-tool-call-summary-btn::-webkit-details-marker {
+    display: none;
+  }
+
+  .demo-tool-call-summary-btn::before {
+    content: '▸ ';
+    display: inline-block;
+    transition: transform var(--duration-mid) var(--ease-default);
+    color: var(--text-tertiary);
+  }
+
+  .demo-tool-call-details[open] .demo-tool-call-summary-btn::before {
+    transform: rotate(90deg);
+  }
+
+  .demo-tool-call-summary-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .demo-tool-call-pre--full {
+    margin-top: var(--sp-3);
+    margin-bottom: 0;
+  }
+
+  .demo-tool-call-result-p {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0 0 var(--sp-3);
+  }
+
+  .demo-tool-call-result-p :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .demo-feedback-hint {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--sp-4);
+  }
+
+  .demo-feedback-muted {
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .demo-inv {
+      padding-block: var(--sp-8);
+    }
+
+    .demo-inv-inner {
+      padding-inline: var(--sp-4);
+    }
+
+    .demo-inv-header {
+      margin-bottom: var(--sp-8);
+    }
+
+    .demo-inv-disclosure {
+      padding-bottom: var(--sp-5);
+    }
+
+    .demo-timeline {
+      gap: var(--sp-8);
+    }
+
+    .demo-row {
+      grid-template-columns: 3.25rem 1rem minmax(0, 1fr);
+      gap: var(--sp-3);
+    }
+
+    .demo-line-cell::before {
+      bottom: calc(-1 * var(--sp-8));
+    }
+
+    .demo-trigger-box {
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .demo-tool-calls-shell,
+    .demo-report-shell {
+      padding: var(--sp-4) var(--sp-4);
+    }
+
+    .hypothesis-card {
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .confidence-chip {
+      font-size: 0.625rem;
+      padding: 2px var(--sp-1);
+    }
+
+    .card-desc {
+      font-size: var(--text-xs);
+    }
+
+    .demo-answer-meta {
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .demo-answer-meta-row {
+      min-width: 0;
+    }
+
+    .demo-report-p {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* Narrow phones: stack timeline rows, replace vertical spine with a simple left rule */
+  @media (max-width: 480px) {
+    .demo-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-2);
+    }
+
+    .demo-line-cell {
+      display: none;
+    }
+
+    .demo-ts {
+      text-align: left;
+      padding-top: 0;
+    }
+
+    .demo-block {
+      padding-left: var(--sp-3);
+      border-left: 2px solid var(--border-subtle);
+    }
+  }
+</style>

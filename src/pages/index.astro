@@ -2,12 +2,13 @@
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Hero from '@/components/Hero.astro';
-import Problem from '@/components/Problem.astro';
-import Features from '@/components/Features.astro';
-import WhyRunLLM from '@/components/WhyRunLLM.astro';
 import Customers from '@/components/Customers.astro';
+import WhyOthers from '@/components/WhyOthers.astro';
+import ApproachConcept from '@/components/ApproachConcept.astro';
+import InProduction from '@/components/InProduction.astro';
 import Team from '@/components/Team.astro';
-import CtaBanner from '@/components/CtaBanner.astro';
+import Eval from '@/components/Eval.astro';
+import BlogSection from '@/components/BlogSection.astro';
 import Footer from '@/components/Footer.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { homepage } from '@/config/content';
@@ -17,16 +18,35 @@ const cms = await sanityClient.fetch(
   { id: 'singleton-homePage' }
 );
 
-const hero      = cms?.hero      ?? homepage.hero;
+const hero = { ...homepage.hero, ...(cms?.hero ?? {}) };
+
 const customers = {
   intro: cms?.customers?.intro ?? homepage.customers.intro,
   logos: homepage.customers.logos,
 };
-const problem   = cms?.problem   ?? homepage.problem;
-const features  = cms?.features  ?? homepage.features;
-const why       = cms?.why       ?? homepage.why;
-const team      = cms?.team      ?? homepage.team;
-const ctaBanner = cms?.ctaBanner ?? homepage.ctaBanner;
+
+const whyOthers = {
+  eyebrow:     cms?.whyOthers?.eyebrow     ?? homepage.whyOthers.eyebrow,
+  heading:     cms?.whyOthers?.heading     ?? homepage.whyOthers.heading,
+  cards:       cms?.whyOthers?.cards       ?? homepage.whyOthers.cards,
+  closingText: cms?.whyOthers?.closingText ?? homepage.whyOthers.closingText,
+};
+
+const inProduction = {
+  eyebrow:  cms?.inProduction?.eyebrow  ?? '04 — In Production',
+  intro:    cms?.inProduction?.intro    ?? '',
+  stats:    cms?.inProduction?.stats    ?? [],
+};
+
+const team = {
+  label:    cms?.team?.label    ?? homepage.team.label,
+  heading:  cms?.team?.heading,
+  body:     cms?.team?.body     ?? homepage.team.body,
+  videoUrl: cms?.team?.videoUrl,
+};
+
+const evalSection = cms?.eval ?? null;
+const blogSection = cms?.blog ?? null;
 
 const seoTitle       = cms?.seo?.title       ?? 'RunLLM — The AI SRE That Plays Offense';
 const seoDescription = cms?.seo?.description ?? homepage.hero.subheadline;
@@ -39,11 +59,12 @@ const canonical      = Astro.url.href;
   <main>
     <Hero {...hero} />
     <Customers {...customers} />
-    <Problem {...problem} />
-    <Features {...features} />
-    <WhyRunLLM {...why} />
+    <WhyOthers {...whyOthers} />
+    <ApproachConcept />
+    <InProduction {...inProduction} />
     <Team {...team} />
-    <CtaBanner {...ctaBanner} />
+    {evalSection && <Eval {...evalSection} />}
+    {blogSection && <BlogSection {...blogSection} />}
   </main>
   <Footer />
 </Layout>

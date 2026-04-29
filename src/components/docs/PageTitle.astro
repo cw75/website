@@ -1,0 +1,92 @@
+---
+/**
+ * Docs page title with breadcrumbs above the H1.
+ * Mirrors the marketing-site Breadcrumb pattern from STYLE.md
+ * (mono, --text-tertiary, "/" separators).
+ */
+// Same value Starlight uses internally; the in-page anchor for the H1.
+const PAGE_TITLE_ID = '_top';
+
+const route = Astro.locals.starlightRoute;
+const title = route.entry.data.title;
+const pathname = Astro.url.pathname.replace(/\/$/, ''); // strip trailing /
+
+// Section labels for intermediate URL segments. Only segments listed
+// here with an `href` get rendered as a link; bare labels (no href)
+// are non-clickable group headers (those URLs don't have index pages).
+const sections: Record<string, { label: string; href?: string }> = {
+  '': { label: 'Docs', href: '/docs/' },
+  'data-sources': { label: 'Data Sources', href: '/docs/data-sources/' },
+  'knowledge': { label: 'Knowledge' },
+  'sre-tools': { label: 'SRE Tools' },
+  'deployments': { label: 'Deploy Your Agent' },
+};
+
+type Crumb = { label: string; href?: string };
+const crumbs: Crumb[] = [];
+
+const segments = pathname.split('/').filter(Boolean); // ['docs', 'data-sources', 'knowledge', 'notion']
+if (segments[0] === 'docs') {
+  crumbs.push({ label: 'Docs', href: '/docs/' });
+  // Intermediate segments (everything except the leaf)
+  for (let i = 1; i < segments.length - 1; i++) {
+    const seg = segments[i];
+    const known = sections[seg];
+    if (known) crumbs.push({ label: known.label, href: known.href });
+    else {
+      // Fall back: title-case the segment, no href
+      crumbs.push({ label: seg.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) });
+    }
+  }
+}
+
+// Don't render breadcrumbs on the docs root — only one crumb means
+// there's nothing to drill from.
+const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
+---
+
+{showCrumbs && (
+  <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+    {crumbs.map((c, i) => (
+      <>
+        {i > 0 && <span class="docs-breadcrumb-sep">/</span>}
+        {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+      </>
+    ))}
+  </nav>
+)}
+
+<h1 id={PAGE_TITLE_ID}>{title}</h1>
+
+<style>
+  .docs-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-4);
+    margin-bottom: 0.75rem;
+  }
+  .docs-breadcrumb a {
+    color: var(--sl-color-gray-4);
+    text-decoration: none;
+    transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .docs-breadcrumb a:hover {
+    color: var(--sl-color-gray-3);
+  }
+  .docs-breadcrumb-sep {
+    color: var(--sl-color-gray-5);
+  }
+
+  h1 {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-h1);
+    line-height: var(--sl-line-height-headings);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--sl-color-white);
+  }
+</style>

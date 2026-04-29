@@ -175,6 +175,64 @@ Rules:
 
 ---
 
+## Mobile Responsiveness
+
+The site uses custom CSS `@media` queries — never Tailwind breakpoint prefixes (`sm:`, `md:`, `lg:`).
+
+### Breakpoints
+
+| Breakpoint | Target | Usage |
+|---|---|---|
+| `max-width: 768px` | Tablet + mobile | Primary breakpoint — all major layout shifts happen here |
+| `max-width: 640px` | Small phones | Typography, spacing, and compact grid adjustments |
+| `max-width: 480px` | Very small phones | Last-resort single-column fallbacks (e.g., footer) |
+
+### Layout patterns at 768px
+
+- **Grids → single column.** `<Section>` split layouts (`split-60-40`, `split-50-50`) collapse to `grid-template-columns: 1fr`. The hero inner grid (`3fr 2fr`) does the same.
+- **Flex rows → columns.** Horizontal flex containers (hero actions, footer main) switch to `flex-direction: column`.
+- **Nav hides, hamburger shows.** `.nav-links` and `.nav-cta` are `display: none`; the `.hamburger` button appears. Mobile menu state is toggled via JS using the HTML `hidden` attribute.
+
+### Layout patterns at 640px
+
+- **Logo row.** Logos wrap (`flex-wrap: wrap`) and scale down (110×26 px → 72×16 px).
+- **NumberedList.** Three-column grid narrows to two columns; description moves to `grid-column: 2`.
+- **Team stats.** Flex row becomes a `2-column grid`.
+- **CtaBanner.** Headline drops from `clamp(--text-3xl, 4vw, --text-5xl)` to `--text-2xl`; CTA button becomes `width: 100%`.
+
+### Typography scaling
+
+Use `clamp()` for fluid type on desktop; drop to a static token at the mobile breakpoint. Do not write multiple media query overrides for the same element — one `clamp()` on desktop and one override at `≤768px` is enough.
+
+```css
+/* desktop */
+font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl));
+
+/* ≤768px */
+@media (max-width: 768px) {
+  font-size: var(--text-3xl);
+}
+```
+
+### Spacing at mobile
+
+Reduce vertical rhythm one step at the primary breakpoint. Do not use per-section padding overrides — if a section feels too spacious on mobile, reduce the `<Section>` shell's padding token value.
+
+| Desktop | Mobile |
+|---|---|
+| `--sp-24` section padding | `--sp-12` |
+| `--sp-16` gap between split columns | `--sp-10` |
+| `--sp-20` hero padding | `--sp-12` |
+
+### Rules
+
+1. Write mobile styles inside `@media (max-width: …)` blocks at the bottom of each component's `<style>` tag — never in separate files.
+2. Default styles are desktop-first. Override only what changes; do not duplicate unchanged properties inside a media query.
+3. Never use `!important` to force mobile overrides. If specificity is a problem, restructure the selectors.
+4. Do not introduce a new breakpoint value not in the table above without updating this guide.
+
+---
+
 ## Token Migration Notes
 
 The `BACKWARD-COMPATIBILITY ALIASES` section in `tokens.css` maps old token names (`--bg`, `--text`, `--border`, etc.) to their canonical new equivalents (`--surface-base`, `--text-primary`, `--border-subtle`). Existing components continue to work unchanged. As components are refactored, migrate them to the new names and remove the corresponding alias. When all aliases are gone, delete that section entirely.

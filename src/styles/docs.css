@@ -1,0 +1,294 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Starlight overrides — wire docs to RunLLM design tokens.
+
+   Strategy: override only the public Starlight CSS vars. We hard-code
+   token values here (instead of `var(--surface-base)`) because the
+   marketing tokens.css flips on `prefers-color-scheme`, while
+   Starlight switches via `[data-theme]`. Keeping the two systems
+   independent avoids the user landing on a light OS but a dark theme
+   and getting mismatched colors.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Light theme ──────────────────────────────────────────────── */
+:root {
+  /* Fonts — match the marketing site (Inter / JetBrains Mono) */
+  --sl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Surfaces — page never starts on white */
+  --sl-color-bg:             #F2F3F5;
+  --sl-color-bg-nav:         #F2F3F5;
+  --sl-color-bg-sidebar:     #F2F3F5;
+  --sl-color-bg-inline-code: #FFFFFF;
+
+  /* Text — three tiers map onto Starlight's six-step gray scale */
+  --sl-color-white:  #1C2033;  /* used by h1/h2/h3 */
+  --sl-color-gray-1: #1C2033;  /* headings */
+  --sl-color-gray-2: #1C2033;  /* body */
+  --sl-color-gray-3: #5B6280;  /* secondary text */
+  --sl-color-gray-4: #8D93A8;  /* tertiary */
+  --sl-color-gray-5: #CBD0DC;  /* border-default */
+  --sl-color-gray-6: #E2E5EC;  /* border-subtle */
+
+  --sl-color-text:        #1C2033;
+  --sl-color-text-accent: #1C2033;
+
+  --sl-color-hairline-light: #E2E5EC;
+  --sl-color-hairline:       #E2E5EC;
+  --sl-color-hairline-shade: #CBD0DC;
+
+  /* Brand blue — kept for Starlight's accent slot but most surfaces
+     below override it explicitly so it only appears on the logo,
+     CTA, and a couple of intentional spots. */
+  --sl-color-accent-low:  rgba(10, 64, 255, 0.08);
+  --sl-color-accent:      #0A40FF;
+  --sl-color-accent-high: #0A40FF;
+
+  /* Type scale — closer to the marketing site's --text-* */
+  --sl-text-h1: 2.25rem;        /* 36px — was 35px, near-identical */
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.25;
+}
+
+/* ── Dark theme ──────────────────────────────────────────────── */
+:root[data-theme='dark'] {
+  --sl-color-bg:             #0B0E1C;
+  --sl-color-bg-nav:         #0B0E1C;
+  --sl-color-bg-sidebar:     #0B0E1C;
+  --sl-color-bg-inline-code: #131827;
+
+  --sl-color-white:  #E8ECFA;
+  --sl-color-gray-1: #E8ECFA;
+  --sl-color-gray-2: #E8ECFA;
+  --sl-color-gray-3: #8490B8;
+  --sl-color-gray-4: #565E80;
+  --sl-color-gray-5: #2A3454;
+  --sl-color-gray-6: #1E2540;
+
+  --sl-color-text:        #E8ECFA;
+  --sl-color-text-accent: #E8ECFA;
+
+  --sl-color-hairline-light: #1E2540;
+  --sl-color-hairline:       #1E2540;
+  --sl-color-hairline-shade: #2A3454;
+
+  --sl-color-accent-low:  rgba(107, 155, 250, 0.12);
+  --sl-color-accent:      #6B9BFA;
+  --sl-color-accent-high: #6B9BFA;
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Asides (callouts) — re-tinted with the signal palette.
+     note    → neutral secondary (informational, no urgency)
+     tip     → signal green     (positive guidance)
+     caution → signal amber     (warning)
+     danger  → signal red       (critical)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.starlight-aside {
+  border-radius: 4px;
+  border-inline-start-width: 2px;
+}
+
+.starlight-aside--note {
+  --sl-color-asides-text-accent: #5B6280;
+  --sl-color-asides-border:      #CBD0DC;
+  background-color: #FFFFFF;
+}
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: #1A7A4A;
+  --sl-color-asides-border:      #1A7A4A;
+  background-color: rgba(26, 122, 74, 0.06);
+}
+.starlight-aside--caution {
+  --sl-color-asides-text-accent: #8C5F00;
+  --sl-color-asides-border:      #8C5F00;
+  background-color: rgba(140, 95, 0, 0.07);
+}
+.starlight-aside--danger {
+  --sl-color-asides-text-accent: #BF2D3B;
+  --sl-color-asides-border:      #BF2D3B;
+  background-color: rgba(191, 45, 59, 0.06);
+}
+
+[data-theme='dark'] .starlight-aside--note {
+  --sl-color-asides-text-accent: #8490B8;
+  --sl-color-asides-border:      #2A3454;
+  background-color: #131827;
+}
+[data-theme='dark'] .starlight-aside--tip {
+  --sl-color-asides-text-accent: #2DB56E;
+  --sl-color-asides-border:      #2DB56E;
+  background-color: rgba(45, 181, 110, 0.10);
+}
+[data-theme='dark'] .starlight-aside--caution {
+  --sl-color-asides-text-accent: #D4A020;
+  --sl-color-asides-border:      #D4A020;
+  background-color: rgba(212, 160, 32, 0.10);
+}
+[data-theme='dark'] .starlight-aside--danger {
+  --sl-color-asides-text-accent: #E04455;
+  --sl-color-asides-border:      #E04455;
+  background-color: rgba(224, 68, 85, 0.10);
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Inline links — soft underline, brand blue on hover.
+   Brand blue dominating every link is the anti-pattern STYLE.md
+   warns about; this gives links emphasis without flooding the page.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-gray-5);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1),
+              text-decoration-color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  color: var(--sl-color-accent);
+  text-decoration-color: var(--sl-color-accent);
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Sidebar — uniform thin mono (STYLE.md: --font-mono, label scale like
+   breadcrumb). #starlight__sidebar beats Starlight scoped `.large` rules.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+#starlight__sidebar .sidebar-content,
+#starlight__sidebar .sidebar-content a,
+#starlight__sidebar .sidebar-content details > summary,
+#starlight__sidebar .sidebar-content .group-label,
+#starlight__sidebar .sidebar-content .group-label .large {
+  font-family: var(--sl-font-mono) !important;
+  font-size: var(--sl-text-xs) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+#starlight__sidebar .sidebar-content a {
+  color: var(--sl-color-gray-2) !important;
+}
+
+#starlight__sidebar .sidebar-content a[aria-current='page'],
+#starlight__sidebar .sidebar-content a[aria-current='page']:hover,
+#starlight__sidebar .sidebar-content a[aria-current='page']:focus {
+  background-color: color-mix(in srgb, var(--sl-color-accent) 10%, transparent) !important;
+  color: var(--sl-color-accent) !important;
+  font-family: var(--sl-font-mono) !important;
+  font-size: var(--sl-text-xs) !important;
+  font-weight: 400 !important;
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Right-rail "On this page" — match sidebar (sans, no all-caps label).
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+#starlight__on-this-page,
+#starlight__on-this-page--mobile {
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--sl-color-gray-2);
+}
+
+.right-sidebar a[aria-current='true'] {
+  color: var(--sl-color-accent);
+  font-weight: 500;
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Inline code — paper-thin border, surface-raised fill.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.sl-markdown-content :not(a) > code:not(:where(.not-content *)) {
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Pagination (Previous / Next) — compact mono cards.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.pagination-links {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: var(--sp-4, 1rem) !important;
+  justify-content: space-between;
+}
+.pagination-links a {
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: min(18rem, 100%) !important;
+  flex: 0 1 18rem !important;
+  gap: var(--sp-3, 0.75rem) !important;
+  padding: var(--sp-3, 0.75rem) var(--sp-4, 1rem) !important;
+  font-family: var(--sl-font-mono) !important;
+  font-size: var(--text-xs, var(--sl-text-xs)) !important;
+  font-weight: 400 !important;
+  line-height: var(--lh-xs, 1.4) !important;
+  transition: border-color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pagination-links a:hover {
+  border-color: var(--sl-color-gray-5) !important;
+}
+.pagination-links a[rel='next'] {
+  margin-inline-start: auto;
+}
+.pagination-links .link-title {
+  color: var(--sl-color-white);
+  font-family: inherit !important;
+  font-size: var(--text-sm, var(--sl-text-sm)) !important;
+  font-weight: 500 !important;
+  line-height: var(--lh-sm, 1.5) !important;
+}
+.pagination-links svg {
+  width: var(--sp-5, 1.25rem);
+  height: var(--sp-5, 1.25rem);
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Header & sidebar borders — hairline, no shadow.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  box-shadow: none;
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   <details> blocks (used in data-sources index) — flat, hairline.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.sl-markdown-content details {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  background: var(--sl-color-bg-inline-code);
+}
+.sl-markdown-content details + details {
+  margin-top: 0.75rem;
+}
+.sl-markdown-content details summary {
+  cursor: pointer;
+  font-weight: 500;
+}

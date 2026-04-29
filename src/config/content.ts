@@ -13,7 +13,7 @@ export const homepage = {
     hypotheses: [
       {
         id: "A",
-        name: "SchemaDrift",
+        name: "Schema Drift",
         confidence: "high" as const,
         selected: true,
         description:
@@ -22,14 +22,17 @@ export const homepage = {
       },
       {
         id: "B",
-        name: "StaleCredentialCache",
+        name: "Stale Credential Cache",
         confidence: "medium" as const,
         description:
           'The <code>external_tool_auth</code> TTL dropped from <code>3600s</code> to <code>300s</code> in <code>v2.3.1</code>, ' +
           'so tokens may expire mid-request and produce the intermittent <code>401</code>s on <code>/api/external-tools/{id}/config</code>.',
       },
     ],
-    hypothesisCaption: "From a real investigation. Customer name redacted.",
+    hypothesisCaption:
+      "Real investigation on RunLLM production; sensitive details redacted.",
+    hypothesisCaptionMoreHref: "/demo",
+    hypothesisCaptionMoreLabel: "See more",
   },
 
   problem: {
@@ -41,6 +44,25 @@ export const homepage = {
       "When incidents pile up, product development stops, and people burn out.",
     quoteAuthor: "Director of SRE, Enterprise CX Automation",
     sources: "Sources: Stripe Developer Coefficient, Google SRE Book",
+  },
+
+  whyOthers: {
+    eyebrow: '02 — Why Other AI SREs Don\'t Work',
+    heading: 'High Maintenance. Poor Coverage.',
+    cards: [
+      {
+        title: 'Others Require Alert Thresholds',
+        description:
+          'You have to instrument, tune thresholds for each data stream, and anticipate every failure mode worth watching. Miss one, and you\'re blind to it.',
+      },
+      {
+        title: 'Others Require Runbooks',
+        description:
+          'You document every investigation workflow before it\'s needed. Maintain them as your stack evolves. When something novel breaks, there\'s no runbook and no investigation.',
+      },
+    ],
+    closingText:
+      'Without doing both, your AI SRE is purely reactive — and only to failures someone already anticipated.',
   },
 
   features: {

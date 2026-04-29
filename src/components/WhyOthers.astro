@@ -1,0 +1,458 @@
+---
+import Section from '@/components/primitives/Section.astro';
+
+interface Card {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  cards?: Card[];
+  closingText?: string;
+}
+
+const { eyebrow, heading, cards = [], closingText } = Astro.props;
+const thresholdCard = cards[0];
+const runbookCard = cards[1];
+---
+
+<Section eyebrow={eyebrow} heading={heading} layout="full">
+  {thresholdCard && runbookCard && (
+    <div class="why-scene">
+      <p class="sr-only">
+        The metric stays below the alert threshold for most of the chart, then crosses it.
+        Marker 1 identifies the threshold crossing. The area above the threshold after that crossing is labeled no runbook coverage,
+        and marker 2 identifies the uncovered alert territory.
+      </p>
+
+      <div class="chart-scene" aria-hidden="true">
+        <div class="chart-grid"></div>
+        <div class="chart-axis chart-axis-y">api latency</div>
+        <div class="chart-axis chart-axis-x">time</div>
+
+        <div class="threshold-line">
+          <span class="threshold-label">
+            <span class="threshold-label-marker">1</span>
+            <span>alert threshold</span>
+          </span>
+        </div>
+
+        <div class="coverage-zone">
+          <span class="coverage-label">
+            <span class="coverage-label-marker">2</span>
+            <span>no runbook coverage</span>
+          </span>
+        </div>
+
+        <svg class="metric-trace" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path
+            class="trace-below"
+            d="M12 78 C17 76 21 79 25 77 C30 73 33 50 36 47 C39 51 41 73 47 71 C54 68 60 73 66 62 C69 56 70 47 70.8 42"
+          />
+          <path
+            class="trace-above"
+            d="M70.8 42 C73 36 78 33 82 35 C86 37 89 30 94 31"
+          />
+        </svg>
+      </div>
+
+      <div class="explainers">
+        <article class="explainer">
+          <div class="explainer-kicker">
+            <span class="note-marker note-marker-1">1</span>
+            <span>threshold model</span>
+          </div>
+          <h3>{thresholdCard.title}</h3>
+          <p>{thresholdCard.description}</p>
+        </article>
+
+        <article class="explainer">
+          <div class="explainer-kicker">
+            <span class="note-marker note-marker-2">2</span>
+            <span>runbook coverage</span>
+          </div>
+          <h3>{runbookCard.title}</h3>
+          <p>{runbookCard.description}</p>
+        </article>
+      </div>
+
+      {closingText && <p class="takeaway">{closingText}</p>}
+    </div>
+  )}
+</Section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .why-scene {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .chart-scene {
+    position: relative;
+    height: clamp(18rem, 27vw, 23rem);
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .chart-grid {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 100% var(--sp-16), var(--sp-20) 100%;
+    opacity: 0.74;
+  }
+
+  .chart-axis,
+  .threshold-label,
+  .coverage-label,
+  .explainer-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .chart-axis {
+    position: absolute;
+    z-index: 2;
+    color: var(--text-tertiary);
+  }
+
+  .chart-axis-y {
+    top: var(--sp-6);
+    left: var(--sp-6);
+    text-align: left;
+  }
+
+  .chart-axis-x {
+    right: var(--sp-6);
+    bottom: var(--sp-6);
+  }
+
+  .threshold-line {
+    position: absolute;
+    z-index: 4;
+    left: var(--sp-6);
+    right: var(--sp-8);
+    top: 42%;
+    border-top: 1px dashed #DC2626;
+  }
+
+  .threshold-label {
+    position: absolute;
+    top: calc(var(--sp-1) * -7);
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    white-space: nowrap;
+    text-align: left;
+    color: #DC2626;
+  }
+
+  .threshold-label-marker {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--sp-5);
+    height: var(--sp-5);
+    padding-block-start: 0.08em;
+    border: 1px solid #DC2626;
+    border-radius: var(--radius-full);
+    background: var(--surface-raised);
+    color: #DC2626;
+    flex: 0 0 var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+
+  .coverage-zone {
+    position: absolute;
+    z-index: 3;
+    top: var(--sp-8);
+    right: var(--sp-12);
+    left: 70.8%;
+    bottom: 58%;
+    border: 1px solid #DC2626;
+    background: var(--signal-red-bg);
+  }
+
+  .coverage-label {
+    position: absolute;
+    top: var(--sp-4);
+    left: var(--sp-4);
+    right: var(--sp-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    color: #DC2626;
+  }
+
+  .coverage-label-marker {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--sp-5);
+    height: var(--sp-5);
+    padding-block-start: 0.08em;
+    flex: 0 0 var(--sp-5);
+    border: 1px solid #DC2626;
+    border-radius: var(--radius-full);
+    background: #DC2626;
+    color: var(--surface-raised);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+
+  .metric-trace {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .trace-below,
+  .trace-above {
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  .trace-below {
+    stroke: #6B7280;
+  }
+
+  .trace-above {
+    stroke: #DC2626;
+  }
+
+  .note-marker {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding-block-start: 0.08em;
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+
+  .explainers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .explainer {
+    display: grid;
+    gap: var(--sp-3);
+    padding: var(--sp-5);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .explainer-kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    color: var(--text-tertiary);
+  }
+
+  .note-marker {
+    flex: 0 0 var(--sp-5);
+    width: var(--sp-5);
+    height: var(--sp-5);
+    transform: translateY(-1px);
+  }
+
+  .note-marker-1 {
+    border: 1px solid #DC2626;
+    background: var(--surface-raised);
+    color: #DC2626;
+  }
+
+  .note-marker-2 {
+    border: 1px solid #DC2626;
+    background: #DC2626;
+    color: var(--surface-raised);
+  }
+
+  .explainer h3 {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .explainer p {
+    max-width: 54ch;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .takeaway {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 0;
+    font-size: clamp(var(--text-lg), 1.7vw, var(--text-xl));
+    line-height: var(--lh-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 900px) {
+    :global(.section):has(.why-scene) :global(.section-heading) {
+      font-size: var(--text-2xl);
+      line-height: var(--lh-2xl);
+      max-width: 18ch;
+    }
+
+    .why-scene {
+      gap: var(--sp-4);
+    }
+
+    .chart-scene {
+      height: clamp(16rem, 54vw, 20rem);
+    }
+
+    .chart-axis,
+    .threshold-label,
+    .coverage-label,
+    .explainer-kicker {
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+    }
+
+    .threshold-line {
+      left: var(--sp-4);
+      right: var(--sp-4);
+      top: 43%;
+    }
+
+    .threshold-label {
+      top: calc(var(--sp-1) * -6);
+      gap: var(--sp-1);
+    }
+
+    .threshold-label-marker,
+    .coverage-label-marker,
+    .note-marker {
+      flex-basis: var(--sp-4);
+      width: var(--sp-4);
+      height: var(--sp-4);
+      font-size: 0.6875rem;
+    }
+
+    .coverage-zone {
+      top: var(--sp-5);
+      right: var(--sp-5);
+      left: 62%;
+      bottom: 57%;
+    }
+
+    .coverage-label {
+      top: var(--sp-2);
+      left: var(--sp-2);
+      right: var(--sp-2);
+      max-width: none;
+      line-height: 1.35;
+      gap: var(--sp-1);
+    }
+
+    .explainers {
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+    }
+
+    .explainer {
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+    }
+
+    .explainer h3 {
+      font-size: var(--text-base);
+      line-height: var(--lh-base);
+    }
+
+    .explainer p {
+      font-size: var(--text-sm);
+      line-height: var(--lh-sm);
+    }
+
+    .takeaway {
+      font-size: var(--text-lg);
+      line-height: var(--lh-lg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    :global(.section):has(.why-scene) :global(.section-heading) {
+      font-size: var(--text-2xl);
+      line-height: var(--lh-2xl);
+    }
+
+    .chart-scene {
+      height: 15.5rem;
+    }
+
+    .chart-axis-y {
+      top: var(--sp-4);
+      left: var(--sp-4);
+    }
+
+    .chart-axis-x {
+      right: var(--sp-4);
+      bottom: var(--sp-4);
+    }
+
+    .coverage-zone {
+      right: var(--sp-4);
+      left: 62%;
+    }
+
+    .coverage-label {
+      align-items: flex-start;
+    }
+
+    .coverage-label > span:last-child {
+      max-width: 10ch;
+    }
+
+    .explainer {
+      padding: var(--sp-4);
+    }
+  }
+</style>

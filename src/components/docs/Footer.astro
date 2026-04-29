@@ -1,0 +1,247 @@
+---
+/**
+ * Docs footer override. Renders Starlight's default footer pieces
+ * (EditLink, LastUpdated, Pagination) and then appends the marketing
+ * site footer below, broken out of the article column to span the
+ * full content width like a normal page footer.
+ */
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+import { brand } from '@/config/brand';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="docs-footer-inner sl-flex">
+  <div class="docs-meta sl-flex">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+</footer>
+
+<div class="docs-site-footer">
+  <div class="docs-site-footer-inner">
+    <div class="docs-site-footer-brand">
+      <a href="/" aria-label={brand.name}>
+        <picture>
+          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="/logo-light.png" alt={brand.name} height="20" />
+        </picture>
+      </a>
+      <p class="docs-site-footer-tagline">{brand.tagline}</p>
+      <p class="docs-site-footer-copy">© {year} {brand.name}. All rights reserved.</p>
+    </div>
+
+    <div class="docs-site-footer-cols">
+      <div class="docs-site-footer-col">
+        <span class="docs-site-footer-label">Company</span>
+        <ul>
+          {brand.nav.map(item => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a href="/docs/">Docs</a></li>
+        </ul>
+      </div>
+      <div class="docs-site-footer-col">
+        <span class="docs-site-footer-label">Contact</span>
+        <ul>
+          <li><a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+          <li><a class="docs-site-footer-cta" href={brand.cta.primary.href}>{brand.cta.primary.label} →</a></li>
+        </ul>
+      </div>
+      <div class="docs-site-footer-col">
+        <span class="docs-site-footer-label">Legal</span>
+        <ul>
+          <li><a href="/legal/privacy">Privacy Policy</a></li>
+          <li><a href="/legal/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .docs-footer-inner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .docs-meta {
+    gap: 0.75rem 3rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .docs-meta > :global(p:only-child) {
+    margin-inline-start: auto;
+  }
+
+  /* Break out of the article column so the marketing footer behaves
+     like a normal site footer. Starlight's sidebar is fixed, so the
+     footer needs its own stacking layer to visually cap the sidebar. */
+  .docs-site-footer {
+    position: relative;
+    z-index: calc(var(--sl-z-index-menu) + 1);
+    margin-top: 4rem;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(1rem, calc(50vw - 600px));
+    border-top: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
+  }
+
+  .docs-site-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    padding-block: 3rem;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .docs-site-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 240px;
+  }
+  .docs-site-footer-brand img {
+    height: 20px;
+    width: auto;
+    display: block;
+  }
+  .docs-site-footer-tagline {
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+    line-height: 1.5;
+  }
+  .docs-site-footer-copy {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .docs-site-footer-cols {
+    display: flex;
+    gap: 4rem;
+  }
+  .docs-site-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .docs-site-footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .docs-site-footer-label {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+  .docs-site-footer-col a {
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .docs-site-footer-col a:hover {
+    color: var(--sl-color-text-accent);
+  }
+  .docs-site-footer-cta {
+    color: #0A40FF !important;
+    font-weight: 500;
+  }
+  :global([data-theme='dark']) .docs-site-footer-cta {
+    color: #6B9BFA !important;
+  }
+
+  @media (max-width: 50rem) {
+    .docs-site-footer-inner {
+      flex-direction: column;
+      gap: 2.5rem;
+      padding-block: 2.5rem;
+    }
+    .docs-site-footer-brand {
+      max-width: 100%;
+    }
+    .docs-site-footer-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .docs-site-footer-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const footer = document.querySelector('.docs-site-footer');
+    const sidebar = document.getElementById('starlight__sidebar');
+    const rightSidebar = document.querySelector('.right-sidebar');
+    const header = document.querySelector('.header');
+    const desktop = window.matchMedia('(min-width: 50rem)');
+
+    if (!footer || !sidebar) return;
+
+    let frame = 0;
+
+    const resetSidebar = () => {
+      sidebar.style.height = '';
+      sidebar.style.insetBlockEnd = '';
+      if (rightSidebar instanceof HTMLElement) {
+        rightSidebar.style.height = '';
+      }
+    };
+
+    const updateSidebarHeight = () => {
+      frame = 0;
+
+      if (!desktop.matches) {
+        resetSidebar();
+        return;
+      }
+
+      const footerTop = footer.getBoundingClientRect().top;
+      const viewportBottom = window.innerHeight;
+
+      if (footerTop >= viewportBottom) {
+        resetSidebar();
+        return;
+      }
+
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const height = Math.max(0, footerTop - headerBottom);
+
+      sidebar.style.insetBlockEnd = 'auto';
+      sidebar.style.height = `${height}px`;
+
+      if (rightSidebar instanceof HTMLElement) {
+        rightSidebar.style.height = `${Math.max(0, footerTop)}px`;
+      }
+    };
+
+    const requestUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateSidebarHeight);
+    };
+
+    updateSidebarHeight();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    desktop.addEventListener('change', requestUpdate);
+  })();
+</script>

@@ -11,9 +11,11 @@ export interface Hypothesis {
 interface Props {
   hypotheses: Hypothesis[];
   caption?: string;
+  captionMoreHref?: string;
+  captionMoreLabel?: string;
 }
 
-const { hypotheses, caption } = Astro.props;
+const { hypotheses, caption, captionMoreHref, captionMoreLabel = "See more" } = Astro.props;
 
 const confidenceLabel: Record<Hypothesis['confidence'], string> = {
   high:   'High confidence',
@@ -53,7 +55,17 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
     </article>
   ))}
 
-  {caption && <p class="block-caption">{caption}</p>}
+  {caption && (
+    <p class="block-caption">
+      {caption}
+      {captionMoreHref && (
+        <>
+          {" "}
+          <a href={captionMoreHref} class="block-caption-link">{captionMoreLabel}</a>
+        </>
+      )}
+    </p>
+  )}
 </div>
 
 <style>
@@ -189,5 +201,20 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
     line-height: var(--lh-xs);
     color: var(--text-tertiary);
     padding-top: var(--sp-2);
+  }
+
+  .block-caption-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .block-caption-link:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
   }
 </style>
