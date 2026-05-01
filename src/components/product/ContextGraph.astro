@@ -1,0 +1,372 @@
+---
+/**
+ * Context graph — uniform tiles, real integration logos, rounded orthogonal edges.
+ * viewBox 0 0 500 540 (desktop). Mobile uses 500×680 + paths for ~26%×19% tiles; L30D→latency enters top-center vertically.
+ * Fillet r=8 (= --radius-md).
+ */
+const icons = {
+  l30d: '/img/grafanalogo.svg',
+  latency: '/img/prometheus-logo.svg',
+  endpoint: '/img/jira-logo-blue.svg',
+  hub: '/img/github-logo.svg',
+  logs: '/img/loki-logo.svg',
+  workflow: '/img/gradle-logo.svg',
+  deploy: '/img/kubernetes-logo.svg',
+} as const;
+---
+
+<div
+  class="context-graph-artifact"
+  aria-label="Context graph connecting src/server/api.py to observability, code, CI/CD, and cloud resources."
+>
+  <div class="graph-canvas">
+    <!-- Grid + chrome match home WhyOthers `.chart-scene` / `.chart-grid` -->
+    <div class="graph-canvas-grid" aria-hidden="true"></div>
+    <div class="graph-plane">
+      <svg
+        class="graph-links graph-links--desktop"
+        viewBox="0 0 500 540"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
+        <!--
+          r=8 matches `var(--radius-md)`. 90° bends use circle-accurate cubics (κ≈0.55228)
+          so fillets stay convex (no inverted elliptical-arc quadrants).
+        -->
+        <!-- L30D→latency: horizontal at y=131 clears the top border; fillet then vertical into top center (250,139) ⟂ top edge. -->
+        <path d="M 86 105 L 86 123 C 86 127.42 89.58 131 94 131 L 242 131 C 246.42 131 250 134.58 250 139" />
+        <path d="M 250 211 L 250 257" />
+        <path d="M 206 293 L 130 293" />
+        <path d="M 294 293 L 370 293" />
+        <path
+          d="M 250 329 L 250 361 C 250 365.42 246.42 369 242 369 L 108 369 C 103.58 369 100 372.58 100 377 L 100 409"
+        />
+        <path
+          d="M 250 329 L 250 361 C 250 365.42 253.58 369 258 369 L 392 369 C 396.42 369 400 372.58 400 377 L 400 409"
+        />
+      </svg>
+      <svg
+        class="graph-links graph-links--mobile"
+        viewBox="0 0 500 680"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
+        <!--
+          ~26%×19% tiles (mobile CSS). Row centers (y): L30D 86, latency 226, hub row 388, bottom 598.
+          r=8 fillets match desktop style.
+        -->
+        <!-- L30D → latency: H along L30D, r=8 fillet at (250,86), then straight V into top center (no mid-air jog). -->
+        <path
+          d="M 151 86 L 242 86 C 246.418 86 250 90.418 250 94 L 250 161"
+        />
+        <path d="M 250 291 L 250 324" />
+        <path d="M 151 388 L 185 388" />
+        <path d="M 315 388 L 349 388" />
+        <path
+          d="M 250 453 L 250 518 C 250 522.42 246.42 526 242 526 L 108 526 C 103.58 526 100 529.58 100 534 L 100 533"
+        />
+        <path
+          d="M 250 453 L 250 518 C 250 522.42 253.58 526 258 526 L 392 526 C 396.42 526 400 529.58 400 534 L 400 533"
+        />
+      </svg>
+
+      <div class="graph-node graph-node--l30d">
+        <img class="graph-node-logo" src={icons.l30d} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">API Latency L30D</span>
+      </div>
+
+      <div class="graph-node graph-node--latency">
+        <img class="graph-node-logo" src={icons.latency} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">API latency</span>
+      </div>
+
+      <div class="graph-node graph-node--endpoint">
+        <img class="graph-node-logo" src={icons.endpoint} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">Add new endpoint…</span>
+      </div>
+
+      <div class="graph-node graph-node--hub">
+        <img class="graph-node-logo" src={icons.hub} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label node-label--mono">
+          <span class="graph-mono-line">src/server/</span>
+          <span class="graph-mono-line">api.py</span>
+        </span>
+      </div>
+
+      <div class="graph-node graph-node--logs">
+        <img class="graph-node-logo" src={icons.logs} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">API server logs</span>
+      </div>
+
+      <div class="graph-node graph-node--workflow">
+        <img class="graph-node-logo" src={icons.workflow} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">deploy-workflow</span>
+      </div>
+
+      <div class="graph-node graph-node--deploy">
+        <img class="graph-node-logo" src={icons.deploy} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <span class="node-label">api-server-deploy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Tokens mirror `WhyOthers.astro` `.why-scene` / `.chart-scene` / `.chart-grid`. */
+  .context-graph-artifact {
+    --graph-panel: var(--surface-raised);
+    --graph-grid-opacity: 0.74;
+    --graph-border: var(--border-default);
+    /* Same as WhyOthers `.trace-below` / `--why-trace-muted` */
+    --graph-edge: #6b7280;
+    /* Orthogonal fillets in SVG `d` use 8 — keep equal to `--radius-md` (tokens.css). */
+    --graph-link-radius: 8;
+
+    align-self: stretch;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .graph-canvas {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--graph-border);
+    border-radius: var(--radius-md);
+    background: var(--graph-panel);
+  }
+
+  .graph-canvas-grid {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 100% var(--sp-16), var(--sp-20) 100%;
+    opacity: var(--graph-grid-opacity);
+  }
+
+  .graph-plane {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 500 / 540;
+    min-height: clamp(18rem, 27vw, 23rem);
+    padding: var(--sp-6);
+    box-sizing: border-box;
+  }
+
+  .graph-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .graph-links--mobile {
+    display: none;
+  }
+
+  /* Stroke matches WhyOthers `.trace-below` / `--why-trace-muted`. */
+  .graph-links path {
+    fill: none;
+    stroke: var(--graph-edge);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /*
+   * Uniform tiles: width 17.6% (88/500). Height was 90/540 → 16.667%; 20% shorter
+   * → calc(16.667% * 0.8). Tops nudge by calc(16.667% * 0.1) so vertical centers match SVG anchors.
+   */
+  .graph-node {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 17.6%;
+    height: calc(16.667% * 0.8);
+    min-width: 0;
+    padding: 0.5rem 0.375rem 0.5rem;
+    border: 1px solid var(--graph-border);
+    border-radius: var(--radius-md);
+    background: var(--surface-base);
+    text-align: center;
+    overflow: visible;
+  }
+
+  .graph-node-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .graph-node--l30d {
+    left: 8.4%;
+    top: calc(4.44% + 16.667% * 0.1);
+  }
+
+  .graph-node--latency {
+    left: 41.2%;
+    top: calc(24.07% + 16.667% * 0.1);
+  }
+
+  .graph-node--endpoint {
+    left: 8.4%;
+    top: calc(45.93% + 16.667% * 0.1);
+  }
+
+  .graph-node--hub {
+    left: 41.2%;
+    top: calc(45.93% + 16.667% * 0.1);
+  }
+
+  .graph-node--logs {
+    left: 74%;
+    top: calc(45.93% + 16.667% * 0.1);
+  }
+
+  .graph-node--workflow {
+    left: 11.2%;
+    top: calc(74.07% + 16.667% * 0.1);
+  }
+
+  .graph-node--deploy {
+    left: 71.2%;
+    top: calc(74.07% + 16.667% * 0.1);
+  }
+
+  .node-label {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--text-primary);
+    width: 100%;
+    hyphens: none;
+    word-break: break-word;
+  }
+
+  .node-label--mono {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .graph-mono-line {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .graph-plane {
+      min-height: clamp(16rem, 54vw, 20rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .graph-links--desktop {
+      display: none;
+    }
+
+    .graph-links--mobile {
+      display: block;
+    }
+
+    .graph-plane {
+      /* Matches mobile SVG viewBox 500×680; tall enough for 19%-height tiles on the bottom row. */
+      aspect-ratio: 500 / 680;
+      min-height: 21rem;
+      padding: var(--sp-4);
+    }
+
+    /*
+     * Wide/tall tiles (~26%×19%); centers (vb x,y): L30D 86,86 · latency 250,226 · hub row 388 ·
+     * endpoint/hub/logs y=388 · bottom 100,570 / 400,570.
+     */
+    .graph-node {
+      width: 26%;
+      height: 19%;
+      gap: 0.375rem;
+      padding: 0.625rem 0.5rem 0.75rem;
+    }
+
+    .graph-node--l30d {
+      left: 4.2%;
+      top: 3.147%;
+    }
+
+    .graph-node--latency {
+      left: 37%;
+      top: 23.735%;
+    }
+
+    .graph-node--endpoint {
+      left: 4.2%;
+      top: 47.559%;
+    }
+
+    .graph-node--hub {
+      left: 37%;
+      top: 47.559%;
+    }
+
+    .graph-node--logs {
+      left: 69.8%;
+      top: 47.559%;
+    }
+
+    .graph-node--workflow {
+      left: 7%;
+      top: 78.441%;
+    }
+
+    .graph-node--deploy {
+      left: 67%;
+      top: 78.441%;
+    }
+
+    .graph-node-logo {
+      width: 22px;
+      height: 22px;
+    }
+
+    .node-label {
+      font-size: 0.6875rem;
+      line-height: 1.42;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .node-label--mono {
+      font-size: 0.625rem;
+      line-height: 1.42;
+    }
+
+    .graph-mono-line {
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .context-graph-artifact {
+      --graph-panel: #111727;
+      --graph-grid-opacity: 0.34;
+      --graph-border: #26304a;
+      --graph-edge: #68738a;
+    }
+  }
+</style>

@@ -1,0 +1,424 @@
+---
+/**
+ * RCA reasoning flow — ContextGraph-style panel.
+ * viewBox 500×546: tiles 150×64 (30% × 64). Three tiles + four equal 12.5vb gaps → column centers x=87.5 / 250 / 412.5.
+ */
+const logos = {
+  runllm: '/favicon.svg',
+  pagerduty: '/img/pagerduty-logo.svg',
+  grafana: '/img/grafanalogo.svg',
+  github: '/img/github-logo.svg',
+  kubernetes: '/img/kubernetes-logo.svg',
+  slack: '/img/slack-logo.svg',
+} as const;
+---
+
+<div class="context-graph-artifact rca-flow-artifact" aria-label="Root cause analysis reasoning flow from alert through hypotheses to resolution">
+  <div class="graph-canvas">
+    <div class="graph-canvas-grid" aria-hidden="true"></div>
+    <div class="graph-plane">
+      <svg class="graph-links" viewBox="0 0 500 546" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path d="M 250 74 L 250 100" />
+        <path d="M 250 164 L 250 186" />
+        <path d="M 250 186 L 87.5 186 L 87.5 192" />
+        <path d="M 250 186 L 250 192" />
+        <path d="M 250 186 L 412.5 186 L 412.5 192" />
+        <path d="M 87.5 256 L 87.5 280" />
+        <path d="M 250 256 L 250 280" />
+        <path d="M 412.5 256 L 412.5 280" />
+        <path d="M 87.5 344 L 87.5 368" />
+        <path d="M 87.5 432 L 87.5 456" />
+      </svg>
+
+        <div class="graph-node graph-node--rca graph-node--alert">
+          <span class="graph-node-kind">Alert</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.pagerduty} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">API latency spike</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--reason">
+          <span class="graph-node-kind">Reason</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Explore possible causes</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-top">
+          <span class="graph-node-kind">Hypothesis</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Load spike</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-mid">
+          <span class="graph-node-kind">Hypothesis</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Code change</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-bot">
+          <span class="graph-node-kind">Hypothesis</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Memory leak</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--eval graph-node--eval-top">
+          <div class="graph-node-kind-row">
+            <span class="graph-node-kind">Evaluate</span>
+            <span class="graph-node-status graph-node-status--ok" title="Supported by data" aria-label="Supported by data">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.25" /><path d="M4.75 8.25 7 10.5 11.25 5.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </div>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.grafana} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Query Grafana</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--eval graph-node--eval-mid">
+          <div class="graph-node-kind-row">
+            <span class="graph-node-kind">Evaluate</span>
+            <span class="graph-node-status graph-node-status--no" title="Ruled out" aria-label="Ruled out">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.25" /><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" /></svg>
+            </span>
+          </div>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.github} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Recent PRs to API</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--eval graph-node--eval-bot">
+          <div class="graph-node-kind-row">
+            <span class="graph-node-kind">Evaluate</span>
+            <span class="graph-node-status graph-node-status--no" title="Ruled out" aria-label="Ruled out">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.25" /><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" /></svg>
+            </span>
+          </div>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.kubernetes} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Check memory usage</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--identify">
+          <span class="graph-node-kind">Identify</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.github} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Usage spike from load test</span>
+          </div>
+        </div>
+
+        <div class="graph-node graph-node--rca graph-node--notify">
+          <span class="graph-node-kind">Notify</span>
+          <div class="graph-node-row">
+            <img class="graph-node-logo" src={logos.slack} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <span class="graph-node-text">Share RCA results</span>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .rca-flow-artifact {
+    --graph-panel: var(--surface-raised);
+    --graph-grid-opacity: 0.74;
+    --graph-border: var(--border-default);
+    --graph-edge: #6b7280;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    align-self: stretch;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .graph-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    /* Tighter left / looser right padding shifts the diagram left in the frame (same total horizontal inset as 2×--sp-4). */
+    padding: var(--sp-4) var(--sp-6) var(--sp-4) var(--sp-2);
+    overflow-x: hidden;
+    overflow-y: visible;
+    border: 1px solid var(--graph-border);
+    border-radius: var(--radius-md);
+    background: var(--graph-panel);
+  }
+
+  .graph-canvas-grid {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 100% var(--sp-16), var(--sp-20) 100%;
+    opacity: var(--graph-grid-opacity);
+  }
+
+  .graph-plane {
+    /* Layout tokens live here so % widths/heights resolve against this positioned box (same as abspos containing block). */
+    /* Tile width 150/500 = 30%; three tiles + four 12.5vb gaps → left edges 12.5 / 175 / 337.5 (2.5% / 35% / 67.5%). */
+    --rca-node-w: 30%;
+    /* 64/546 tile height; row tops match viewBox 500×546 + SVG paths */
+    --rca-node-h: 11.721611722%;
+    --rca-top-alert: 1.831501831%;
+    --rca-top-reason: 18.315018315%;
+    --rca-top-hyp: 35.164835165%;
+    --rca-top-eval: 51.282051282%;
+    --rca-top-id: 67.399267399%;
+    --rca-top-notify: 83.516483516%;
+
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+    padding: var(--sp-6);
+    aspect-ratio: 500 / 546;
+  }
+
+  .graph-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .graph-links path {
+    fill: none;
+    stroke: var(--graph-edge);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .graph-node--rca {
+    --rca-node-pad-x: var(--sp-2);
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--sp-2);
+    width: var(--rca-node-w);
+    height: var(--rca-node-h);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--sp-2) var(--rca-node-pad-x) var(--sp-3);
+    border: 1px solid var(--graph-border);
+    border-radius: var(--radius-md);
+    background: var(--surface-base);
+    overflow: hidden;
+  }
+
+  .graph-node--alert,
+  .graph-node--reason {
+    left: 35%;
+    width: var(--rca-node-w);
+  }
+
+  .graph-node--alert {
+    top: var(--rca-top-alert);
+  }
+
+  .graph-node--reason {
+    top: var(--rca-top-reason);
+  }
+
+  .graph-node--hyp-top,
+  .graph-node--eval-top,
+  .graph-node--identify,
+  .graph-node--notify {
+    left: 2.5%;
+  }
+
+  .graph-node--hyp-mid,
+  .graph-node--eval-mid {
+    left: 35%;
+  }
+
+  .graph-node--hyp-bot,
+  .graph-node--eval-bot {
+    left: 67.5%;
+  }
+
+  .graph-node--hyp-top,
+  .graph-node--hyp-mid,
+  .graph-node--hyp-bot {
+    top: var(--rca-top-hyp);
+  }
+
+  .graph-node--eval-top,
+  .graph-node--eval-mid,
+  .graph-node--eval-bot {
+    top: var(--rca-top-eval);
+  }
+
+  .graph-node--identify {
+    top: var(--rca-top-id);
+  }
+
+  .graph-node--notify {
+    top: var(--rca-top-notify);
+  }
+
+  /* Evaluate: mono label + status share one row above the icon/body row. */
+  .graph-node-kind-row {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--sp-2);
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .graph-node-kind-row .graph-node-kind {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+
+  .graph-node-kind {
+    flex: 0 0 auto;
+    width: 100%;
+    font-family: var(--font-mono);
+    /* One step below `--text-xs` (matches ContextGraph small mono) */
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  /* Icon + body: single row, vertically centered as a pair (matches left-aligned kind). */
+  .graph-node-row {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--sp-2);
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  .graph-node-logo {
+    width: var(--sp-5);
+    height: var(--sp-5);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .graph-node-text {
+    margin: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: left;
+    hyphens: none;
+    overflow-wrap: break-word;
+  }
+
+  .graph-node-kind-row .graph-node-status {
+    position: static;
+    flex-shrink: 0;
+    margin-left: auto;
+    width: var(--sp-3);
+    height: var(--sp-3);
+  }
+
+  .graph-node-status svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .graph-node-status--ok {
+    color: var(--signal-green-fg);
+  }
+
+  .graph-node-status--no {
+    color: var(--signal-red-fg);
+  }
+
+  @media (max-width: 768px) {
+    .graph-canvas {
+      padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-2);
+      padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .graph-plane {
+      padding: var(--sp-4);
+    }
+
+    .graph-node--rca {
+      padding: var(--sp-2) var(--sp-2) var(--sp-2);
+      gap: var(--sp-1);
+    }
+
+    .graph-node-kind {
+      font-size: 0.625rem;
+      line-height: 1.32;
+    }
+
+    .graph-node-text {
+      font-size: 0.6875rem;
+      line-height: 1.35;
+    }
+
+    .graph-node-logo {
+      width: var(--sp-4);
+      height: var(--sp-4);
+    }
+
+    .graph-node-kind-row .graph-node-status {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rca-flow-artifact {
+      --graph-panel: #111727;
+      --graph-grid-opacity: 0.34;
+      --graph-border: #26304a;
+      --graph-edge: #68738a;
+    }
+  }
+</style>

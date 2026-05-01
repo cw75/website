@@ -1,0 +1,207 @@
+---
+/**
+ * Predictive pipeline: one bordered div per stage, flush stack (no dividers / arrows yet).
+ * Left rail uses signal tokens (STYLE.md — -fg for strokes).
+ */
+const stages = [
+  { stage: 'Source', title: 'Customer Data Systems', icon: 'source' as const, rail: 'amber' as const },
+  { stage: 'Data', title: 'Frequency Sampling Method', icon: 'data' as const, rail: 'amber' as const },
+  {
+    stage: 'Detection',
+    title: 'Statistical Anomaly Model',
+    icon: 'detection' as const,
+    rail: 'red' as const,
+  },
+  { stage: 'Validation', title: 'False Positive Filtration', icon: 'validation' as const, rail: 'green' as const },
+  { stage: 'Investigation', title: 'Root Cause Analysis', icon: 'investigation' as const, rail: 'green' as const },
+] as const;
+---
+
+<div class="predictive-pipeline" aria-label="Predictive detection pipeline from sources through investigation">
+  {
+    stages.map(({ stage, title, icon, rail }) => (
+      <div class:list={['pipeline-entry', `pipeline-entry--rail-${rail}`]}>
+        <div class="pipeline-entry-inner">
+          <div class="pipeline-copy">
+            <span class="pipeline-stage">{stage}</span>
+            <p class="pipeline-title">{title}</p>
+          </div>
+          <div class="pipeline-icon" aria-hidden="true">
+            {icon === 'source' && (
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="16" cy="9" rx="9" ry="3" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M7 9v14c0 1.66 4.03 3 9 3s9-1.34 9-3V9"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="16" cy="23" rx="9" ry="3" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            )}
+            {icon === 'data' && (
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Histogram / bucketed frequency (sampling), not a distribution curve -->
+                <path
+                  d="M6 23h20M8 23V15.5M11.5 23V11M15 23V17.5M18.5 23V9M22 23V13.5M25.5 23V16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+            {icon === 'detection' && (
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 7v19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <path
+                  d="M11 9.5 23 14l-12 4.5V9.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+            {icon === 'validation' && (
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M9 8h14l-3 8H12L9 8Zm3 8l-2 12h12l-2-12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </svg>
+            )}
+            {icon === 'investigation' && (
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="6.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M19 19l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            )}
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .predictive-pipeline {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pipeline-entry {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border-left-width: 2px;
+    border-left-style: solid;
+    border-bottom: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+  }
+
+  .pipeline-entry:last-child {
+    border-bottom: none;
+  }
+
+  .pipeline-entry--rail-amber {
+    --rail-fg: var(--signal-amber-fg);
+    border-left-color: var(--rail-fg);
+  }
+
+  .pipeline-entry--rail-red {
+    --rail-fg: var(--signal-red-fg);
+    border-left-color: var(--rail-fg);
+  }
+
+  .pipeline-entry--rail-green {
+    --rail-fg: var(--signal-green-fg);
+    border-left-color: var(--rail-fg);
+  }
+
+  .pipeline-entry-inner {
+    --pipeline-stage-col: 14ch;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-5);
+    min-height: 4.75rem;
+    min-width: 0;
+    padding: var(--sp-4) var(--sp-5);
+    box-sizing: border-box;
+  }
+
+  .pipeline-copy {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-5);
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .pipeline-stage {
+    flex: 0 0 var(--pipeline-stage-col);
+    width: var(--pipeline-stage-col);
+    min-width: var(--pipeline-stage-col);
+    max-width: var(--pipeline-stage-col);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .pipeline-title {
+    margin: 0;
+    flex: 1 1 8rem;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  .pipeline-icon {
+    flex: 0 0 auto;
+    color: var(--rail-fg);
+  }
+
+  .pipeline-icon svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .pipeline-entry-inner {
+      flex-wrap: nowrap;
+      align-items: center;
+      min-height: 4.5rem;
+      padding: var(--sp-4);
+      gap: var(--sp-8);
+    }
+
+    .pipeline-copy {
+      align-items: baseline;
+      gap: var(--sp-2);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+</style>

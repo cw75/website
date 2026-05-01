@@ -127,6 +127,15 @@
   --text-4xl:  2.25rem;    /* 36 px — page-level headings            */
   --lh-4xl:    1.2;
 
+  /* Semantic typography roles — use these in components instead of
+     re-choosing raw scale steps for common section patterns. */
+  --type-section-eyebrow-size: var(--text-xs);
+  --type-section-eyebrow-line-height: var(--lh-xs);
+  --type-section-heading-size: var(--text-3xl);
+  --type-section-heading-line-height: var(--lh-3xl);
+  --type-section-body-size: var(--text-lg);
+  --type-section-body-line-height: var(--lh-lg);
+
 
   /* ── Spacing — 4 px base ───────────────────────────────────────
      All layout spacing must use these tokens. --sp-N = N × 4 px.

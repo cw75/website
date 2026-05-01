@@ -1,0 +1,1036 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Section from '@/components/primitives/Section.astro';
+import ContextGraph from '@/components/product/ContextGraph.astro';
+import PredictivePipeline from '@/components/product/PredictivePipeline.astro';
+import RcaReasoningFlow from '@/components/product/RcaReasoningFlow.astro';
+import { sanityClient, urlFor } from '@/sanity/client';
+
+type ProductPage = {
+  title: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    ogImage?: unknown;
+  };
+  hero: {
+    eyebrow?: string;
+    headline: string;
+    subheadline?: string;
+    primaryCtaLabel?: string;
+    primaryCtaHref?: string;
+  };
+  featureGrid?: {
+    items?: Array<{
+      title: string;
+      description?: string;
+    }>;
+  };
+  sections?: Array<{
+    eyebrow?: string;
+    heading: string;
+    body?: string;
+    graphic?: {
+      title?: string;
+      description?: string;
+      steps?: string[];
+    };
+  }>;
+  integrations?: {
+    eyebrow?: string;
+    heading: string;
+    intro?: string;
+    groups?: Array<{
+      category: string;
+      tools?: string[];
+    }>;
+    architectureNote?: string;
+    trustNotes?: string[];
+  };
+  cta?: {
+    eyebrow?: string;
+    headline: string;
+    subheadline?: string;
+    primaryCtaLabel?: string;
+    primaryCtaHref?: string;
+  };
+};
+
+const page = await sanityClient.fetch<ProductPage | null>(
+  `*[_type == "productPage" && _id == $id][0]`,
+  { id: 'singleton-productPage' }
+);
+
+if (!page) {
+  throw new Error('Missing Sanity document: productPage singleton-productPage');
+}
+
+const canonical = Astro.url.href;
+const seoTitle = page.seo?.title ?? page.title;
+const seoDescription = page.seo?.description;
+const seoOgImage = page.seo?.ogImage
+  ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
+  : undefined;
+const heroEyebrow =
+  page.hero.eyebrow && /^\s*\d{2}\s+[—-]\s+/.test(page.hero.eyebrow)
+    ? page.hero.eyebrow.replace(/^\s*\d{2}\s+[—-]\s+/, '')
+    : page.hero.eyebrow ?? 'Product Overview';
+
+const isContextGraphSection = (section: NonNullable<ProductPage['sections']>[number]) => {
+  const blob = [
+    section.graphic?.title,
+    section.graphic?.description,
+    section.heading,
+    section.body,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return blob.includes('context graph');
+};
+
+const isPredictivePipelineSection = (section: NonNullable<ProductPage['sections']>[number]) => {
+  const blob = [
+    section.eyebrow,
+    section.graphic?.title,
+    section.graphic?.description,
+    section.heading,
+    section.body,
+    ...(section.graphic?.steps ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return (
+    blob.includes('predictive') &&
+    (blob.includes('incident') || blob.includes('detection') || blob.includes('issue'))
+  );
+};
+
+const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>[number]) => {
+  const title = section.graphic?.title?.toLowerCase() ?? '';
+  return title.includes('rca reasoning');
+};
+---
+
+<Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
+  <Nav />
+  <main class="product-page">
+    <section class="product-hero">
+      <div class="container product-hero-inner">
+        <div class="product-hero-copy">
+          <span class="section-label">{heroEyebrow}</span>
+          <h1 class="product-hero-title">{page.hero.headline}</h1>
+          {page.hero.subheadline && <p class="hero-copy">{page.hero.subheadline}</p>}
+          {page.hero.primaryCtaLabel && page.hero.primaryCtaHref && (
+            <a href={page.hero.primaryCtaHref} class="btn btn-primary btn-lg">
+              {page.hero.primaryCtaLabel}
+            </a>
+          )}
+        </div>
+
+        <aside class="hero-slack-visual" aria-label="RunLLM message in oncall production Slack channel">
+          <article class="slack-card">
+            <div class="slack-channel"># oncall-prod</div>
+
+            <div class="slack-message">
+              <div class="slack-avatar" aria-hidden="true">
+                <img src="/favicon.svg" alt="" width="36" height="36" decoding="async" />
+              </div>
+
+              <div class="slack-content">
+                <div class="slack-message-head">
+                  <span class="slack-name">RunLLM</span>
+                  <span class="slack-app">APP</span>
+                  <time datetime="11:42">11:42 AM</time>
+                </div>
+
+                <p class="slack-primary">
+                  Elevated p99 latency on checkout-api — 4.2σ above 14-day baseline. Investigating.
+                </p>
+
+                <div class="latency-card">
+                  <div class="latency-head">
+                    <span>p99 latency · checkout-api</span>
+                    <span>last 30 min</span>
+                  </div>
+
+                  <svg class="latency-chart" viewBox="0 0 456 56" preserveAspectRatio="none" aria-label="p99 latency sparkline with early anomaly marker">
+                    <line x1="10" y1="38" x2="446" y2="38" class="latency-baseline" />
+                    <path class="latency-noise" d="M10 35.2C36 34.4 49 37 75 35.8S124 36.6 152 35.5 204 34.4 236 35.9 289 37.2 319 34.8 367 35.4 397 36.3 426 34.9 446 35.7" />
+                    <path class="latency-noise latency-noise--low" d="M10 42.6C38 43.4 61 40.8 91 42.1S149 42.8 177 41.6 225 43.2 253 42.1 306 40.8 336 42.4 391 43.1 446 41.9" />
+                    <path class="latency-signal" d="M10 38.1C42 37.7 70 38.5 102 38.1S163 37.6 198 38.2 245 38.4 273 37.9C291 37.6 304 36.1 318 31.8S345 22.2 364 17.5 405 12.6 446 8.8" />
+                    <circle cx="318" cy="31.8" r="7" class="latency-halo" />
+                    <circle cx="318" cy="31.8" r="3" class="latency-marker" />
+                  </svg>
+                </div>
+
+                <p class="slack-secondary">
+                  Root cause: checkout-api connection pools saturated after deploy <code>a3f1b2c</code>. Details in thread.
+                </p>
+
+                <div class="slack-thread">
+                  <span class="thread-avatars" aria-hidden="true">
+                    <span class="thread-avatar thread-avatar--runllm">
+                      <img src="/favicon.svg" alt="" width="24" height="24" decoding="async" />
+                    </span>
+                    <span class="thread-avatar thread-avatar--initials">SR</span>
+                    <span class="thread-avatar thread-avatar--ops">MK</span>
+                    <span class="thread-avatar thread-avatar--infra">JL</span>
+                  </span>
+                  <span class="thread-link">3 replies</span>
+                  <span class="thread-meta">Last reply 11:46 AM</span>
+                </div>
+
+                <div class="slack-actions">
+                  <button type="button" class="slack-button">View Investigation</button>
+                </div>
+
+                <div class="slack-footer">
+                  <span class="detected-dot" aria-hidden="true"></span>
+                  <span>Detected at 11:19 UTC</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    {page.featureGrid?.items?.length ? (
+      <div class="product-overview">
+        <Section layout="full">
+          <div class="capability-ledger" aria-label="Product capability overview">
+            {page.featureGrid.items.map((item, index) => (
+              <article class="capability-row">
+                <span class="capability-marker" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div class="capability-copy">
+                  <h2>{item.title}</h2>
+                  {item.description && <p>{item.description}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      </div>
+    ) : null}
+
+    {page.sections?.length ? (
+      <div class="product-sections">
+        {page.sections.map((section, index) =>
+          section.graphic ? (
+            <div class:list={['product-capability-row', index % 2 === 1 && 'is-reversed']}>
+              <Section layout="split-50-50">
+                <div slot="primary" class="section-copy">
+                  {section.eyebrow && <p class="section-label">{section.eyebrow}</p>}
+                  <h2>{section.heading}</h2>
+                  {section.body && <p>{section.body}</p>}
+                </div>
+
+                {isContextGraphSection(section) ? (
+                  <ContextGraph slot="secondary" />
+                ) : (
+                  <div slot="secondary" class="graphic-slot">
+                    {isRcaReasoningFlowSection(section) ? (
+                      <RcaReasoningFlow />
+                    ) : isPredictivePipelineSection(section) ? (
+                      <PredictivePipeline />
+                    ) : (
+                      <div class="graphic-note">
+                        {section.graphic.title && <h3>{section.graphic.title}</h3>}
+                        {section.graphic.description && <p>{section.graphic.description}</p>}
+                        {section.graphic.steps?.length ? (
+                          <ol class="graphic-steps">
+                            {section.graphic.steps.map((step) => <li>{step}</li>)}
+                          </ol>
+                        ) : null}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </Section>
+            </div>
+          ) : (
+            <div class="product-capability-row">
+              <Section layout="full">
+                <div class="section-copy">
+                  {section.eyebrow && <p class="section-label">{section.eyebrow}</p>}
+                  <h2>{section.heading}</h2>
+                  {section.body && <p>{section.body}</p>}
+                </div>
+              </Section>
+            </div>
+          )
+        )}
+      </div>
+    ) : null}
+
+    {page.integrations && (
+      <section class="product-band integrations-section">
+        <div class="container integrations-grid">
+          <div class="integrations-copy">
+            {page.integrations.eyebrow && <p class="section-label">{page.integrations.eyebrow}</p>}
+            <h2>{page.integrations.heading}</h2>
+            {page.integrations.intro && <p>{page.integrations.intro}</p>}
+            {page.integrations.architectureNote && (
+              <p class="architecture-note">{page.integrations.architectureNote}</p>
+            )}
+            {page.integrations.trustNotes?.length ? (
+              <ul class="trust-notes">
+                {page.integrations.trustNotes.map((note) => <li>{note}</li>)}
+              </ul>
+            ) : null}
+          </div>
+
+          {page.integrations.groups?.length ? (
+            <div class="integration-groups">
+              {page.integrations.groups.map((group) => (
+                <article class="integration-group">
+                  <h3>{group.category}</h3>
+                  {group.tools?.length ? (
+                    <p>{group.tools.join(' · ')}</p>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    )}
+
+    {page.cta && (
+      <section class="product-cta">
+        <div class="container product-cta-inner">
+          {page.cta.eyebrow && <p class="section-label">{page.cta.eyebrow}</p>}
+          <h2>{page.cta.headline}</h2>
+          {page.cta.subheadline && <p>{page.cta.subheadline}</p>}
+          {page.cta.primaryCtaLabel && page.cta.primaryCtaHref && (
+            <a href={page.cta.primaryCtaHref} class="btn btn-primary btn-lg">
+              {page.cta.primaryCtaLabel}
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .product-page {
+    background: var(--surface-base);
+  }
+
+  .product-hero {
+    padding-block: var(--sp-16);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .product-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
+    gap: var(--sp-16);
+    align-items: center;
+  }
+
+  .product-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-5);
+  }
+
+  .product-hero-title {
+    max-width: 16ch;
+    font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl));
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .hero-copy {
+    max-width: 52ch;
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+  }
+
+  .hero-slack-visual {
+    min-width: 0;
+    justify-self: end;
+    width: 100%;
+    max-width: 36rem;
+  }
+
+  .slack-card {
+    overflow: hidden;
+    border: 0.5px solid #DCE0E8;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #1C2033;
+  }
+
+  .slack-channel {
+    padding: 0.625rem var(--sp-4);
+    border-bottom: 1px solid #E8EBF1;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 500;
+    color: #687089;
+  }
+
+  .slack-message {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  }
+
+  .slack-avatar {
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--brand-cta);
+  }
+
+  .slack-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slack-content {
+    min-width: 0;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .slack-message-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .slack-name {
+    font-weight: 700;
+    color: #1C2033;
+  }
+
+  .slack-app {
+    padding: 0.0625rem 0.3125rem;
+    border-radius: var(--radius-sm);
+    background: #EEF0F4;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #7B8398;
+  }
+
+  .slack-message-head time {
+    color: #616061;
+  }
+
+  .slack-primary,
+  .slack-secondary {
+    font-size: 0.9375rem;
+    line-height: 1.466;
+  }
+
+  .slack-primary {
+    color: #252A3D;
+  }
+
+  .latency-card {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    border-radius: var(--radius-md);
+    background: #F5F6F8;
+  }
+
+  .latency-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: #6F768C;
+  }
+
+  .latency-head span:last-child {
+    flex: 0 0 auto;
+    color: #8A91A3;
+  }
+
+  .latency-chart {
+    display: block;
+    width: 100%;
+    height: 56px;
+    overflow: visible;
+  }
+
+  .latency-baseline {
+    stroke: #C9CEDA;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+  }
+
+  .latency-noise {
+    fill: none;
+    stroke: #C7CCD8;
+    stroke-width: 1;
+    opacity: 0.56;
+  }
+
+  .latency-noise--low {
+    opacity: 0.42;
+  }
+
+  .latency-signal {
+    fill: none;
+    stroke: var(--brand-cta);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .latency-halo {
+    fill: var(--brand-cta);
+    opacity: 0.16;
+  }
+
+  .latency-marker {
+    fill: var(--brand-cta);
+  }
+
+  .slack-secondary {
+    color: #3F4050;
+  }
+
+  .slack-secondary code {
+    padding: 0.0625rem 0.25rem;
+    border-radius: var(--radius-sm);
+    background: #EEF0F4;
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    color: #3D4358;
+  }
+
+  .slack-thread {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: -0.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: #616061;
+  }
+
+  .thread-avatars {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0.25rem;
+  }
+
+  .thread-avatar {
+    width: 1.5rem;
+    height: 1.5rem;
+    overflow: hidden;
+    display: inline-grid;
+    place-items: center;
+    border: 2px solid #FFFFFF;
+    border-radius: 5px;
+    background: #ECEFF4;
+  }
+
+  .thread-avatar + .thread-avatar {
+    margin-left: -0.375rem;
+  }
+
+  .thread-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thread-avatar--initials {
+    font-size: 0.625rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #5B6280;
+  }
+
+  .thread-avatar--ops {
+    font-size: 0.625rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #7A4CA0;
+  }
+
+  .thread-avatar--infra {
+    font-size: 0.625rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #2F7D69;
+  }
+
+  .thread-link {
+    font-weight: 700;
+    color: #1264A3;
+  }
+
+  .slack-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .slack-button {
+    appearance: none;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid rgba(29, 28, 29, 0.3);
+    border-radius: var(--radius-sm);
+    background: #FFFFFF;
+    color: #1D1C1D;
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .slack-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding-top: var(--sp-3);
+    border-top: 1px solid #E8EBF1;
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: #6F768C;
+  }
+
+  .detected-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--signal-amber-fg);
+  }
+
+  .product-band {
+    padding-block: var(--sp-16);
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .product-hero + .product-band {
+    border-top: 0;
+  }
+
+  .product-overview :global(.section) {
+    border-top: 0;
+  }
+
+  .capability-ledger {
+    --marker-col: 4.5rem;
+    --spine-x: 2.75rem;
+    position: relative;
+    display: grid;
+    width: 100%;
+  }
+
+  .capability-ledger::before {
+    content: '';
+    position: absolute;
+    top: var(--sp-5);
+    bottom: var(--sp-5);
+    left: var(--spine-x);
+    width: 1px;
+    background: var(--border-subtle);
+  }
+
+  .capability-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--marker-col) minmax(18rem, 0.52fr) minmax(0, 1fr);
+    column-gap: var(--sp-8);
+    align-items: start;
+    padding-block: var(--sp-5);
+  }
+
+  .capability-row::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--sp-5) + 0.78rem);
+    left: var(--spine-x);
+    width: var(--sp-6);
+    height: 1px;
+    background: var(--border-subtle);
+  }
+
+  .capability-marker {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.07em;
+    color: var(--text-tertiary);
+    padding-top: 0.28rem;
+  }
+
+  .capability-copy {
+    display: contents;
+  }
+
+  .graphic-slot {
+    display: grid;
+    gap: var(--sp-4);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .graphic-note,
+  .integration-group {
+    padding: var(--sp-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .graphic-note h3,
+  .integration-group h3 {
+    margin-bottom: var(--sp-3);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    color: var(--text-primary);
+  }
+
+  .graphic-note p,
+  .integration-group p {
+    color: var(--text-secondary);
+  }
+
+  .capability-copy h2 {
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .capability-copy p {
+    max-width: 54ch;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  .product-sections {
+    background: var(--surface-base);
+  }
+
+  .product-capability-row :global(.split-50-50) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+    align-items: center;
+  }
+
+  .product-capability-row.is-reversed :global(.split-50-50) {
+    grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1fr);
+  }
+
+  .product-capability-row.is-reversed :global(.col-primary) {
+    order: 2;
+  }
+
+  .product-capability-row :global(.col-primary),
+  .product-capability-row :global(.col-secondary) {
+    min-width: 0;
+  }
+
+  .section-copy {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .section-copy .section-label {
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+  }
+
+  .section-copy h2 {
+    max-width: 24ch;
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
+
+  .integrations-copy h2,
+  .product-cta h2 {
+    max-width: 24ch;
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
+
+  .section-copy p:not(.section-label) {
+    max-width: 680px;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .integrations-copy p,
+  .product-cta p {
+    max-width: 680px;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .graphic-note {
+    align-self: stretch;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+  }
+
+  .graphic-note h3 {
+    margin-bottom: 0;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
+  }
+
+  .graphic-note p {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+  }
+
+  .graphic-steps {
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-2);
+    list-style: none;
+  }
+
+  .graphic-steps li {
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    background: var(--surface-base);
+  }
+
+  .integrations-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--sp-12);
+    align-items: start;
+  }
+
+  .integrations-copy {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .architecture-note {
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .trust-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+
+  .trust-notes li {
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    background: var(--signal-green-bg);
+    color: var(--signal-green-fg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .integration-groups {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .product-cta {
+    padding-block: var(--sp-20);
+  }
+
+  .product-cta-inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-5);
+  }
+
+  @media (max-width: 768px) {
+    .product-hero-inner,
+    .integrations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-hero-inner {
+      gap: var(--sp-10);
+      align-items: start;
+    }
+
+    .product-capability-row :global(.split-50-50),
+    .product-capability-row.is-reversed :global(.split-50-50) {
+      grid-template-columns: 1fr;
+    }
+
+    .product-capability-row.is-reversed :global(.col-primary) {
+      order: 0;
+    }
+
+    .product-hero {
+      padding-block: var(--sp-12);
+    }
+
+    .product-hero-title {
+      font-size: var(--text-3xl);
+      line-height: var(--lh-3xl);
+      max-width: none;
+    }
+
+    .hero-copy {
+      max-width: none;
+      font-size: var(--text-base);
+      line-height: var(--lh-base);
+    }
+
+    .hero-slack-visual {
+      justify-self: start;
+      max-width: 100%;
+    }
+
+    .capability-ledger {
+      --marker-col: 3.25rem;
+      --spine-x: 2.25rem;
+    }
+
+    .capability-row {
+      grid-template-columns: var(--marker-col) minmax(0, 1fr);
+      gap: var(--sp-4);
+      padding-block: var(--sp-4);
+    }
+
+    .capability-row::before {
+      left: var(--spine-x);
+      top: calc(var(--sp-4) + 0.72rem);
+      width: var(--sp-5);
+    }
+
+    .capability-copy {
+      display: grid;
+      grid-column: 2;
+      grid-template-columns: 1fr;
+      gap: var(--sp-2);
+    }
+
+    .capability-copy h2 {
+      font-size: var(--text-lg);
+      line-height: var(--lh-lg);
+    }
+
+    .capability-copy p {
+      max-width: none;
+    }
+
+    .product-cta {
+      padding-block: var(--sp-12);
+    }
+
+    .product-band {
+      padding-block: var(--sp-12);
+    }
+
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding-inline: var(--sp-6);
+    }
+
+    .slack-channel,
+    .slack-message {
+      padding-inline: var(--sp-3);
+    }
+
+    .slack-message {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .slack-avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    .slack-thread {
+      flex-wrap: nowrap;
+      gap: 0.375rem;
+      font-size: var(--text-sm);
+    }
+
+    .thread-avatars {
+      margin-right: 0.125rem;
+    }
+
+    .thread-avatar {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-width: 1px;
+      border-radius: 4px;
+    }
+
+    .thread-avatar + .thread-avatar {
+      margin-left: -0.3125rem;
+    }
+
+    .thread-avatar--initials,
+    .thread-avatar--ops,
+    .thread-avatar--infra {
+      font-size: 0.5625rem;
+    }
+
+    .thread-meta {
+      white-space: nowrap;
+    }
+
+    .latency-head {
+      display: grid;
+      gap: 0;
+    }
+
+    .latency-head span:last-child {
+      justify-self: start;
+    }
+
+  }
+</style>

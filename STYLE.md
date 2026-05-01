@@ -131,6 +131,7 @@ The structural shell. Always uses `--surface-base` as background. Padding comes 
 3. Brand blue is allowed in exactly three places per page: logo, primary CTA button, selected `<HypothesisBlock>` card border. Everything else uses text tokens or signal colors.
 4. Statistics are always typographic — `<Stat>`. No rings, gauges, or progress-bar infographics.
 5. Pullquotes are always `<Quote>`. No italic, no em-dash, no left border.
+6. Section typography uses semantic tokens, not raw scale tokens: `--type-section-eyebrow-size`, `--type-section-heading-size`, and `--type-section-body-size` with their matching `*-line-height` tokens.
 
 ---
 
@@ -203,6 +204,8 @@ The site uses custom CSS `@media` queries — never Tailwind breakpoint prefixes
 ### Typography scaling
 
 Use `clamp()` for fluid type on desktop; drop to a static token at the mobile breakpoint. Do not write multiple media query overrides for the same element — one `clamp()` on desktop and one override at `≤768px` is enough.
+
+For repeated section patterns, use the semantic section typography tokens from `src/styles/tokens.css` instead of restating raw scale values in each component. Today that means 12 px eyebrow, 30 px heading, and 18 px body/support copy.
 
 ```css
 /* desktop */
