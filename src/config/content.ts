@@ -1,4 +1,59 @@
 /**
+ * Customer logos for the homepage strip (`Customers.astro`) and other placements.
+ * Files live in public/logos/; white-on-transparent — CSS handles light/dark inversion.
+ */
+export const customerStripLogos: Array<{ name: string; file: string }> = [
+  { name: 'Databricks', file: '/logos/databricks.svg' },
+  { name: 'LlamaIndex', file: '/logos/llamaindex.webp' },
+  { name: 'DataHub', file: '/logos/datahub.webp' },
+  { name: 'Corelight', file: '/logos/corelight.webp' },
+  { name: 'StreamNative', file: '/logos/streamnative.webp' },
+  { name: 'Monte Carlo', file: '/logos/monte-carlo.webp' },
+  { name: 'MotherDuck', file: '/logos/motherduck.webp' },
+  { name: 'Embrace', file: '/logos/embrace.webp' },
+  { name: 'Eppo', file: '/logos/eppo.webp' },
+  { name: 'Arize', file: '/logos/arize.webp' },
+  { name: 'DSPy', file: '/logos/dspy.webp' },
+];
+
+/** Outbound links for homepage strip logos (by `name`). */
+const customerStripLogoSites: Record<string, string> = {
+  Databricks: 'https://www.databricks.com',
+  LlamaIndex: 'https://www.llamaindex.ai',
+  DataHub: 'https://datahubproject.io',
+  Corelight: 'https://www.corelight.com',
+  StreamNative: 'https://www.streamnative.io',
+  'Monte Carlo': 'https://www.montecarlodata.com',
+  MotherDuck: 'https://motherduck.com',
+  Embrace: 'https://embrace.io',
+  Eppo: 'https://www.geteppo.com',
+  Arize: 'https://arize.com',
+  DSPy: 'https://github.com/stanfordnlp/dspy',
+};
+
+/**
+ * About hero grid: first six homepage strip logos (priority order), then Snorkel,
+ * Arize AI, and MotherDuck — same asset paths as the strip where applicable.
+ */
+export const aboutHeroGridLogos: Array<{ name: string; file: string; href: string }> = [
+  ...customerStripLogos.slice(0, 6).map((l) => ({
+    ...l,
+    href: customerStripLogoSites[l.name] ?? '#',
+  })),
+  { name: 'Snorkel', file: '/logos/snorkel.svg', href: 'https://snorkel.ai' },
+  {
+    name: 'Arize AI',
+    file: '/logos/arize.webp',
+    href: customerStripLogoSites.Arize,
+  },
+  {
+    name: 'MotherDuck',
+    file: '/logos/motherduck.webp',
+    href: customerStripLogoSites.MotherDuck,
+  },
+];
+
+/**
  * Homepage content — fallback defaults used when Sanity has no published document.
  * Each top-level key maps directly to a component in src/components/.
  */
@@ -133,24 +188,7 @@ export const homepage = {
   customers: {
     label: "IN PRODUCTION",
     intro: "Trusted by engineering teams at leading companies",
-    /**
-     * Logo files live in public/logos/.
-     * All are white-on-transparent — CSS handles light/dark inversion.
-     * Replace with image elements once a CDN or CMS is in place.
-     */
-    logos: [
-      { name: "Databricks",   file: "/logos/databricks.svg" },
-      { name: "LlamaIndex",   file: "/logos/llamaindex.webp" },
-      { name: "DataHub",      file: "/logos/datahub.webp" },
-      { name: "Corelight",    file: "/logos/corelight.webp" },
-      { name: "StreamNative", file: "/logos/streamnative.webp" },
-      { name: "Monte Carlo",  file: "/logos/monte-carlo.webp" },
-      { name: "MotherDuck",   file: "/logos/motherduck.webp" },
-      { name: "Embrace",      file: "/logos/embrace.webp" },
-      { name: "Eppo",         file: "/logos/eppo.webp" },
-      { name: "Arize",        file: "/logos/arize.webp" },
-      { name: "DSPy",         file: "/logos/dspy.webp" },
-    ],
+    logos: customerStripLogos,
   },
 
   team: {

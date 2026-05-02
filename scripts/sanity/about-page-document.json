@@ -1,0 +1,39 @@
+{
+  "_id": "singleton-aboutPage",
+  "_type": "aboutPage",
+  "title": "About",
+  "seo": {
+    "title": "About — RunLLM",
+    "description": "We build Herald to learn how systems behave, detect early warning signs, and investigate complex issues before they become customer-impacting incidents."
+  },
+  "hero": {
+    "eyebrow": "About",
+    "headline": "Are We Having Fun Yet?",
+    "paragraphs": [
+      "It's not often that you get to live through a generational technology shift that happens to be relevant to two of your deepest interests. We got lucky.",
+      "Our team has spent a decade improving the developer experience around production infrastructure. We've also spent a decade working on AI applications and systems.",
+      "Using AI to improve the way developers manage production code?",
+      "Peanut butter, meet chocolate."
+    ]
+  },
+  "leadership": {
+    "eyebrow": "Team",
+    "heading": "Leadership",
+    "members": []
+  },
+  "board": {
+    "heading": "Board",
+    "members": []
+  },
+  "beliefs": {
+    "heading": "What we believe",
+    "paragraphs": [
+      "Coding agents are changing who writes software, how fast it ships, and how much of it exists in the world. While exciting, it's putting tremendous strain on production systems. More dependencies, more failure modes, more customers impacted.",
+      "The industry figured if we have AI for coding, then why not for reliability? In response, vendors built agents to replicate how humans address incidents in production, which ironically meant relying on a human to first solve a problem and then write down instructions for agents to follow.",
+      "We asked a different question: how can teams get ahead of incidents before they impact customers?",
+      "So we built Herald to learn how systems behave, detect early warning signs, and investigate complex issues before they become customer-impacting incidents.",
+      "The result: 70%+ accuracy out of the box on novel incidents, no runbooks required.",
+      "Let the fun begin."
+    ]
+  }
+}

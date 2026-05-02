@@ -1,0 +1,292 @@
+---
+/**
+ * Vertical SDLC timeline: Herald (Deploy|Run) vs industry (Incident|Resolve).
+ */
+const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as const;
+---
+
+<div
+  class="shift-left"
+  role="img"
+  aria-label="Software delivery lifecycle from code through resolve, top to bottom. Herald at deploy and run: predictive, caught before impact. The industry at incident and resolve: reactive, customer impacted."
+>
+  <div class="shift-left-stack">
+    <div class="shift-left-col shift-left-col--markers">
+      <div class="shift-left-layer">
+        <div class="shift-left-marker shift-left-marker--herald">
+          <span class="shift-left-marker-label">Herald</span>
+          <span class="shift-left-marker-line" aria-hidden="true"></span>
+        </div>
+        <div class="shift-left-marker shift-left-marker--industry">
+          <span class="shift-left-marker-label">The industry</span>
+          <span class="shift-left-marker-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shift-left-bar" aria-hidden="true">
+      {segments.map((label, i) => (
+        <div class:list={['shift-left-segment', i >= 3 && 'shift-left-segment--post-herald']}>
+          <span class="shift-left-segment-label">{label.toUpperCase()}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="shift-left-col shift-left-col--captions">
+      <div class="shift-left-layer">
+        <p class="shift-left-caption shift-left-caption--herald">
+          Predictive. Caught before impact.
+        </p>
+        <p class="shift-left-caption shift-left-caption--industry">
+          Reactive. Customer impacted.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .shift-left {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Markers | bar (144px = sp-24 + sp-12) | captions */
+  .shift-left-stack {
+    --shift-left-bar-w: calc(var(--sp-24) + var(--sp-12));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--shift-left-bar-w) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    /* Explicit height so vertical 1fr segments resolve; scales down on small screens */
+    height: clamp(14rem, 42vh, 26rem);
+  }
+
+  .shift-left-col--markers {
+    min-width: 0;
+    position: relative;
+    min-height: 0;
+  }
+
+  .shift-left-col--captions {
+    min-width: 0;
+    position: relative;
+    min-height: 0;
+  }
+
+  .shift-left-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .shift-left-marker {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sp-2);
+    transform: translateY(-50%);
+  }
+
+  .shift-left-marker--herald {
+    top: 50%;
+  }
+
+  .shift-left-marker--industry {
+    top: calc(500% / 6);
+  }
+
+  .shift-left-marker-label {
+    font-family: var(--font-mono);
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: right;
+    color: var(--text-tertiary);
+  }
+
+  .shift-left-marker--herald .shift-left-marker-label {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .shift-left-marker--industry .shift-left-marker-label {
+    opacity: 0.5;
+  }
+
+  .shift-left-marker-line {
+    width: var(--sp-6);
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--border-subtle);
+  }
+
+  .shift-left-marker--herald .shift-left-marker-line {
+    height: 2px;
+    background: var(--border-default);
+  }
+
+  .shift-left-bar {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    width: var(--shift-left-bar-w);
+    min-width: var(--shift-left-bar-w);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    background: var(--surface-raised);
+  }
+
+  .shift-left-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-inline: var(--sp-1);
+    border-bottom: 1px solid var(--border-subtle);
+    min-height: 0;
+  }
+
+  .shift-left-segment:last-child {
+    border-bottom: 0;
+  }
+
+  /* Run onward: subtle tint vs transparent segments (inherit bar surface-raised) */
+  .shift-left-segment--post-herald {
+    /* Fallback when color-mix is unsupported (avoids missing fills on some mobile WebViews) */
+    background-color: var(--surface-base);
+  }
+
+  @supports (background: color-mix(in srgb, white, black)) {
+    .shift-left-segment--post-herald {
+      background: color-mix(in srgb, var(--border-subtle) 18%, var(--surface-raised));
+    }
+  }
+
+  .shift-left-segment-label {
+    font-family: var(--font-mono);
+    font-size: var(--diagram-segment-label-size, var(--type-section-eyebrow-size));
+    line-height: var(--type-section-eyebrow-line-height);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .shift-left-caption {
+    position: absolute;
+    left: var(--sp-6);
+    right: 0;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    text-align: left;
+    transform: translateY(-50%);
+    /* Use full captions column; avoid line-clamp + narrow max-width (caused mid-sentence ellipsis) */
+    max-width: none;
+    overflow: visible;
+    text-wrap: pretty;
+  }
+
+  .shift-left-caption--herald {
+    top: 50%;
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  .shift-left-caption--industry {
+    top: calc(500% / 6);
+    color: var(--text-tertiary);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 900px) {
+    .shift-left {
+      --diagram-segment-label-size: 0.625rem;
+    }
+
+    .shift-left-segment-label {
+      letter-spacing: 0.04em;
+    }
+
+    .shift-left-stack {
+      height: clamp(12rem, 36vh, 22rem);
+    }
+
+    .shift-left-caption {
+      font-size: var(--text-sm);
+      line-height: var(--lh-sm);
+    }
+  }
+
+  @media (max-width: 768px) {
+    /*
+      Center the marker + bar group: flex avoids a lone 50%-width block mis-centering
+      when siblings are display:none. Marker column gets an explicit width because
+      absolutely positioned children don't contribute intrinsic width.
+    */
+    .shift-left-stack {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+      height: clamp(10rem, 32vh, 18rem);
+      position: relative;
+      gap: 0;
+      grid-template-columns: unset;
+    }
+
+    .shift-left-col--captions {
+      display: none;
+    }
+
+    .shift-left-col--markers {
+      position: relative;
+      flex: 0 1 auto;
+      width: clamp(5.5rem, 28vw, 10.5rem);
+      min-width: 0;
+      /* Leave room for a true 50% bar without horizontal overflow */
+      max-width: min(10.5rem, 42%);
+      align-self: stretch;
+      z-index: 1;
+    }
+
+    .shift-left-bar {
+      flex: 0 0 50%;
+      width: 50%;
+      min-width: 0;
+      max-width: 50%;
+      height: auto;
+      align-self: stretch;
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .shift-left {
+      --diagram-segment-label-size: 0.5625rem;
+    }
+
+    .shift-left-marker-label {
+      font-size: 0.625rem;
+    }
+
+    .shift-left-stack {
+      height: clamp(9rem, 28vh, 15rem);
+    }
+  }
+</style>

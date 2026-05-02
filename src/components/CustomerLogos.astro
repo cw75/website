@@ -1,0 +1,216 @@
+---
+/**
+ * About hero: fixed 3×4 grid (12 cells). Three intentional gaps:
+ * col 1 row 2, col 2 row 1, col 3 row 4 — logos fill remaining cells in order.
+ */
+
+export interface CustomerLogoLink {
+  name: string;
+  file: string;
+  href: string;
+}
+
+interface Props {
+  eyebrow: string;
+  logos: CustomerLogoLink[];
+}
+
+const { eyebrow, logos } = Astro.props;
+
+/** Row-major, 0-based: col2 row1, col1 row2, col3 row4 */
+const GAP_INDICES = new Set([1, 3, 11]);
+
+const GRID_COLS = 3;
+const GRID_ROWS = 4;
+const GRID_CELLS = GRID_COLS * GRID_ROWS;
+
+const cells: (CustomerLogoLink | null)[] = [];
+let logoIndex = 0;
+for (let i = 0; i < GRID_CELLS; i++) {
+  if (GAP_INDICES.has(i)) {
+    cells.push(null);
+  } else {
+    cells.push(logos[logoIndex] ?? null);
+    logoIndex += 1;
+  }
+}
+---
+
+<div class="customer-logos">
+  <p class="section-label customer-logos-eyebrow">{eyebrow}</p>
+  <div class="customer-logos-edge-wrap">
+    <div class="customer-logos-grid-fade">
+      <div class="customer-logos-grid" role="list">
+        {cells.map((cell) =>
+        cell ? (
+          <a
+            class="customer-logos-cell customer-logos-cell--link"
+            href={cell.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            role="listitem"
+            data-logo={cell.name.toLowerCase().replace(/\s+/g, '-')}
+          >
+            <img
+              src={cell.file}
+              alt={`${cell.name} logo`}
+              class="customer-logos-img"
+              width="160"
+              height="22"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        ) : (
+          <div class="customer-logos-cell customer-logos-cell--empty" role="presentation" aria-hidden="true" />
+        )
+        )}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .customer-logos {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-5);
+  }
+
+  .customer-logos-eyebrow {
+    margin: 0;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  /**
+   * Outer frame: padding + negative margin extend past the column (fade runway).
+   * No mask here — masking only the grid avoids compositing bugs that hide borders.
+   */
+  .customer-logos-edge-wrap {
+    --customer-logos-bleed: 50px;
+    box-sizing: content-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--customer-logos-bleed);
+    margin: calc(-1 * var(--customer-logos-bleed));
+    position: relative;
+    z-index: 0;
+  }
+
+  .customer-logos-grid-fade {
+    width: 100%;
+    min-width: 0;
+    --customer-logos-mask-x: linear-gradient(
+      90deg,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+    --customer-logos-mask-y: linear-gradient(
+      180deg,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+    -webkit-mask-image: var(--customer-logos-mask-x), var(--customer-logos-mask-y);
+    mask-image: var(--customer-logos-mask-x), var(--customer-logos-mask-y);
+    mask-composite: intersect;
+  }
+
+  .customer-logos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: row;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .customer-logos-cell {
+    box-sizing: border-box;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-6);
+    background: var(--surface-base);
+    text-decoration: none;
+    border-color: var(--border-subtle);
+    border-style: solid;
+    border-width: 0;
+    border-bottom-width: 1px;
+  }
+
+  /* Interior verticals: columns 1 and 2 */
+  .customer-logos-cell:nth-child(3n + 1),
+  .customer-logos-cell:nth-child(3n + 2) {
+    border-right-width: 1px;
+  }
+
+  /* No bottom border on last row (must match GRID_CELLS − GRID_COLS + 1 = 10 for 3×4) */
+  .customer-logos-cell:nth-child(n + 10) {
+    border-bottom-width: 0;
+  }
+
+  .customer-logos-cell--empty {
+    pointer-events: none;
+  }
+
+  .customer-logos-img {
+    height: 22px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: center;
+    filter: brightness(0);
+    opacity: 0.42;
+    transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+
+  /* Assets carry extra transparent padding or small glyphs at fixed height — match Customers.astro */
+  .customer-logos-cell[data-logo="motherduck"] .customer-logos-img {
+    transform: scale(2.85);
+  }
+
+  .customer-logos-cell[data-logo="monte-carlo"] .customer-logos-img {
+    transform: scale(2);
+  }
+
+  .customer-logos-cell--link:hover .customer-logos-img {
+    opacity: 0.65;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .customer-logos-img {
+      filter: none;
+      opacity: 0.38;
+    }
+
+    .customer-logos-cell--link:hover .customer-logos-img {
+      opacity: 0.62;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .customer-logos-img {
+      height: 18px;
+    }
+
+    .customer-logos-cell[data-logo="motherduck"] .customer-logos-img {
+      transform: scale(2.35);
+    }
+
+    .customer-logos-cell[data-logo="monte-carlo"] .customer-logos-img {
+      transform: scale(1.75);
+    }
+  }
+</style>
