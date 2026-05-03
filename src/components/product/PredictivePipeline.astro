@@ -127,7 +127,8 @@ const stages = [
   }
 
   .pipeline-entry-inner {
-    --pipeline-stage-col: 14ch;
+    /* Widest stage label is "Investigation" (uppercase + tracking); 14ch ellipsed it in mono */
+    --pipeline-stage-col: 20ch;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;

@@ -86,7 +86,15 @@ const icons = {
       </div>
 
       <div class="graph-node graph-node--hub">
-        <img class="graph-node-logo" src={icons.hub} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <img
+          class="graph-node-logo graph-node-logo--on-dark"
+          src={icons.hub}
+          alt=""
+          width="24"
+          height="24"
+          loading="eager"
+          decoding="async"
+        />
         <span class="node-label node-label--mono">
           <span class="graph-mono-line">src/server/</span>
           <span class="graph-mono-line">api.py</span>
@@ -99,7 +107,15 @@ const icons = {
       </div>
 
       <div class="graph-node graph-node--workflow">
-        <img class="graph-node-logo" src={icons.workflow} alt="" width="24" height="24" loading="eager" decoding="async" />
+        <img
+          class="graph-node-logo graph-node-logo--on-dark"
+          src={icons.workflow}
+          alt=""
+          width="24"
+          height="24"
+          loading="eager"
+          decoding="async"
+        />
         <span class="node-label">deploy-workflow</span>
       </div>
 
@@ -367,6 +383,11 @@ const icons = {
       --graph-grid-opacity: 0.34;
       --graph-border: #26304a;
       --graph-edge: #68738a;
+    }
+
+    /* GitHub / Gradle marks are dark fills; lift to light on dark node panels. */
+    .context-graph-artifact .graph-node-logo--on-dark {
+      filter: brightness(0) invert(1);
     }
   }
 </style>
