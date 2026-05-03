@@ -54,6 +54,41 @@ export const aboutHeroGridLogos: Array<{ name: string; file: string; href: strin
 ];
 
 /**
+ * Product page “Works with your stack”: 6×4 grid (24 cells; four intentional gaps — see
+ * `ProductStackLogoGrid`). Curated SRE / observability integrations; assets under `/logos/stack/`.
+ */
+export const productStackGridLogos: Array<{ name: string; file: string; href: string }> = [
+  { name: 'Datadog', file: '/logos/stack/datadog.svg', href: 'https://www.datadoghq.com' },
+  { name: 'Grafana', file: '/logos/stack/grafana.svg', href: 'https://grafana.com' },
+  { name: 'Prometheus', file: '/logos/stack/prometheus.svg', href: 'https://prometheus.io' },
+  { name: 'Slack', file: '/logos/stack/slack.svg', href: 'https://slack.com' },
+  { name: 'Jira', file: '/logos/stack/jira.svg', href: 'https://www.atlassian.com/software/jira' },
+  { name: 'GitHub', file: '/logos/stack/github.svg', href: 'https://github.com' },
+  { name: 'PagerDuty', file: '/logos/stack/pagerduty.svg', href: 'https://www.pagerduty.com' },
+  { name: 'Splunk', file: '/logos/stack/splunk.svg', href: 'https://www.splunk.com' },
+  {
+    name: 'Amazon Web Services',
+    file: '/logos/stack/amazonwebservices.svg',
+    href: 'https://aws.amazon.com',
+  },
+  { name: 'Google Cloud', file: '/logos/stack/googlecloud.svg', href: 'https://cloud.google.com' },
+  { name: 'Kubernetes', file: '/logos/stack/kubernetes.svg', href: 'https://kubernetes.io' },
+  { name: 'Docker', file: '/logos/stack/docker.svg', href: 'https://www.docker.com' },
+  { name: 'Sentry', file: '/logos/stack/sentry.svg', href: 'https://sentry.io' },
+  { name: 'New Relic', file: '/logos/stack/newrelic.svg', href: 'https://newrelic.com' },
+  { name: 'Snowflake', file: '/logos/stack/snowflake.svg', href: 'https://www.snowflake.com' },
+  { name: 'PostgreSQL', file: '/logos/stack/postgresql.svg', href: 'https://www.postgresql.org' },
+  { name: 'CircleCI', file: '/logos/stack/circleci.svg', href: 'https://circleci.com' },
+  { name: 'Elasticsearch', file: '/logos/stack/elasticsearch.svg', href: 'https://www.elastic.co' },
+  { name: 'Confluence', file: '/logos/stack/confluence.svg', href: 'https://www.atlassian.com/software/confluence' },
+  {
+    name: 'OpenTelemetry',
+    file: '/logos/stack/opentelemetry.svg',
+    href: 'https://opentelemetry.io',
+  },
+];
+
+/**
  * Homepage content — fallback defaults used when Sanity has no published document.
  * Each top-level key maps directly to a component in src/components/.
  */

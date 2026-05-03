@@ -1,0 +1,164 @@
+---
+/**
+ * Product integrations: 6×4 grid with interior lines only (no edge mask).
+ * Four fixed empty cells; 20 logos fill the rest in row-major order.
+ * About hero uses the same logo opacity in dark mode; stack icons are inverted for contrast.
+ */
+
+export interface StackLogo {
+  name: string;
+  file: string;
+  href: string;
+}
+
+interface Props {
+  logos: StackLogo[];
+}
+
+const { logos } = Astro.props;
+
+const GRID_COLS = 4;
+const GRID_ROWS = 6;
+const GRID_CELLS = GRID_COLS * GRID_ROWS;
+
+/** Row-major gaps: indices 4,9,14,19 → one hole per column (diagonal down the grid). */
+const EMPTY_CELL_INDICES = new Set([4, 9, 14, 19]);
+
+const cells: (StackLogo | null)[] = [];
+let logoIndex = 0;
+for (let i = 0; i < GRID_CELLS; i++) {
+  if (EMPTY_CELL_INDICES.has(i)) {
+    cells.push(null);
+  } else {
+    cells.push(logos[logoIndex] ?? null);
+    logoIndex += 1;
+  }
+}
+---
+
+<div class="stack-logo-grid-root">
+  <div class="stack-logo-grid" role="list">
+    {cells.map((logo) =>
+      logo ? (
+        <a
+          class="stack-logo-cell stack-logo-cell--link"
+          href={logo.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          role="listitem"
+          data-logo={logo.name.toLowerCase().replace(/\s+/g, '-')}
+        >
+          <img
+            src={logo.file}
+            alt={`${logo.name} logo`}
+            class="stack-logo-img"
+            width="24"
+            height="24"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ) : (
+        <div class="stack-logo-cell stack-logo-cell--empty" role="presentation" aria-hidden="true" />
+      )
+    )}
+  </div>
+</div>
+
+<style>
+  .stack-logo-grid-root {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stack-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .stack-logo-cell {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-4);
+    background: transparent;
+    text-decoration: none;
+    border-color: var(--border-subtle);
+    border-style: solid;
+    border-width: 0;
+    border-bottom-width: 1px;
+  }
+
+  .stack-logo-cell:nth-child(4n + 1),
+  .stack-logo-cell:nth-child(4n + 2),
+  .stack-logo-cell:nth-child(4n + 3) {
+    border-right-width: 1px;
+  }
+
+  /* Last row only: row 6 → cells 21–24 (not 17–20, which is row 5) */
+  .stack-logo-cell:nth-child(n + 21) {
+    border-bottom-width: 0;
+  }
+
+  .stack-logo-img {
+    height: 22px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: center;
+    filter: brightness(0);
+    opacity: 0.42;
+    transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+
+  /* Wordmark is wide inside a 24×24 viewBox; default height+max-width leaves it tiny. */
+  .stack-logo-cell[data-logo="splunk"] .stack-logo-img {
+    transform: scale(2.15);
+    max-width: 88%;
+  }
+
+  .stack-logo-cell--empty {
+    pointer-events: none;
+  }
+
+  .stack-logo-cell--link:hover .stack-logo-img {
+    opacity: 0.65;
+  }
+
+  /**
+   * Match `CustomerLogos` dark-mode strength (0.38 / 0.62). About hero assets are light rasters
+   * (`filter: none`); Simple Icons are dark vectors, so invert keeps the same opacity scale legible.
+   */
+  @media (prefers-color-scheme: dark) {
+    .stack-logo-img {
+      filter: brightness(0) invert(1);
+      opacity: 0.38;
+    }
+
+    .stack-logo-cell--link:hover .stack-logo-img {
+      opacity: 0.62;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .stack-logo-img {
+      height: 18px;
+    }
+
+    .stack-logo-cell[data-logo="splunk"] .stack-logo-img {
+      transform: scale(1.9);
+      max-width: 86%;
+    }
+
+    .stack-logo-cell {
+      min-height: 2.5rem;
+      padding: var(--sp-3);
+    }
+  }
+</style>

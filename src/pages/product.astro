@@ -6,7 +6,13 @@ import Section from '@/components/primitives/Section.astro';
 import ContextGraph from '@/components/product/ContextGraph.astro';
 import PredictivePipeline from '@/components/product/PredictivePipeline.astro';
 import RcaReasoningFlow from '@/components/product/RcaReasoningFlow.astro';
+import PrunedDecisionTree from '@/components/product/PrunedDecisionTree.astro';
+import DeveloperQaHeraldCard from '@/components/product/DeveloperQaHeraldCard.astro';
+import ProductStackLogoGrid from '@/components/product/ProductStackLogoGrid.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { productStackGridLogos } from '@/config/content';
 import { sanityClient, urlFor } from '@/sanity/client';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
 
 type ProductPage = {
   title: string;
@@ -49,13 +55,6 @@ type ProductPage = {
     architectureNote?: string;
     trustNotes?: string[];
   };
-  cta?: {
-    eyebrow?: string;
-    headline: string;
-    subheadline?: string;
-    primaryCtaLabel?: string;
-    primaryCtaHref?: string;
-  };
 };
 
 const page = await sanityClient.fetch<ProductPage | null>(
@@ -66,6 +65,8 @@ const page = await sanityClient.fetch<ProductPage | null>(
 if (!page) {
   throw new Error('Missing Sanity document: productPage singleton-productPage');
 }
+
+const ctaBanner = await getGlobalCtaBanner();
 
 const canonical = Astro.url.href;
 const seoTitle = page.seo?.title ?? page.title;
@@ -113,6 +114,87 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
   const title = section.graphic?.title?.toLowerCase() ?? '';
   return title.includes('rca reasoning');
 };
+
+/** Static pruned-tree diagram: set graphic title to "Pruned decision tree" or eyebrow to "CONTINUOUS LEARNING." in Sanity. */
+const isPrunedDecisionTreeSection = (section: NonNullable<ProductPage['sections']>[number]) => {
+  const title = section.graphic?.title?.toLowerCase() ?? '';
+  const eyebrow = section.eyebrow?.toLowerCase() ?? '';
+  return title.includes('pruned decision') || eyebrow.includes('continuous learning');
+};
+
+/** Developer Q&A section: replace generic graphic note with Herald answer card (graphic title "Q&A Interface" or heading mentions developer Q&A). */
+const isDeveloperQaSection = (section: NonNullable<ProductPage['sections']>[number]) => {
+  const title = section.graphic?.title?.toLowerCase() ?? '';
+  const heading = section.heading?.toLowerCase() ?? '';
+  if (title.includes('q&a interface') || title.includes('qa interface')) return true;
+  if (heading.includes('developer') && heading.includes('q&a')) return true;
+  return false;
+};
+
+type StackGridLogo = (typeof productStackGridLogos)[number];
+
+/** Prefer tools listed in Sanity (order preserved), then fill to 20 from `productStackGridLogos` (grid holds 24 cells with 4 gaps). */
+function integrationStackLogosForGrid(
+  groups: NonNullable<NonNullable<ProductPage['integrations']>['groups']> | undefined
+): StackGridLogo[] {
+  const fallback = productStackGridLogos;
+  const byCanonical = new Map(fallback.map((l) => [l.name.toLowerCase(), l]));
+
+  const aliasToCanonical = new Map<string, string>([
+    ['aws', 'amazon web services'],
+    ['amazon cloudwatch', 'amazon web services'],
+    ['cloudwatch', 'amazon web services'],
+    ['gcp', 'google cloud'],
+    ['google cloud platform', 'google cloud'],
+    ['k8s', 'kubernetes'],
+    ['github actions', 'github'],
+    ['pager duty', 'pagerduty'],
+    ['new relic', 'new relic'],
+    ['newrelic', 'new relic'],
+    ['elastic', 'elasticsearch'],
+    ['otel', 'opentelemetry'],
+    ['open telemetry', 'opentelemetry'],
+    ['postgres', 'postgresql'],
+  ]);
+
+  const resolve = (raw: string): StackGridLogo | undefined => {
+    const norm = raw.toLowerCase().trim().replace(/\s+/g, ' ');
+    const aliased = aliasToCanonical.get(norm);
+    if (aliased) {
+      const hit = byCanonical.get(aliased);
+      if (hit) return hit;
+    }
+    if (byCanonical.has(norm)) return byCanonical.get(norm);
+    for (const logo of fallback) {
+      const ln = logo.name.toLowerCase();
+      if (ln.length >= 4 && norm.includes(ln)) return logo;
+    }
+    return undefined;
+  };
+
+  const out: StackGridLogo[] = [];
+  const used = new Set<string>();
+  for (const g of groups ?? []) {
+    for (const t of g.tools ?? []) {
+      const logo = resolve(t);
+      if (logo && !used.has(logo.file)) {
+        used.add(logo.file);
+        out.push(logo);
+        if (out.length >= 20) return out;
+      }
+    }
+  }
+  for (const logo of fallback) {
+    if (out.length >= 20) break;
+    if (!used.has(logo.file)) {
+      used.add(logo.file);
+      out.push(logo);
+    }
+  }
+  return out;
+}
+
+const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.groups);
 ---
 
 <Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
@@ -201,21 +283,16 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
 
     {page.featureGrid?.items?.length ? (
       <div class="product-overview">
-        <Section layout="full">
-          <div class="capability-ledger" aria-label="Product capability overview">
-            {page.featureGrid.items.map((item, index) => (
-              <article class="capability-row">
-                <span class="capability-marker" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div class="capability-copy">
-                  <h2>{item.title}</h2>
-                  {item.description && <p>{item.description}</p>}
-                </div>
+        <div class="container">
+          <div class="capability-overview-grid" aria-label="Product capability overview">
+            {page.featureGrid.items.map((item) => (
+              <article class="capability-cell">
+                <p class="capability-cell-eyebrow">{item.title}</p>
+                {item.description ? <h3 class="capability-cell-outcome">{item.description}</h3> : null}
               </article>
             ))}
           </div>
-        </Section>
+        </div>
       </div>
     ) : null}
 
@@ -231,14 +308,18 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
                   {section.body && <p>{section.body}</p>}
                 </div>
 
-                {isContextGraphSection(section) ? (
+                    {isContextGraphSection(section) ? (
                   <ContextGraph slot="secondary" />
                 ) : (
                   <div slot="secondary" class="graphic-slot">
-                    {isRcaReasoningFlowSection(section) ? (
+                    {isPrunedDecisionTreeSection(section) ? (
+                      <PrunedDecisionTree />
+                    ) : isRcaReasoningFlowSection(section) ? (
                       <RcaReasoningFlow />
                     ) : isPredictivePipelineSection(section) ? (
                       <PredictivePipeline />
+                    ) : isDeveloperQaSection(section) ? (
+                      <DeveloperQaHeraldCard />
                     ) : (
                       <div class="graphic-note">
                         {section.graphic.title && <h3>{section.graphic.title}</h3>}
@@ -276,9 +357,7 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
             {page.integrations.eyebrow && <p class="section-label">{page.integrations.eyebrow}</p>}
             <h2>{page.integrations.heading}</h2>
             {page.integrations.intro && <p>{page.integrations.intro}</p>}
-            {page.integrations.architectureNote && (
-              <p class="architecture-note">{page.integrations.architectureNote}</p>
-            )}
+            {page.integrations.architectureNote && <p>{page.integrations.architectureNote}</p>}
             {page.integrations.trustNotes?.length ? (
               <ul class="trust-notes">
                 {page.integrations.trustNotes.map((note) => <li>{note}</li>)}
@@ -286,36 +365,14 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
             ) : null}
           </div>
 
-          {page.integrations.groups?.length ? (
-            <div class="integration-groups">
-              {page.integrations.groups.map((group) => (
-                <article class="integration-group">
-                  <h3>{group.category}</h3>
-                  {group.tools?.length ? (
-                    <p>{group.tools.join(' · ')}</p>
-                  ) : null}
-                </article>
-              ))}
-            </div>
-          ) : null}
+          <div class="integrations-visual">
+            <ProductStackLogoGrid logos={integrationStackLogos} />
+          </div>
         </div>
       </section>
     )}
 
-    {page.cta && (
-      <section class="product-cta">
-        <div class="container product-cta-inner">
-          {page.cta.eyebrow && <p class="section-label">{page.cta.eyebrow}</p>}
-          <h2>{page.cta.headline}</h2>
-          {page.cta.subheadline && <p>{page.cta.subheadline}</p>}
-          {page.cta.primaryCtaLabel && page.cta.primaryCtaHref && (
-            <a href={page.cta.primaryCtaHref} class="btn btn-primary btn-lg">
-              {page.cta.primaryCtaLabel}
-            </a>
-          )}
-        </div>
-      </section>
-    )}
+    <CtaBanner {...ctaBanner} />
   </main>
   <Footer />
 </Layout>
@@ -368,19 +425,19 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
 
   .slack-card {
     overflow: hidden;
-    border: 0.5px solid #DCE0E8;
-    border-radius: 12px;
-    background: #FFFFFF;
-    color: #1C2033;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    color: var(--text-primary);
   }
 
   .slack-channel {
     padding: 0.625rem var(--sp-4);
-    border-bottom: 1px solid #E8EBF1;
+    border-bottom: 1px solid var(--border-subtle);
     font-size: var(--text-sm);
     line-height: var(--lh-sm);
     font-weight: 500;
-    color: #687089;
+    color: var(--text-secondary);
   }
 
   .slack-message {
@@ -422,21 +479,21 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
 
   .slack-name {
     font-weight: 700;
-    color: #1C2033;
+    color: var(--text-primary);
   }
 
   .slack-app {
     padding: 0.0625rem 0.3125rem;
     border-radius: var(--radius-sm);
-    background: #EEF0F4;
+    background: var(--surface-base);
     font-size: 0.625rem;
     line-height: 1.4;
     font-weight: 700;
-    color: #7B8398;
+    color: var(--text-tertiary);
   }
 
   .slack-message-head time {
-    color: #616061;
+    color: var(--text-tertiary);
   }
 
   .slack-primary,
@@ -446,7 +503,7 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
   }
 
   .slack-primary {
-    color: #252A3D;
+    color: var(--text-primary);
   }
 
   .latency-card {
@@ -454,7 +511,8 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     gap: var(--sp-2);
     padding: var(--sp-3);
     border-radius: var(--radius-md);
-    background: #F5F6F8;
+    background: var(--surface-base);
+    border: 1px solid var(--border-subtle);
   }
 
   .latency-head {
@@ -463,12 +521,12 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     gap: var(--sp-3);
     font-size: var(--text-xs);
     line-height: var(--lh-xs);
-    color: #6F768C;
+    color: var(--text-secondary);
   }
 
   .latency-head span:last-child {
     flex: 0 0 auto;
-    color: #8A91A3;
+    color: var(--text-tertiary);
   }
 
   .latency-chart {
@@ -479,20 +537,20 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
   }
 
   .latency-baseline {
-    stroke: #C9CEDA;
+    stroke: var(--border-default);
     stroke-width: 1;
     stroke-dasharray: 4 5;
   }
 
   .latency-noise {
     fill: none;
-    stroke: #C7CCD8;
+    stroke: var(--border-default);
     stroke-width: 1;
-    opacity: 0.56;
+    opacity: 0.55;
   }
 
   .latency-noise--low {
-    opacity: 0.42;
+    opacity: 0.38;
   }
 
   .latency-signal {
@@ -514,16 +572,17 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
   }
 
   .slack-secondary {
-    color: #3F4050;
+    color: var(--text-secondary);
   }
 
   .slack-secondary code {
     padding: 0.0625rem 0.25rem;
     border-radius: var(--radius-sm);
-    background: #EEF0F4;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-base);
     font-family: var(--font-mono);
     font-size: 0.8125em;
-    color: #3D4358;
+    color: var(--text-secondary);
   }
 
   .slack-thread {
@@ -534,7 +593,7 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     margin-top: -0.125rem;
     font-size: 0.9375rem;
     line-height: 1.3;
-    color: #616061;
+    color: var(--text-tertiary);
   }
 
   .thread-avatars {
@@ -549,9 +608,9 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     overflow: hidden;
     display: inline-grid;
     place-items: center;
-    border: 2px solid #FFFFFF;
+    border: 2px solid var(--surface-raised);
     border-radius: 5px;
-    background: #ECEFF4;
+    background: var(--border-subtle);
   }
 
   .thread-avatar + .thread-avatar {
@@ -590,7 +649,7 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
 
   .thread-link {
     font-weight: 700;
-    color: #1264A3;
+    color: var(--brand-cta);
   }
 
   .slack-actions {
@@ -602,10 +661,10 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     appearance: none;
     min-height: 2.25rem;
     padding: 0.375rem 0.875rem;
-    border: 1px solid rgba(29, 28, 29, 0.3);
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);
-    background: #FFFFFF;
-    color: #1D1C1D;
+    background: var(--surface-base);
+    color: var(--text-primary);
     font: inherit;
     font-size: 0.9375rem;
     line-height: 1.2;
@@ -617,10 +676,10 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     align-items: center;
     gap: var(--sp-2);
     padding-top: var(--sp-3);
-    border-top: 1px solid #E8EBF1;
+    border-top: 1px solid var(--border-subtle);
     font-size: var(--text-xs);
     line-height: var(--lh-xs);
-    color: #6F768C;
+    color: var(--text-secondary);
   }
 
   .detected-dot {
@@ -641,60 +700,57 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     border-top: 0;
   }
 
-  .product-overview :global(.section) {
-    border-top: 0;
+  .product-overview {
+    background: var(--surface-base);
+    padding-block: 3.5rem;
   }
 
-  .capability-ledger {
-    --marker-col: 4.5rem;
-    --spine-x: 2.75rem;
-    position: relative;
+  .capability-overview-grid {
     display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 3rem;
     width: 100%;
   }
 
-  .capability-ledger::before {
-    content: '';
-    position: absolute;
-    top: var(--sp-5);
-    bottom: var(--sp-5);
-    left: var(--spine-x);
-    width: 1px;
-    background: var(--border-subtle);
+  .capability-overview-grid .capability-cell:nth-child(-n + 3) {
+    grid-column: span 2;
   }
 
-  .capability-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--marker-col) minmax(18rem, 0.52fr) minmax(0, 1fr);
-    column-gap: var(--sp-8);
-    align-items: start;
-    padding-block: var(--sp-5);
+  .capability-overview-grid .capability-cell:nth-child(4) {
+    grid-column: 2 / span 2;
   }
 
-  .capability-row::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--sp-5) + 0.78rem);
-    left: var(--spine-x);
-    width: var(--sp-6);
-    height: 1px;
-    background: var(--border-subtle);
+  .capability-overview-grid .capability-cell:nth-child(5) {
+    grid-column: 4 / span 2;
   }
 
-  .capability-marker {
-    position: relative;
-    z-index: 1;
+  .capability-cell {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    font-family: var(--font-sans);
+  }
+
+  .capability-cell-eyebrow {
+    margin: 0;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--lh-xs);
-    letter-spacing: 0.07em;
-    color: var(--text-tertiary);
-    padding-top: 0.28rem;
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
-  .capability-copy {
-    display: contents;
+  .capability-cell-outcome {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--text-primary);
   }
 
   .graphic-slot {
@@ -704,38 +760,21 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     min-width: 0;
   }
 
-  .graphic-note,
-  .integration-group {
+  .graphic-note {
     padding: var(--sp-6);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
   }
 
-  .graphic-note h3,
-  .integration-group h3 {
+  .graphic-note h3 {
     margin-bottom: var(--sp-3);
     font-size: var(--text-xl);
     line-height: var(--lh-xl);
     color: var(--text-primary);
   }
 
-  .graphic-note p,
-  .integration-group p {
-    color: var(--text-secondary);
-  }
-
-  .capability-copy h2 {
-    font-size: var(--text-xl);
-    line-height: var(--lh-xl);
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .capability-copy p {
-    max-width: 54ch;
-    font-size: var(--text-base);
-    line-height: var(--lh-base);
+  .graphic-note p {
     color: var(--text-secondary);
   }
 
@@ -780,8 +819,7 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     color: var(--text-primary);
   }
 
-  .integrations-copy h2,
-  .product-cta h2 {
+  .integrations-copy h2 {
     max-width: 24ch;
     font-size: var(--type-section-heading-size);
     line-height: var(--type-section-heading-line-height);
@@ -797,12 +835,16 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     color: var(--text-secondary);
   }
 
-  .integrations-copy p,
-  .product-cta p {
+  .integrations-copy p:not(.section-label) {
     max-width: 680px;
     font-size: var(--type-section-body-size);
     line-height: var(--type-section-body-line-height);
     color: var(--text-secondary);
+  }
+
+  .integrations-copy .section-label {
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
   }
 
   .graphic-note {
@@ -845,17 +887,12 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: var(--sp-12);
-    align-items: start;
+    align-items: center;
   }
 
   .integrations-copy {
     display: grid;
-    gap: var(--sp-4);
-  }
-
-  .architecture-note {
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--border-subtle);
+    gap: var(--sp-5);
   }
 
   .trust-notes {
@@ -874,19 +911,9 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
     font-weight: 500;
   }
 
-  .integration-groups {
-    display: grid;
-    gap: var(--sp-4);
-  }
-
-  .product-cta {
-    padding-block: var(--sp-20);
-  }
-
-  .product-cta-inner {
-    display: grid;
-    justify-items: start;
-    gap: var(--sp-5);
+  .integrations-visual {
+    min-width: 0;
+    width: 100%;
   }
 
   @media (max-width: 768px) {
@@ -930,41 +957,17 @@ const isRcaReasoningFlowSection = (section: NonNullable<ProductPage['sections']>
       max-width: 100%;
     }
 
-    .capability-ledger {
-      --marker-col: 3.25rem;
-      --spine-x: 2.25rem;
-    }
-
-    .capability-row {
-      grid-template-columns: var(--marker-col) minmax(0, 1fr);
-      gap: var(--sp-4);
-      padding-block: var(--sp-4);
-    }
-
-    .capability-row::before {
-      left: var(--spine-x);
-      top: calc(var(--sp-4) + 0.72rem);
-      width: var(--sp-5);
-    }
-
-    .capability-copy {
-      display: grid;
-      grid-column: 2;
+    .capability-overview-grid {
       grid-template-columns: 1fr;
-      gap: var(--sp-2);
+      row-gap: 2.5rem;
     }
 
-    .capability-copy h2 {
-      font-size: var(--text-lg);
-      line-height: var(--lh-lg);
+    .capability-overview-grid .capability-cell:nth-child(n) {
+      grid-column: auto;
     }
 
-    .capability-copy p {
-      max-width: none;
-    }
-
-    .product-cta {
-      padding-block: var(--sp-12);
+    .product-overview {
+      padding-block: 2.5rem;
     }
 
     .product-band {

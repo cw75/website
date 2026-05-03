@@ -1,0 +1,215 @@
+---
+/**
+ * Developer Q&A graphic — matches product tokens (borders, radii, surfaces, dark mode).
+ */
+---
+
+<div class="dq-wrap">
+  <article class="dq-card" aria-label="Answer about replication lag with citations">
+    <header class="dq-top">
+      <p class="dq-top-question">Have we seen replication lag spikes in us-west-2 before?</p>
+      <div class="dq-status">
+        <span class="dq-dot" aria-hidden="true"></span>
+        <span class="dq-latency">Answered in 6s</span>
+      </div>
+    </header>
+
+    <div class="dq-rule" aria-hidden="true"></div>
+
+    <div class="dq-body">
+      <p class="dq-answer">
+        Three times in the last 60 days, all correlated with write throughput surges in svc-orders. Most recent:
+        incident #1847 on April 22, resolved by raising the pool ceiling in <code class="dq-code">pool.go:142</code>. The
+        current signature matches that pattern.
+      </p>
+    </div>
+
+    <div class="dq-chips" role="list">
+      <span class="dq-chip" role="listitem">incident #1847</span>
+      <span class="dq-chip" role="listitem">svc-orders/pool.go:142</span>
+      <span class="dq-chip" role="listitem">datadog: db-replication-lag</span>
+      <span class="dq-chip" role="listitem">deploy v2.4.1</span>
+    </div>
+  </article>
+</div>
+
+<style>
+  .dq-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: min(100%, 39rem);
+    padding: var(--sp-8);
+    container-type: inline-size;
+    container-name: dq;
+  }
+
+  .dq-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 35rem;
+    margin-inline: 0;
+    padding: var(--sp-5) var(--sp-6);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  /* Row: question fills width until status; never flex-grow in column (that caused the huge vertical gap). */
+  .dq-top {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
+
+  .dq-top-question {
+    margin: 0;
+    flex: 1 1 0%;
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .dq-status {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-2);
+    flex: 0 0 auto;
+    padding-top: 0.125em;
+  }
+
+  .dq-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--signal-green-fg);
+  }
+
+  .dq-latency {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 400;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  .dq-rule {
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-4);
+    height: 0;
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .dq-body {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .dq-answer {
+    margin: 0 0 var(--sp-4);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .dq-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+    font-weight: 400;
+    padding: 0.0625rem var(--sp-2);
+    border-radius: var(--radius-sm);
+    background: var(--surface-base);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .dq-chips {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    min-width: 0;
+  }
+
+  .dq-chip {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 3px var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 400;
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: default;
+    transition: background-color var(--duration-fast) var(--ease-default);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .dq-chip:hover {
+    background: var(--surface-base);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .dq-chip:hover {
+      background: var(--surface-overlay);
+    }
+  }
+
+  /* Narrow graphic column: stack header — flex:none prevents vertical flex-grow gap bug */
+  @container dq (max-width: 26rem) {
+    .dq-top {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: var(--sp-2);
+    }
+
+    .dq-top-question {
+      flex: none;
+      width: 100%;
+    }
+
+    .dq-status {
+      padding-top: 0;
+      align-self: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dq-wrap {
+      padding: var(--sp-5) var(--sp-4);
+    }
+
+    .dq-card {
+      padding: var(--sp-4) var(--sp-5);
+    }
+  }
+</style>
