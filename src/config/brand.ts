@@ -14,7 +14,6 @@ export const brand = {
 
   nav: [
     { label: "Product",   href: "/product" },
-    { label: "Customers", href: "/customers" },
     { label: "Pricing",   href: "/pricing" },
     { label: "About",     href: "/about" },
     { label: "Blog",      href: "/blog" },

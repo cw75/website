@@ -105,6 +105,8 @@ export const homepage = {
       "RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.",
     secondaryLinkText: "See a sample investigation →",
     metaBadge: "SOC 2 Type II",
+    investigationChromeBreadcrumb: "INVESTIGATION-2847 / hypotheses",
+    investigationChromeTimestamp: "14:23 PST",
     hypotheses: [
       {
         id: "A",

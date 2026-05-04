@@ -45,6 +45,20 @@ export default defineType({
         defineField({ name: 'secondaryLinkText', title: 'Secondary Link Text', type: 'string' }),
         defineField({ name: 'metaBadge', title: 'Meta Badge', type: 'string', description: 'e.g. "SOC 2 Type II"' }),
         defineField({
+          name: 'investigationChromeBreadcrumb',
+          title: 'Hero investigation — breadcrumb',
+          type: 'string',
+          description:
+            'Mono line above hypothesis cards (e.g. INVESTIGATION-2847 / hypotheses). Shown in the chrome bar.',
+        }),
+        defineField({
+          name: 'investigationChromeTimestamp',
+          title: 'Hero investigation — timestamp',
+          type: 'string',
+          description:
+            'Right side of the chrome bar (e.g. 14:23 PST). Hidden on small screens if space is tight.',
+        }),
+        defineField({
           name: 'hypotheses',
           title: 'Investigation Hypotheses',
           type: 'array',

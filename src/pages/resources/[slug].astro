@@ -308,8 +308,17 @@ const seoOgImage = page.seo?.ogImage ? urlFor(page.seo.ogImage).width(1200).heig
     }
 
     .rp-stats {
-      flex-wrap: wrap;
-      gap: var(--sp-6);
+      flex-wrap: nowrap;
+      gap: var(--sp-3);
+    }
+
+    .rp-stat {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .rp-stat-label {
+      max-width: none;
     }
   }
 </style>

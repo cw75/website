@@ -13,9 +13,23 @@ interface Props {
   caption?: string;
   captionMoreHref?: string;
   captionMoreLabel?: string;
+  /** When false, caption is omitted (e.g. rendered outside an investigation frame). */
+  showCaption?: boolean;
+  /**
+   * Flush rows inside a parent panel: no per-card border/radius; hairline dividers only.
+   * Selection uses inset accent, not a card outline.
+   */
+  embeddedInPanel?: boolean;
 }
 
-const { hypotheses, caption, captionMoreHref, captionMoreLabel = "See more" } = Astro.props;
+const {
+  hypotheses,
+  caption,
+  captionMoreHref,
+  captionMoreLabel = "See more",
+  showCaption = true,
+  embeddedInPanel = false,
+} = Astro.props;
 
 const confidenceLabel: Record<Hypothesis['confidence'], string> = {
   high:   'High confidence',
@@ -24,7 +38,7 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
 };
 ---
 
-<div class="hypothesis-block">
+<div class:list={['hypothesis-block', { 'hypothesis-block--embedded': embeddedInPanel }]}>
   {hypotheses.map((h) => (
     <article class:list={['hypothesis-card', { 'is-selected': h.selected }]}>
       <div class="card-header">
@@ -55,7 +69,7 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
     </article>
   ))}
 
-  {caption && (
+  {showCaption && caption && (
     <p class="block-caption">
       {caption}
       {captionMoreHref && (
@@ -216,5 +230,32 @@ const confidenceLabel: Record<Hypothesis['confidence'], string> = {
   .block-caption-link:hover {
     color: var(--text-secondary);
     border-color: var(--text-secondary);
+  }
+
+  /* ── Embedded in a parent panel (hero investigation frame) ─────── */
+  .hypothesis-block--embedded {
+    gap: 0;
+  }
+
+  .hypothesis-block--embedded .hypothesis-card {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .hypothesis-block--embedded .hypothesis-card + .hypothesis-card {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hypothesis-block--embedded .hypothesis-card.is-selected {
+    border-color: transparent;
+    box-shadow: inset 3px 0 0 0 var(--brand-cta);
+  }
+
+  @media (max-width: 768px) {
+    .hypothesis-block--embedded .hypothesis-card {
+      padding: var(--sp-3) var(--sp-4);
+    }
   }
 </style>
