@@ -7,10 +7,11 @@ import ContextGraph from '@/components/product/ContextGraph.astro';
 import PredictivePipeline from '@/components/product/PredictivePipeline.astro';
 import RcaReasoningFlow from '@/components/product/RcaReasoningFlow.astro';
 import PrunedDecisionTree from '@/components/product/PrunedDecisionTree.astro';
-import DeveloperQaHeraldCard from '@/components/product/DeveloperQaHeraldCard.astro';
+import DeveloperQaRunLLMCard from '@/components/product/DeveloperQaRunLLMCard.astro';
 import ProductStackLogoGrid from '@/components/product/ProductStackLogoGrid.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import { productStackGridLogos } from '@/config/content';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
 
@@ -74,10 +75,9 @@ const seoDescription = page.seo?.description;
 const seoOgImage = page.seo?.ogImage
   ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
   : undefined;
+
 const heroEyebrow =
-  page.hero.eyebrow && /^\s*\d{2}\s+[—-]\s+/.test(page.hero.eyebrow)
-    ? page.hero.eyebrow.replace(/^\s*\d{2}\s+[—-]\s+/, '')
-    : page.hero.eyebrow ?? 'Product Overview';
+  stripOrdinalEyebrowPrefix(page.hero.eyebrow) ?? 'Product Overview';
 
 const isContextGraphSection = (section: NonNullable<ProductPage['sections']>[number]) => {
   const blob = [
@@ -122,7 +122,7 @@ const isPrunedDecisionTreeSection = (section: NonNullable<ProductPage['sections'
   return title.includes('pruned decision') || eyebrow.includes('continuous learning');
 };
 
-/** Developer Q&A section: replace generic graphic note with Herald answer card (graphic title "Q&A Interface" or heading mentions developer Q&A). */
+/** Developer Q&A section: replace generic graphic note with RunLLM answer card (graphic title "Q&A Interface" or heading mentions developer Q&A). */
 const isDeveloperQaSection = (section: NonNullable<ProductPage['sections']>[number]) => {
   const title = section.graphic?.title?.toLowerCase() ?? '';
   const heading = section.heading?.toLowerCase() ?? '';
@@ -303,7 +303,10 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
             <div class:list={['product-capability-row', index % 2 === 1 && 'is-reversed']}>
               <Section layout="split-50-50">
                 <div slot="primary" class="section-copy">
-                  {section.eyebrow && <p class="section-label">{section.eyebrow}</p>}
+                  {(e =>
+                    e ? <p class="section-label">{e}</p> : null)(
+                    stripOrdinalEyebrowPrefix(section.eyebrow)
+                  )}
                   <h2>{section.heading}</h2>
                   {section.body && <p>{section.body}</p>}
                 </div>
@@ -319,7 +322,7 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
                     ) : isPredictivePipelineSection(section) ? (
                       <PredictivePipeline />
                     ) : isDeveloperQaSection(section) ? (
-                      <DeveloperQaHeraldCard />
+                      <DeveloperQaRunLLMCard />
                     ) : (
                       <div class="graphic-note">
                         {section.graphic.title && <h3>{section.graphic.title}</h3>}
@@ -339,7 +342,10 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
             <div class="product-capability-row">
               <Section layout="full">
                 <div class="section-copy">
-                  {section.eyebrow && <p class="section-label">{section.eyebrow}</p>}
+                  {(e =>
+                    e ? <p class="section-label">{e}</p> : null)(
+                    stripOrdinalEyebrowPrefix(section.eyebrow)
+                  )}
                   <h2>{section.heading}</h2>
                   {section.body && <p>{section.body}</p>}
                 </div>
@@ -354,7 +360,10 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
       <section class="product-band integrations-section">
         <div class="container integrations-grid">
           <div class="integrations-copy">
-            {page.integrations.eyebrow && <p class="section-label">{page.integrations.eyebrow}</p>}
+            {(e =>
+              e ? <p class="section-label">{e}</p> : null)(
+              stripOrdinalEyebrowPrefix(page.integrations?.eyebrow)
+            )}
             <h2>{page.integrations.heading}</h2>
             {page.integrations.intro && <p>{page.integrations.intro}</p>}
             {page.integrations.architectureNote && <p>{page.integrations.architectureNote}</p>}

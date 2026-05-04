@@ -1,0 +1,545 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Customers from '@/components/Customers.astro';
+import Section from '@/components/primitives/Section.astro';
+import ApproachTimelineSteps from '@/components/ApproachTimelineSteps.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import PricingHowGrid from '@/components/pricing/PricingHowGrid.astro';
+import { customerStripLogos } from '@/config/content';
+import { sanityClient, urlFor } from '@/sanity/client';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
+
+type Hero = {
+  headline: string;
+  subhead: string;
+  primaryCtaLabel: string;
+  primaryCtaUrl: string;
+};
+
+type Principle = { title: string; body: string; icon?: string | null };
+type PricingModelItem = { icon?: string | null; title: string; description: string };
+type Step = { number: string; title: string; description: string; timeline: string };
+type Faq = { question: string; answer: string };
+
+type PricingPageDoc = {
+  title: string;
+  seo?: { title?: string; description?: string; ogImage?: unknown } | null;
+  customersIntro: string;
+  hero: Hero;
+  principles: Principle[];
+  pricingModel: {
+    paragraph: string;
+    items: PricingModelItem[];
+  };
+  gettingStartedSteps: Step[];
+  faqs: Faq[];
+};
+
+type LegacyLabelRow = { label?: string | null; description?: string | null };
+type LegacyPricingUnit = { label?: string | null; description?: string | null; icon?: string | null };
+
+type PricingPageRaw = {
+  title?: string | null;
+  seo?: { title?: string; description?: string; ogImage?: unknown } | null;
+  customersIntro?: string | null;
+  hero?: Partial<Hero> | null;
+  principles?: Principle[] | null;
+  pricingModel?: {
+    paragraph?: string | null;
+    items?: Array<{ icon?: string | null; title?: string | null; description?: string | null }> | null;
+    /** Older shapes merged at runtime until Studio is updated. */
+    notPricedHeading?: string | null;
+    pricedHeading?: string | null;
+    notPricedItems?: LegacyLabelRow[] | null;
+    pricedItems?: LegacyLabelRow[] | null;
+    units?: LegacyPricingUnit[] | null;
+  } | null;
+  gettingStartedSteps?: Step[] | null;
+  faqs?: Faq[] | null;
+};
+
+const HOW_ICON_CYCLE = ['flag', 'magnifier', 'cursor', 'question'] as const;
+
+function legacyLabelRows(rows: LegacyLabelRow[] | null | undefined): { label: string; description: string }[] {
+  return (rows ?? [])
+    .map((r) =>
+      r.label?.trim() && r.description?.trim()
+        ? { label: r.label.trim(), description: r.description.trim() }
+        : null
+    )
+    .filter((x): x is { label: string; description: string } => x !== null);
+}
+
+function legacyUnitRows(units: LegacyPricingUnit[] | null | undefined): { label: string; description: string }[] {
+  return (units ?? [])
+    .map((u) =>
+      u.label?.trim() && u.description?.trim()
+        ? { label: u.label.trim(), description: u.description.trim() }
+        : null
+    )
+    .filter((x): x is { label: string; description: string } => x !== null);
+}
+
+/**
+ * Prefer `pricingModel.items`. Older documents may use `units` or paired not/price label arrays.
+ */
+function normalizePricingModelItems(p: PricingPageRaw): void {
+  const pm = p.pricingModel;
+  if (!pm?.paragraph?.trim()) return;
+
+  const rawItems = pm.items;
+  if (rawItems?.length) {
+    const cleaned: PricingModelItem[] = [];
+    let i = 0;
+    for (const row of rawItems) {
+      const title = row.title?.trim();
+      const description = row.description?.trim();
+      if (!title || !description) continue;
+      const icon = row.icon?.trim() || HOW_ICON_CYCLE[i % 4];
+      cleaned.push({ icon, title, description });
+      i += 1;
+    }
+    if (cleaned.length) {
+      p.pricingModel = { paragraph: pm.paragraph.trim(), items: cleaned };
+      return;
+    }
+  }
+
+  const notPriced = legacyLabelRows(pm.notPricedItems);
+  const priced = legacyLabelRows(pm.pricedItems);
+  let idx = 0;
+  const merged: PricingModelItem[] = [];
+  for (const r of notPriced) {
+    merged.push({
+      icon: HOW_ICON_CYCLE[idx % 4],
+      title: r.label,
+      description: r.description,
+    });
+    idx += 1;
+  }
+  for (const r of priced) {
+    merged.push({
+      icon: HOW_ICON_CYCLE[idx % 4],
+      title: r.label,
+      description: r.description,
+    });
+    idx += 1;
+  }
+  if (merged.length) {
+    p.pricingModel = { paragraph: pm.paragraph.trim(), items: merged };
+    return;
+  }
+
+  const fromUnits = legacyUnitRows(pm.units);
+  if (fromUnits.length) {
+    p.pricingModel = {
+      paragraph: pm.paragraph.trim(),
+      items: fromUnits.map((r, i) => ({
+        icon: HOW_ICON_CYCLE[i % 4],
+        title: r.label,
+        description: r.description,
+      })),
+    };
+  }
+}
+
+function assertPricingPage(p: PricingPageRaw | null): asserts p is PricingPageDoc {
+  if (!p) {
+    throw new Error('Missing Sanity document: pricingPage singleton-pricingPage');
+  }
+  const h = p.hero;
+  if (
+    !h?.headline?.trim() ||
+    !h.subhead?.trim() ||
+    !h.primaryCtaLabel?.trim() ||
+    !h.primaryCtaUrl?.trim()
+  ) {
+    throw new Error(
+      'Pricing page: hero must include headline, subhead, primaryCtaLabel, primaryCtaUrl'
+    );
+  }
+  if (!p.customersIntro?.trim()) {
+    throw new Error('Pricing page: customersIntro is required');
+  }
+  if (!p.principles?.length) {
+    throw new Error('Pricing page: at least one principle is required');
+  }
+  for (const row of p.principles) {
+    if (!row.title?.trim() || !row.body?.trim()) {
+      throw new Error('Pricing page: each principle needs title and body');
+    }
+  }
+  const pm = p.pricingModel;
+  if (!pm?.paragraph?.trim()) {
+    throw new Error('Pricing page: pricingModel paragraph is required');
+  }
+  if (!pm.items?.length) {
+    throw new Error('Pricing page: pricingModel needs at least one item in items');
+  }
+  for (const row of pm.items) {
+    if (!row.title?.trim() || !row.description?.trim()) {
+      throw new Error('Pricing page: each pricing model item needs title and description');
+    }
+  }
+  if (!p.gettingStartedSteps?.length) {
+    throw new Error('Pricing page: at least one gettingStartedSteps entry is required');
+  }
+  for (const s of p.gettingStartedSteps) {
+    if (!s.number?.trim() || !s.title?.trim() || !s.description?.trim() || !s.timeline?.trim()) {
+      throw new Error('Pricing page: each step needs number, title, description, and timeline');
+    }
+  }
+  if (!p.faqs?.length) {
+    throw new Error('Pricing page: at least one FAQ is required');
+  }
+  for (const f of p.faqs) {
+    if (!f.question?.trim() || !f.answer?.trim()) {
+      throw new Error('Pricing page: each FAQ needs question and answer');
+    }
+  }
+  if (!p.title?.trim()) {
+    throw new Error('Pricing page: document title is required');
+  }
+}
+
+const raw = await sanityClient.fetch<PricingPageRaw | null>(
+  `*[_type == "pricingPage" && _id == $id][0]`,
+  { id: 'singleton-pricingPage' }
+);
+
+normalizePricingModelItems(raw);
+assertPricingPage(raw);
+const page = raw;
+
+const hero = page.hero;
+const customersIntro = page.customersIntro;
+const principles = page.principles;
+const pricingModel = page.pricingModel;
+const gettingStartedSteps = page.gettingStartedSteps;
+const faqs = page.faqs;
+
+const ctaBanner = await getGlobalCtaBanner();
+
+const canonical = Astro.url.href;
+const seoTitle = page.seo?.title ?? page.title;
+const seoDescription = page.seo?.description;
+const seoOgImage = page.seo?.ogImage
+  ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
+  : undefined;
+---
+
+<Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
+  <Nav />
+  <main class="pricing-page">
+    <section class="pricing-hero">
+      <div class="container pricing-hero-inner">
+        <h1 class="pricing-hero-title">{hero.headline}</h1>
+        <p class="pricing-hero-sub">{hero.subhead}</p>
+        <div class="pricing-hero-actions">
+          <a href={hero.primaryCtaUrl} class="btn btn-primary btn-lg">
+            {hero.primaryCtaLabel}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Customers intro={customersIntro} logos={customerStripLogos} />
+
+    <Section eyebrow="Philosophy" heading="Pricing philosophy">
+      <div class="pricing-philosophy">
+        {principles.map((p, index) => (
+          <article class="pricing-philosophy-block">
+            <div class="pricing-philosophy-block-inner">
+              <div class="pricing-philosophy-lede">
+                <span class="pricing-philosophy-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="pricing-philosophy-title">{p.title}</h3>
+              </div>
+              <p class="pricing-philosophy-body">{p.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section eyebrow="Model" heading="How pricing works" subhead={pricingModel.paragraph}>
+      <PricingHowGrid items={pricingModel.items} />
+    </Section>
+
+    <Section eyebrow="Engagement" heading="Getting started">
+      <ApproachTimelineSteps
+        timelineInline
+        steps={gettingStartedSteps.map((s) => ({
+          title: s.title,
+          description: s.description,
+          artifact: s.timeline,
+          artifactIsHtml: false,
+          marker: s.number,
+        }))}
+      />
+    </Section>
+
+    <section class="pricing-faq">
+      <div class="container">
+        <header class="pricing-faq-header">
+          <p class="section-label">FAQ</p>
+          <h2 class="pricing-faq-heading">Common questions</h2>
+        </header>
+        <div class="pricing-faq-list">
+          {faqs.map((item) => (
+            <details class="pricing-faq-item">
+              <summary class="pricing-faq-q">{item.question}</summary>
+              <p class="pricing-faq-a">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CtaBanner {...ctaBanner} />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .pricing-page {
+    background: var(--surface-base);
+  }
+
+  .pricing-hero {
+    padding-block: var(--sp-16);
+    border-bottom: 1px solid var(--border-subtle);
+    background:
+      linear-gradient(to top right, rgba(10, 64, 255, 0.07) 0%, transparent 65%),
+      var(--surface-base);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pricing-hero {
+      background:
+        linear-gradient(to top right, rgba(107, 155, 250, 0.09) 0%, transparent 65%),
+        var(--surface-base);
+    }
+  }
+
+  .pricing-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-5);
+    max-width: 56rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .pricing-hero-title {
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 22ch;
+    margin-inline: auto;
+  }
+
+  .pricing-hero-sub {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  .pricing-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+    margin-top: var(--sp-2);
+  }
+
+  .pricing-philosophy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+    margin: 0;
+    padding: 0;
+  }
+
+  .pricing-philosophy-block {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .pricing-philosophy-block-inner {
+    display: grid;
+    grid-template-columns: calc(var(--sp-32) * 2) minmax(0, 1fr);
+    column-gap: var(--sp-10);
+    align-items: center;
+  }
+
+  .pricing-philosophy-lede {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: var(--sp-3);
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .pricing-philosophy-index {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  .pricing-philosophy-title {
+    margin: 0;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-2xl);
+    line-height: var(--lh-2xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .pricing-philosophy-body {
+    margin: 0;
+    max-width: 65ch;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .pricing-faq {
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: var(--sp-24);
+  }
+
+  .pricing-faq-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-10);
+  }
+
+  .pricing-faq-heading {
+    font-family: var(--font-sans);
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 36ch;
+  }
+
+  .pricing-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .pricing-faq-item {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    padding: 0;
+  }
+
+  .pricing-faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--sp-5) var(--sp-6);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .pricing-faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .pricing-faq-q::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-top: -0.25rem;
+  }
+
+  .pricing-faq-item[open] .pricing-faq-q::after {
+    transform: rotate(-135deg);
+    margin-top: 0.15rem;
+  }
+
+  .pricing-faq-a {
+    margin: 0;
+    padding: 0 var(--sp-6) var(--sp-5);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .pricing-hero {
+      padding-block: var(--sp-12);
+    }
+
+    .pricing-hero-title {
+      max-width: none;
+      font-size: var(--text-3xl);
+      line-height: var(--lh-3xl);
+    }
+
+    .pricing-hero-sub {
+      font-size: var(--text-base);
+      line-height: var(--lh-base);
+    }
+
+    .pricing-hero-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pricing-hero-actions .btn {
+      justify-content: center;
+    }
+
+    .pricing-faq {
+      padding-block: var(--sp-16);
+    }
+  }
+</style>

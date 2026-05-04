@@ -1,8 +1,13 @@
 ---
 import { brand } from '@/config/brand';
 
+/** How `<title>` is assembled from `title`. */
+type TitleMode = 'runllm' | 'runllm-blog' | 'plain';
+
 interface SeoProps {
   title: string;
+  /** Default: `runllm` → `title | RunLLM`. Blog uses `runllm-blog`. */
+  titleMode?: TitleMode;
   description?: string;
   noindex?: boolean;
   canonical?: string;
@@ -21,15 +26,41 @@ interface Props {
   seo: SeoProps;
 }
 
+/**
+ * CMS and older builds stored meta titles like `About — RunLLM` or `Foo | RunLLM Blog`.
+ * Strip those tails so we can apply a single uniform `… | RunLLM` / `… | RunLLM Blog`.
+ */
+function normalizeMarketingTitle(raw: string): string {
+  let t = raw.trim();
+  // "RunLLM — The pitch" → keep the pitch part only
+  t = t.replace(/^\s*RunLLM\s*[—–-]\s*/i, '').trim();
+  const trailingBrand =
+    /\s*(?:\|\s*RunLLM(?:\s+Blog)?|[—–]\s*RunLLM|\s-\sRunLLM)\s*$/i;
+  let prev: string;
+  do {
+    prev = t;
+    t = t.replace(trailingBrand, '').trim();
+  } while (t !== prev);
+  return t || raw.trim();
+}
+
 const { seo } = Astro.props;
 const siteUrl = `https://${brand.domain}`;
 const defaultDescription = 'Advanced AI agents for SRE teams.';
 
-const title       = seo.title;
+const titleMode = seo.titleMode ?? 'runllm';
+const pageTitle = titleMode === 'plain' ? seo.title.trim() : normalizeMarketingTitle(seo.title);
+const documentTitle =
+  titleMode === 'plain'
+    ? pageTitle
+    : titleMode === 'runllm-blog'
+      ? `${pageTitle} | RunLLM Blog`
+      : `${pageTitle} | RunLLM`;
+
 const description = seo.description ?? defaultDescription;
 const noindex     = seo.noindex ?? false;
 const canonical   = seo.canonical;
-const ogTitle       = seo.ogTitle       ?? title;
+const ogTitle       = seo.ogTitle       ?? documentTitle;
 const ogDescription = seo.ogDescription ?? description;
 const ogImage       = seo.ogImage;
 const ogUrl         = seo.ogUrl ?? seo.canonical ?? undefined;
@@ -45,7 +76,7 @@ const twitterImage       = seo.twitterImage       ?? ogImage;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} — {brand.name}</title>
+    <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}

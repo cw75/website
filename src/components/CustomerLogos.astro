@@ -93,8 +93,7 @@ for (let i = 0; i < GRID_CELLS; i++) {
    * No mask here — masking only the grid avoids compositing bugs that hide borders.
    */
   .customer-logos-edge-wrap {
-    /* Extra runway so masked grid lines taper off before the column edge. */
-    --customer-logos-bleed: 72px;
+    --customer-logos-bleed: 50px;
     box-sizing: content-box;
     width: 100%;
     min-width: 0;
@@ -107,24 +106,19 @@ for (let i = 0; i < GRID_CELLS; i++) {
   .customer-logos-grid-fade {
     width: 100%;
     min-width: 0;
-    /* Long soft ramps so borders read as fading into the hero, not clipping. */
     --customer-logos-mask-x: linear-gradient(
       90deg,
-      transparent 0%,
-      transparent 12%,
-      #000 28%,
-      #000 72%,
-      transparent 88%,
-      transparent 100%
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
     );
     --customer-logos-mask-y: linear-gradient(
       180deg,
-      transparent 0%,
-      transparent 12%,
-      #000 28%,
-      #000 72%,
-      transparent 88%,
-      transparent 100%
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
     );
     -webkit-mask-image: var(--customer-logos-mask-x), var(--customer-logos-mask-y);
     mask-image: var(--customer-logos-mask-x), var(--customer-logos-mask-y);
@@ -147,7 +141,7 @@ for (let i = 0; i < GRID_CELLS; i++) {
     align-items: center;
     justify-content: center;
     padding: var(--sp-6);
-    background: transparent;
+    background: var(--surface-base);
     text-decoration: none;
     border-color: var(--border-subtle);
     border-style: solid;

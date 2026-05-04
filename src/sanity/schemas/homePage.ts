@@ -34,7 +34,12 @@ export default defineType({
       title: 'Hero',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'headline', title: 'Headline', type: 'string' }),
         defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
         defineField({ name: 'secondaryLinkText', title: 'Secondary Link Text', type: 'string' }),
@@ -104,10 +109,15 @@ export default defineType({
 
     defineField({
       name: 'whyOthers',
-      title: 'Why Others Don\'t Work Section (02)',
+      title: 'Why Others Don\'t Work Section',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string', description: 'e.g. "02 - Why Other AI SREs Don\'t Work"' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow Label',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
         defineField({
           name: 'cards',
@@ -131,11 +141,21 @@ export default defineType({
 
     defineField({
       name: 'features',
-      title: 'Approach Section (03)',
+      title: 'Approach Section',
       type: 'object',
       fields: [
-        defineField({ name: 'number', title: 'Section Number', type: 'string', description: 'e.g. "03". Leave empty to hide the number.' }),
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string', description: 'Do not include the section number — it is added automatically.' }),
+        defineField({
+          name: 'number',
+          title: 'Section Number (legacy)',
+          type: 'string',
+          description: 'Deprecated and unused by the frontend. Omit leading ordinals from the eyebrow instead.',
+        }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow Label',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
         defineField({
           name: 'items',
@@ -164,10 +184,15 @@ export default defineType({
 
     defineField({
       name: 'inProduction',
-      title: 'In Production Section (04)',
+      title: 'In Production Section',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow Label',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
         defineField({ name: 'intro', title: 'Intro Paragraph', type: 'text', rows: 4 }),
         defineField({
@@ -241,7 +266,12 @@ export default defineType({
       title: 'Blog Section',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow Label', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow Label',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'heading', title: 'Section Heading', type: 'string' }),
       ],
     }),

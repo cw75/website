@@ -1,5 +1,7 @@
 ---
 import { brand } from '@/config/brand';
+
+const headerNav = brand.nav.filter((item) => item.href !== '/customers');
 ---
 
 <header class="nav">
@@ -13,7 +15,7 @@ import { brand } from '@/config/brand';
 
     <nav aria-label="Main navigation">
       <ul class="nav-links">
-        {brand.nav.map(item => (
+        {headerNav.map(item => (
           <li>
             <a href={item.href} class="nav-link">{item.label}</a>
           </li>
@@ -34,7 +36,7 @@ import { brand } from '@/config/brand';
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul class="mobile-links">
-      {brand.nav.map(item => (
+      {headerNav.map(item => (
         <li>
           <a href={item.href} class="mobile-link">{item.label}</a>
         </li>

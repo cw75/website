@@ -1,0 +1,205 @@
+---
+/**
+ * Timeline used by ApproachConcept and pages that must match its presentation.
+ */
+
+export interface ApproachTimelineStep {
+  title: string;
+  description: string;
+  artifact?: string;
+  /** CMS marker label for the numbered circle (e.g. "01"). Defaults to 01, 02, … */
+  marker?: string | null;
+  /**
+   * When true (default), artifact is injected as HTML like the homepage Approach section.
+   * Set false for plain text (e.g. pricing timeline labels).
+   */
+  artifactIsHtml?: boolean;
+}
+
+interface Props {
+  steps: ApproachTimelineStep[];
+  /** Title and artifact on one row (title start, artifact end); avoids stacked timeline below title */
+  timelineInline?: boolean;
+}
+
+const { steps, timelineInline = false } = Astro.props;
+---
+
+<div class:list={['approach-concept', timelineInline && 'approach-concept--timeline-inline']}>
+  <ol class="approach-timeline">
+    {steps.map((step, i) => (
+      <li class="approach-step">
+        <div class="approach-marker">
+          <span class="approach-number" aria-hidden="true">
+            {(step.marker && step.marker.trim()) || String(i + 1).padStart(2, '0')}
+          </span>
+        </div>
+
+        {timelineInline ? (
+          <div class="approach-copy">
+            <div class="approach-heading-row">
+              <h3 class="approach-title">{step.title}</h3>
+              {step.artifact?.trim() &&
+                (step.artifactIsHtml === false ? (
+                  <p class="approach-artifact">{step.artifact.trim()}</p>
+                ) : (
+                  <p class="approach-artifact" set:html={step.artifact.trim()} />
+                ))}
+            </div>
+            <p class="approach-desc">{step.description}</p>
+          </div>
+        ) : (
+          <div class="approach-copy">
+            <h3 class="approach-title">{step.title}</h3>
+            <p class="approach-desc">{step.description}</p>
+            {step.artifact?.trim() &&
+              (step.artifactIsHtml === false ? (
+                <p class="approach-artifact">{step.artifact.trim()}</p>
+              ) : (
+                <p class="approach-artifact" set:html={step.artifact.trim()} />
+              ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style is:global>
+  .approach-concept .approach-timeline {
+    --timeline-marker-size: var(--sp-6);
+    --timeline-line-top: calc(var(--sp-8) + (var(--timeline-marker-size) / 2));
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-8);
+    list-style: none;
+    margin: 0;
+    padding-top: var(--sp-8);
+    padding-left: 0;
+  }
+
+  .approach-concept .approach-timeline::before {
+    content: '';
+    position: absolute;
+    top: var(--timeline-line-top);
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--border-default);
+  }
+
+  .approach-concept .approach-step {
+    position: relative;
+    display: grid;
+    padding-top: calc(var(--sp-8) + var(--sp-8));
+  }
+
+  .approach-concept .approach-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .approach-concept .approach-number {
+    display: inline-grid;
+    place-items: center;
+    width: var(--timeline-marker-size);
+    height: var(--timeline-marker-size);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--surface-base);
+  }
+
+  .approach-concept .approach-copy {
+    display: grid;
+    gap: var(--sp-3);
+    max-width: 24rem;
+  }
+
+  .approach-concept .approach-title {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .approach-concept .approach-desc {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  .approach-concept .approach-artifact {
+    margin-top: var(--sp-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+  }
+
+  .approach-concept .approach-artifact :is(code, strong) {
+    font: inherit;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .approach-concept .approach-artifact strong {
+    color: var(--signal-green-fg);
+  }
+
+  .approach-concept--timeline-inline .approach-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+
+  .approach-concept--timeline-inline .approach-heading-row .approach-title {
+    min-width: 0;
+  }
+
+  .approach-concept--timeline-inline .approach-heading-row .approach-artifact {
+    margin: 0;
+    flex-shrink: 0;
+    text-align: end;
+    max-width: 45%;
+  }
+
+  @media (max-width: 640px) {
+    .approach-concept .approach-timeline {
+      --timeline-line-top: 0;
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+      padding-top: 0;
+      padding-left: var(--sp-8);
+    }
+
+    .approach-concept .approach-timeline::before {
+      top: 0;
+      bottom: 0;
+      left: var(--sp-3);
+      width: 1px;
+      height: auto;
+    }
+
+    .approach-concept .approach-step {
+      padding-top: 0;
+    }
+
+    .approach-concept .approach-marker {
+      top: 0;
+      left: calc(-1 * var(--sp-8));
+    }
+  }
+</style>

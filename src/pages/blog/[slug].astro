@@ -110,7 +110,7 @@ const metaTitle = post.seo?.metaTitle || post.title;
 const metaDescription = post.seo?.metaDescription || post.excerpt || '';
 ---
 
-<Layout seo={{ title: metaTitle, description: metaDescription }}>
+<Layout seo={{ title: metaTitle, titleMode: 'runllm-blog', description: metaDescription }}>
   <Nav />
   <main>
     <article>

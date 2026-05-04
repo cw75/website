@@ -1,5 +1,6 @@
 ---
 import { brand } from '@/config/brand';
+import CtaStepList from '@/components/CtaStepList.astro';
 
 interface Props {
   headline: string;
@@ -18,9 +19,9 @@ const {
   headline,
   subheadline,
   eyebrow = 'The AI SRE built for the unknown',
-  approachLabel = 'Herald approach',
+  approachLabel = 'RunLLM approach',
   approachSteps = [],
-  summary = 'See how Herald moves from an unknown incident to an evidence-backed answer.',
+  summary = 'See how RunLLM moves from an unknown incident to an evidence-backed answer.',
 } = Astro.props;
 
 const defaultApproachSteps = [
@@ -67,17 +68,7 @@ const renderedApproachSteps = approachSteps.length > 0 ? approachSteps : default
           </div>
         )}
 
-        <ol class="cta-step-list">
-          {renderedApproachSteps.map((step, i) => (
-            <li class="cta-step-row">
-              <span class="cta-step-index">{step.number || String(i + 1).padStart(2, '0')}</span>
-              <span class="cta-step-copy">
-                {step.title && <strong>{step.title}</strong>}
-                {step.description && <span>{step.description}</span>}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <CtaStepList steps={renderedApproachSteps} />
 
         {summary && <p class="cta-evidence-summary">{summary}</p>}
       </div>
@@ -163,55 +154,6 @@ const renderedApproachSteps = approachSteps.length > 0 ? approachSteps : default
     line-height: var(--lh-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-
-  .cta-step-list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .cta-step-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--sp-4);
-    align-items: start;
-    padding-block: var(--sp-4);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .cta-step-index {
-    display: inline-grid;
-    place-items: center;
-    width: var(--sp-6);
-    height: var(--sp-6);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-full);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1;
-    letter-spacing: 0;
-    font-weight: 700;
-    color: var(--text-secondary);
-    background: var(--surface-raised);
-  }
-
-  .cta-step-copy {
-    display: grid;
-    gap: var(--sp-1);
-  }
-
-  .cta-step-copy strong {
-    font-size: var(--text-sm);
-    line-height: var(--lh-sm);
-    color: var(--text-primary);
-    font-weight: 600;
-  }
-
-  .cta-step-copy span {
-    font-size: var(--text-sm);
-    line-height: var(--lh-sm);
     color: var(--text-secondary);
   }
 

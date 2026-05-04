@@ -1,0 +1,134 @@
+---
+/**
+ * Two-column grid for “How pricing works”: same border primitives as CustomerLogos.astro
+ * (cell padding, border color, bottom borders, interior vertical on column 1, last row).
+ */
+
+import PricingHowWorksIcon from '@/components/pricing/PricingHowWorksIcon.astro';
+
+export interface PricingHowGridItem {
+  icon?: string | null;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: PricingHowGridItem[];
+}
+
+const { items } = Astro.props;
+
+const cells: (PricingHowGridItem | null)[] = [...items];
+if (cells.length % 2 === 1) {
+  cells.push(null);
+}
+---
+
+<div class="pricing-how-grid">
+  {
+    cells.map((item) => (
+      <div
+        class:list={['pricing-how-cell', !item && 'pricing-how-cell--empty']}
+        role={!item ? 'presentation' : undefined}
+        aria-hidden={!item ? 'true' : undefined}
+      >
+        {item ? (
+          <div class="pricing-how-cell-inner">
+            <span class="pricing-how-icon-slot">
+              <PricingHowWorksIcon kind={item.icon} />
+            </span>
+            <div class="pricing-how-text">
+              <p class="pricing-how-title">{item.title}</p>
+              <p class="pricing-how-desc">{item.description}</p>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pricing-how-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: var(--sp-2);
+  }
+
+  .pricing-how-cell {
+    box-sizing: border-box;
+    min-height: 3.5rem;
+    padding: var(--sp-6);
+    background: var(--surface-base);
+    border-color: var(--border-subtle);
+    border-style: solid;
+    border-width: 0;
+    border-bottom-width: 1px;
+  }
+
+  .pricing-how-cell-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+
+  .pricing-how-icon-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.15rem;
+  }
+
+  .pricing-how-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    min-width: 0;
+  }
+
+  .pricing-how-title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+  }
+
+  .pricing-how-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .pricing-how-cell--empty {
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .pricing-how-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .pricing-how-cell:nth-child(2n + 1) {
+      border-right-width: 1px;
+    }
+
+    .pricing-how-cell:nth-last-child(-n + 2) {
+      border-bottom-width: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pricing-how-cell:last-child {
+      border-bottom-width: 0;
+    }
+  }
+</style>

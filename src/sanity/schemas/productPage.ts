@@ -42,19 +42,6 @@ export default defineType({
     }),
 
     defineField({
-      name: 'source',
-      title: 'Source Copy Reference',
-      type: 'object',
-      description: 'Internal reference for the copy/version this CMS entry came from.',
-      fields: [
-        defineField({ name: 'label', title: 'Label', type: 'string' }),
-        defineField({ name: 'syncedWith', title: 'Synced With', type: 'string' }),
-        defineField({ name: 'syncedDate', title: 'Synced Date', type: 'date' }),
-        defineField({ name: 'mockLayoutUrl', title: 'Mock Layout URL', type: 'url' }),
-      ],
-    }),
-
-    defineField({
       name: 'seo',
       title: 'SEO',
       type: 'object',
@@ -82,7 +69,12 @@ export default defineType({
       title: 'Hero',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'headline', title: 'Headline', type: 'string' }),
         defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
         defineField({ name: 'primaryCtaLabel', title: 'Primary CTA Label', type: 'string' }),
@@ -125,7 +117,12 @@ export default defineType({
         {
           type: 'object',
           fields: [
-            defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+            defineField({
+              name: 'eyebrow',
+              title: 'Eyebrow',
+              type: 'string',
+              description: 'Plain label only (no leading section numbers).',
+            }),
             defineField({ name: 'heading', title: 'Heading', type: 'string' }),
             defineField({ name: 'body', title: 'Body', type: 'text', rows: 5 }),
             productGraphicField,
@@ -140,7 +137,12 @@ export default defineType({
       title: 'Integrations Section',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'heading', title: 'Heading', type: 'string' }),
         defineField({ name: 'intro', title: 'Intro', type: 'text', rows: 2 }),
         defineField({
@@ -174,7 +176,7 @@ export default defineType({
           title: 'Architecture Note',
           type: 'text',
           rows: 3,
-          description: 'Explains how Herald queries connected tools and what data is stored.',
+          description: 'Explains how RunLLM queries connected tools and what data is stored.',
         }),
         defineField({
           name: 'trustNotes',
@@ -191,7 +193,12 @@ export default defineType({
       title: 'Final CTA',
       type: 'object',
       fields: [
-        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({
+          name: 'eyebrow',
+          title: 'Eyebrow',
+          type: 'string',
+          description: 'Plain label only (no leading section numbers).',
+        }),
         defineField({ name: 'headline', title: 'Headline', type: 'string' }),
         defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 2 }),
         defineField({ name: 'primaryCtaLabel', title: 'Primary CTA Label', type: 'string' }),
@@ -200,7 +207,7 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: 'title', subtitle: 'source.label' },
+    select: { title: 'title', subtitle: 'hero.headline' },
     prepare: ({ title, subtitle }) => ({ title: title || 'Product Page', subtitle }),
   },
 });

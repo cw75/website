@@ -1,0 +1,92 @@
+---
+export interface CtaStep {
+  number?: string;
+  title?: string;
+  description?: string;
+  timeline?: string;
+}
+
+interface Props {
+  steps: CtaStep[];
+  class?: string;
+}
+
+const { steps, class: className } = Astro.props;
+---
+
+<ol class:list={['cta-step-list', className]}>
+  {steps.map((step, i) => (
+    <li class="cta-step-row">
+      <span class="cta-step-index">{step.number ?? String(i + 1).padStart(2, '0')}</span>
+      <span class="cta-step-copy">
+        {step.timeline && <span class="cta-step-timeline">{step.timeline}</span>}
+        {step.title && <strong>{step.title}</strong>}
+        {step.description && <span class="cta-step-description">{step.description}</span>}
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .cta-step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cta-step-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cta-step-index {
+    display: inline-grid;
+    place-items: center;
+    width: var(--sp-6);
+    height: var(--sp-6);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--surface-raised);
+  }
+
+  .cta-step-copy {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .cta-step-timeline {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .cta-step-copy strong {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .cta-step-description {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+</style>

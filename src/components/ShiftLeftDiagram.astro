@@ -1,6 +1,6 @@
 ---
 /**
- * Vertical SDLC timeline: Herald (Deploy|Run) vs industry (Incident|Resolve).
+ * Vertical SDLC timeline: RunLLM (Deploy|Run) vs industry (Incident|Resolve).
  */
 const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as const;
 ---
@@ -8,13 +8,13 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
 <div
   class="shift-left"
   role="img"
-  aria-label="Software delivery lifecycle from code through resolve, top to bottom. Herald at deploy and run: predictive, caught before impact. The industry at incident and resolve: reactive, customer impacted."
+  aria-label="Software delivery lifecycle from code through resolve, top to bottom. RunLLM at deploy and run: predictive, caught before impact. The industry at incident and resolve: reactive, customer impacted."
 >
   <div class="shift-left-stack">
     <div class="shift-left-col shift-left-col--markers">
       <div class="shift-left-layer">
-        <div class="shift-left-marker shift-left-marker--herald">
-          <span class="shift-left-marker-label">Herald</span>
+        <div class="shift-left-marker shift-left-marker--runllm">
+          <span class="shift-left-marker-label">RunLLM</span>
           <span class="shift-left-marker-line" aria-hidden="true"></span>
         </div>
         <div class="shift-left-marker shift-left-marker--industry">
@@ -26,7 +26,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
 
     <div class="shift-left-bar" aria-hidden="true">
       {segments.map((label, i) => (
-        <div class:list={['shift-left-segment', i >= 3 && 'shift-left-segment--post-herald']}>
+        <div class:list={['shift-left-segment', i >= 3 && 'shift-left-segment--post-runllm']}>
           <span class="shift-left-segment-label">{label.toUpperCase()}</span>
         </div>
       ))}
@@ -34,7 +34,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
 
     <div class="shift-left-col shift-left-col--captions">
       <div class="shift-left-layer">
-        <p class="shift-left-caption shift-left-caption--herald">
+        <p class="shift-left-caption shift-left-caption--runllm">
           Predictive. Caught before impact.
         </p>
         <p class="shift-left-caption shift-left-caption--industry">
@@ -91,7 +91,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
     transform: translateY(-50%);
   }
 
-  .shift-left-marker--herald {
+  .shift-left-marker--runllm {
     top: 50%;
   }
 
@@ -111,7 +111,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
     color: var(--text-tertiary);
   }
 
-  .shift-left-marker--herald .shift-left-marker-label {
+  .shift-left-marker--runllm .shift-left-marker-label {
     color: var(--text-primary);
     font-weight: 600;
   }
@@ -127,7 +127,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
     background: var(--border-subtle);
   }
 
-  .shift-left-marker--herald .shift-left-marker-line {
+  .shift-left-marker--runllm .shift-left-marker-line {
     height: 2px;
     background: var(--border-default);
   }
@@ -157,13 +157,13 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
   }
 
   /* Run onward: subtle tint vs transparent segments (inherit bar surface-raised) */
-  .shift-left-segment--post-herald {
+  .shift-left-segment--post-runllm {
     /* Fallback when color-mix is unsupported (avoids missing fills on some mobile WebViews) */
     background-color: var(--surface-base);
   }
 
   @supports (background: color-mix(in srgb, white, black)) {
-    .shift-left-segment--post-herald {
+    .shift-left-segment--post-runllm {
       background: color-mix(in srgb, var(--border-subtle) 18%, var(--surface-raised));
     }
   }
@@ -198,7 +198,7 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
     text-wrap: pretty;
   }
 
-  .shift-left-caption--herald {
+  .shift-left-caption--runllm {
     top: 50%;
     color: var(--text-primary);
     font-weight: 400;

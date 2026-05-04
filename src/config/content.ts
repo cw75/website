@@ -7,7 +7,7 @@ export const customerStripLogos: Array<{ name: string; file: string }> = [
   { name: 'LlamaIndex', file: '/logos/llamaindex.webp' },
   { name: 'DataHub', file: '/logos/datahub.webp' },
   { name: 'Corelight', file: '/logos/corelight.webp' },
-  { name: 'StreamNative', file: '/logos/streamnative.webp' },
+  { name: 'Snorkel', file: '/logos/snorkel.svg' },
   { name: 'Monte Carlo', file: '/logos/monte-carlo.webp' },
   { name: 'MotherDuck', file: '/logos/motherduck.webp' },
   { name: 'Embrace', file: '/logos/embrace.webp' },
@@ -22,7 +22,7 @@ const customerStripLogoSites: Record<string, string> = {
   LlamaIndex: 'https://www.llamaindex.ai',
   DataHub: 'https://datahubproject.io',
   Corelight: 'https://www.corelight.com',
-  StreamNative: 'https://www.streamnative.io',
+  Snorkel: 'https://snorkel.ai',
   'Monte Carlo': 'https://www.montecarlodata.com',
   MotherDuck: 'https://motherduck.com',
   Embrace: 'https://embrace.io',
@@ -32,15 +32,20 @@ const customerStripLogoSites: Record<string, string> = {
 };
 
 /**
- * About hero grid: first six homepage strip logos (priority order), then Snorkel,
- * Arize AI, and MotherDuck — same asset paths as the strip where applicable.
+ * About hero grid: first six homepage strip logos (priority order), then Embrace,
+ * Arize AI, and MotherDuck — same asset paths as the strip. (Snorkel sits in the first
+ * six on the strip; Embrace fills the ninth grid cell that previously duplicated Snorkel.)
  */
 export const aboutHeroGridLogos: Array<{ name: string; file: string; href: string }> = [
   ...customerStripLogos.slice(0, 6).map((l) => ({
     ...l,
     href: customerStripLogoSites[l.name] ?? '#',
   })),
-  { name: 'Snorkel', file: '/logos/snorkel.svg', href: 'https://snorkel.ai' },
+  {
+    name: 'Embrace',
+    file: '/logos/embrace.webp',
+    href: customerStripLogoSites.Embrace,
+  },
   {
     name: 'Arize AI',
     file: '/logos/arize.webp',
@@ -94,7 +99,7 @@ export const productStackGridLogos: Array<{ name: string; file: string; href: st
  */
 export const homepage = {
   hero: {
-    eyebrow: "01 — The AI SRE",
+    eyebrow: "The AI SRE",
     headline: "Stop reacting. Start preventing.",
     subheadline:
       "RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.",
@@ -137,7 +142,7 @@ export const homepage = {
   },
 
   whyOthers: {
-    eyebrow: '02 — Why Other AI SREs Don\'t Work',
+    eyebrow: "Why Other AI SREs Don't Work",
     heading: 'High Maintenance. Poor Coverage.',
     cards: [
       {
@@ -156,14 +161,13 @@ export const homepage = {
   },
 
   features: {
-    number: "03",
-    eyebrow: "THE HERALD APPROACH",
+    eyebrow: "THE RUNLLM APPROACH",
     heading: "Stop reacting. Start preventing.",
     items: [
       {
         title: "Build Context",
         description:
-          "Herald learns what normal looks like across your services, deploys, docs, ownership, and dependencies before an alert fires.",
+          "RunLLM learns what normal looks like across your services, deploys, docs, ownership, and dependencies before an alert fires.",
         artifact:
           "context: Jira tool 65 · config read path · <code>CUST-8291-X</code>",
       },
@@ -177,7 +181,7 @@ export const homepage = {
       {
         title: "Root Cause",
         description:
-          "Herald tests likely causes against the evidence, then returns the suspected source, supporting trail, and next step.",
+          "RunLLM tests likely causes against the evidence, then returns the suspected source, supporting trail, and next step.",
         artifact:
           "RCA: <strong>Schema Drift</strong> · legacy Vault keys rejected after <code>PR #4275</code>",
       },
@@ -240,10 +244,10 @@ export const homepage = {
 
   ctaBanner: {
     eyebrow: "The AI SRE built for the unknown",
-    headline: "See Herald handle the unknown.",
+    headline: "See RunLLM handle the unknown.",
     subheadline:
       "Evaluate how it predicts issues before thresholds fire, investigates without runbooks, and returns evidence-backed RCA.",
-    approachLabel: "Herald approach",
+    approachLabel: "RunLLM approach",
     approachSteps: [
       {
         number: "01",
@@ -263,6 +267,6 @@ export const homepage = {
       },
     ],
     summary:
-      "See how Herald moves from an unknown incident to an evidence-backed answer.",
+      "See how RunLLM moves from an unknown incident to an evidence-backed answer.",
   },
 };

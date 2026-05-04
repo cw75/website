@@ -3,8 +3,8 @@
  * Section — the structural shell for all below-the-fold page sections.
  *
  * Eyebrow: rendered in mono at --text-secondary. Never brand blue.
- * When both `number` and `eyebrow` are supplied the eyebrow renders as:
- *   {number} — {eyebrow}
+ * Plain `eyebrow` text only (no automatic section numbering).
+ * `number` is accepted for backwards compatibility but is not rendered.
  *
  * Split layouts use named slots `primary` and `secondary`.
  * Full layout uses the default slot.
@@ -19,16 +19,14 @@ interface Props {
 }
 
 const {
-  number,
+  number: _legacySectionNumber,
   eyebrow,
   heading,
   subhead,
   layout = 'full',
 } = Astro.props;
 
-const eyebrowText =
-  number && eyebrow ? `${number} — ${eyebrow}`
-  : number ?? eyebrow ?? null;
+const eyebrowText = eyebrow ?? null;
 
 const isSplit = layout !== 'full';
 ---

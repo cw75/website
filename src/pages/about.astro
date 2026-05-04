@@ -184,7 +184,9 @@ const seoOgImage = page.seo?.ogImage
     grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
     align-items: center;
     gap: var(--sp-16);
-    overflow: visible;
+    /* Logo grid uses negative-margin bleed; clip so it cannot widen the page. */
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .about-hero-logos {

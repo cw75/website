@@ -30,3 +30,6 @@ pnpm-debug.log*
 # Editor
 .vscode/
 .idea/
+
+# Sanity CLI import temp
+scripts/sanity/.pricing-import.ndjson

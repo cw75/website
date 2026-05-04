@@ -32,7 +32,13 @@ const featured = posts.filter((p: any) => p.featured);
 const rest = posts.filter((p: any) => !p.featured);
 ---
 
-<Layout seo={{ title: 'Blog', description: 'Insights on AI agents, SRE, and observability from the RunLLM team.' }}>
+<Layout
+  seo={{
+    title: 'Blog',
+    titleMode: 'runllm-blog',
+    description: 'Insights on AI agents, SRE, and observability from the RunLLM team.',
+  }}
+>
   <Nav />
   <main>
     <div class="blog-header">

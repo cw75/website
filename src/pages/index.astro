@@ -10,40 +10,48 @@ import Team from '@/components/Team.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import BlogSection from '@/components/BlogSection.astro';
 import Footer from '@/components/Footer.astro';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
+import { homepage } from '@/config/content';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
-import { homepage } from '@/config/content';
 
 const cms = await sanityClient.fetch(
   `*[_type == "homePage" && _id == $id][0]`,
   { id: 'singleton-homePage' }
 );
 
-const hero = { ...homepage.hero, ...(cms?.hero ?? {}) };
+const heroMerged = { ...homepage.hero, ...(cms?.hero ?? {}) };
+const hero = {
+  ...heroMerged,
+  eyebrow: stripOrdinalEyebrowPrefix(heroMerged.eyebrow) ?? heroMerged.eyebrow,
+};
 
 const customers = {
   intro: cms?.customers?.intro ?? homepage.customers.intro,
   logos: homepage.customers.logos,
 };
 
+const whyOthersMergedEyebrow = cms?.whyOthers?.eyebrow ?? homepage.whyOthers.eyebrow;
 const whyOthers = {
-  eyebrow:     cms?.whyOthers?.eyebrow     ?? homepage.whyOthers.eyebrow,
+  eyebrow:
+    stripOrdinalEyebrowPrefix(whyOthersMergedEyebrow) ?? whyOthersMergedEyebrow,
   heading:     cms?.whyOthers?.heading     ?? homepage.whyOthers.heading,
   cards:       cms?.whyOthers?.cards       ?? homepage.whyOthers.cards,
   closingText: cms?.whyOthers?.closingText ?? homepage.whyOthers.closingText,
 };
 
-const featuresEyebrow = cms?.features?.eyebrow ?? homepage.features.eyebrow;
-const featuresEyebrowIncludesNumber = /^\s*\d{2}\s+[—-]\s+/.test(featuresEyebrow);
+const featuresMergedEyebrow = cms?.features?.eyebrow ?? homepage.features.eyebrow;
 const features = {
-  number:  featuresEyebrowIncludesNumber ? undefined : (cms?.features?.number ?? homepage.features.number),
-  eyebrow: featuresEyebrow,
+  eyebrow: stripOrdinalEyebrowPrefix(featuresMergedEyebrow) ?? featuresMergedEyebrow,
   heading: cms?.features?.heading ?? homepage.features.heading,
   items:   cms?.features?.items   ?? homepage.features.items,
 };
 
+const inProductionMergedEyebrow = cms?.inProduction?.eyebrow ?? homepage.customers.label;
 const inProduction = {
-  eyebrow:  cms?.inProduction?.eyebrow  ?? '04 — In Production',
+  eyebrow:
+    stripOrdinalEyebrowPrefix(inProductionMergedEyebrow) ??
+    inProductionMergedEyebrow,
   heading:  cms?.inProduction?.heading,
   intro:    cms?.inProduction?.intro    ?? '',
   stats:    cms?.inProduction?.stats    ?? [],
@@ -59,7 +67,15 @@ const team = {
 const ctaBanner = await getGlobalCtaBanner();
 const blogSection = cms?.blog ?? null;
 
-const seoTitle       = cms?.seo?.title       ?? 'RunLLM — The AI SRE That Plays Offense';
+/** Left side of `… | RunLLM`; strip legacy `RunLLM —` prefix from CMS meta titles. */
+function homeDocumentTitle(raw: string | undefined): string {
+  const fallback = 'The AI SRE That Plays Offense';
+  if (!raw) return fallback;
+  const stripped = raw.replace(/^\s*RunLLM\s*[—–-]\s*/i, '').trim();
+  return stripped || fallback;
+}
+
+const seoTitle = homeDocumentTitle(cms?.seo?.title);
 const seoDescription = cms?.seo?.description ?? homepage.hero.subheadline;
 const seoOgImage     = cms?.seo?.ogImage ? urlFor(cms.seo.ogImage).width(1200).height(630).fit('crop').url() : undefined;
 const canonical      = Astro.url.href;

@@ -9,6 +9,8 @@ import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { brand } from '@/config/brand';
 
+const headerNav = brand.nav.filter((item) => item.href !== '/customers');
+
 const shouldRenderSearch =
   config.pagefind ||
   config.components.Search !== '@astrojs/starlight/components/Search.astro';
@@ -24,10 +26,14 @@ const shouldRenderSearch =
 
   <nav class="docs-header-nav" aria-label="Site navigation">
     <ul>
-      {brand.nav.map(item => (
-        <li><a href={item.href}>{item.label}</a></li>
+      {headerNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.href === '/docs/' ? 'page' : undefined}
+          >{item.label}</a>
+        </li>
       ))}
-      <li><a href="/docs/" aria-current="page">Docs</a></li>
     </ul>
   </nav>
 

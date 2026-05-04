@@ -1,5 +1,6 @@
 ---
 import BlogPostCard from '@/components/BlogPostCard.astro';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { sanityClient } from '@/sanity/client';
 
 interface Props {
@@ -8,6 +9,8 @@ interface Props {
 }
 
 const { eyebrow, heading } = Astro.props;
+
+const eyebrowDisplayed = stripOrdinalEyebrowPrefix(eyebrow) ?? eyebrow;
 
 const posts = await sanityClient.fetch(`
   *[_type == "post" && status == "published" && defined(publishedAt)] | order(publishedAt desc)[0...3] {
@@ -29,7 +32,7 @@ const posts = await sanityClient.fetch(`
     <div class="container">
       <div class="blog-header">
         <div>
-          <span class="blog-eyebrow">{eyebrow}</span>
+          <span class="blog-eyebrow">{eyebrowDisplayed}</span>
           <h2 class="blog-heading">{heading}</h2>
         </div>
         <a href="/blog" class="blog-link">View all posts</a>

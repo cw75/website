@@ -23,7 +23,7 @@ export default defineConfig({
         : {}),
     }),
     starlight({
-      title: 'RunLLM',
+      title: 'RunLLM Docs',
       logo: {
         src: './src/assets/runllm-blue.png',
       },

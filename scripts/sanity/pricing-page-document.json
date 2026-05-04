@@ -1,0 +1,101 @@
+{
+  "_id": "singleton-pricingPage",
+  "_type": "pricingPage",
+  "title": "Pricing",
+  "seo": {
+    "title": "Pricing — Herald",
+    "description": "Transparent, predictable pricing for Herald. No per-seat tax, no token surprises — priced on the work Herald does for your team."
+  },
+  "customersIntro": "Trusted by engineering teams at —",
+  "hero": {
+    "headline": "Pricing built the way SRE teams want to buy.",
+    "subhead": "Transparent, predictable, batteries included. No per-seat tax, no token surprises, no premium tiers gating the features you actually need.",
+    "primaryCtaLabel": "Talk to the team",
+    "primaryCtaUrl": "/contact"
+  },
+  "principles": [
+    {
+      "title": "Transparent.",
+      "body": "We tell you exactly what you're paying for and why. No hidden minimums, no inflated \"starting at\" numbers, no overages buried in a contract addendum. If you ask how a number was calculated, you'll get a real answer.",
+      "icon": "transparent"
+    },
+    {
+      "title": "Predictable.",
+      "body": "Pricing is fixed and tied to the scope of what Herald handles for you. Your bill doesn't double after a noisy incident week or a major deployment. Finance gets the same number every month.",
+      "icon": "predictable"
+    },
+    {
+      "title": "Batteries included.",
+      "body": "Every customer gets the full product. All integrations, all environments, every team member, dedicated onboarding, ongoing support. No premium tiers gating the features that matter.",
+      "icon": "batteries"
+    }
+  ],
+  "pricingModel": {
+    "paragraph": "Herald is priced on the volume of real work it does for you — not seats, not tokens, and not artificial tier gates. Add or remove grid rows in Sanity as your story evolves.",
+    "items": [
+      {
+        "icon": "flag",
+        "title": "Seats or named users",
+        "description": "Every engineer who needs Herald uses it — we do not multiply your bill by headcount."
+      },
+      {
+        "icon": "magnifier",
+        "title": "LLM tokens",
+        "description": "No surprise inference line items or metering you have to reconcile every month."
+      },
+      {
+        "icon": "cursor",
+        "title": "Detections",
+        "description": "Issues Herald surfaces from your signals before they become customer-facing incidents."
+      },
+      {
+        "icon": "question",
+        "title": "Investigations",
+        "description": "Structured analysis Herald runs against your live system to narrow root cause."
+      },
+      {
+        "icon": "flag",
+        "title": "Resolutions",
+        "description": "Work Herald drives to closure when your runbooks and policies say it should."
+      }
+    ]
+  },
+  "gettingStartedSteps": [
+    {
+      "number": "01",
+      "title": "Intro & scoping",
+      "description": "A 30-minute call to understand your environment, integrations, and reliability goals. We map what Herald can cover and outline a pilot.",
+      "timeline": "Week 1"
+    },
+    {
+      "number": "02",
+      "title": "Scoped pilot",
+      "description": "Herald runs in your environment against real signals. You see actual detections, investigations, and resolutions on your systems — not a sandbox.",
+      "timeline": "Weeks 2–4"
+    },
+    {
+      "number": "03",
+      "title": "Production rollout",
+      "description": "Expand coverage across services, environments, and teams. Integration support, tuning, and ongoing partnership included.",
+      "timeline": "Week 4+"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is there a free trial?",
+      "answer": "We don't run self-serve trials, but every engagement starts with a scoped pilot in your real environment. You see Herald work on your actual systems before you commit to anything."
+    },
+    {
+      "question": "How quickly will we see value?",
+      "answer": "Most teams see meaningful detections within the first two weeks of the pilot. Production rollout typically happens within 30–45 days of the first conversation."
+    },
+    {
+      "question": "What's included at every tier?",
+      "answer": "Everything. All integrations, all environments, unlimited users, dedicated onboarding, and ongoing support. There are no premium tiers."
+    },
+    {
+      "question": "How does pricing scale as we grow?",
+      "answer": "Pricing scales with the volume of work Herald does — detections, investigations, resolutions. We right-size the contract with you as your environment grows, so there are no end-of-quarter surprises."
+    }
+  ]
+}

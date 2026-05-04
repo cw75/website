@@ -1,0 +1,70 @@
+---
+/** CMS `icon` on pricing “How pricing works” grid items. Unknown values render nothing. */
+interface Props {
+  kind?: string | null;
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === 'flag' && (
+    <svg class="pricing-how-works-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 3v18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path
+        d="M5 4h11l-1.5 3.5L16 11H7"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )
+}
+
+{
+  kind === 'magnifier' && (
+    <svg class="pricing-how-works-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  )
+}
+
+{
+  kind === 'cursor' && (
+    <svg class="pricing-how-works-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path
+        d="M5 4.5 19 14l-6.5 1.5L9 21l-1-6.5L5 4.5Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )
+}
+
+{
+  kind === 'question' && (
+    <svg class="pricing-how-works-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+      <path
+        d="M9.5 9a2.75 2.75 0 0 1 5.1-1.4c.55.9.35 2-.4 2.65-.75.65-1.45.9-1.45 2.25"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <circle cx="12" cy="17" r="0.75" fill="currentColor" />
+    </svg>
+  )
+}
+
+<style>
+  .pricing-how-works-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    display: block;
+  }
+</style>
