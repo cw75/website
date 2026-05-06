@@ -50,7 +50,12 @@ const seoOgImage     = page.seo?.ogImage ? urlFor(page.seo.ogImage).width(1200).
           {page.hero?.subheadline && <p class="lp-subheadline">{page.hero.subheadline}</p>}
         </div>
         <div class="lp-hero-form">
-          <ContactForm />
+          <ContactForm
+            hubspotPortalId={page.form?.hubspotPortalId}
+            hubspotFormId={page.form?.hubspotFormId}
+            formsApiRegion={page.form?.formsApiRegion}
+            hubspotSubmissionUrlOverride={page.form?.submissionUrlOverride}
+          />
         </div>
       </div>
     </section>

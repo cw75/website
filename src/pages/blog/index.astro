@@ -6,7 +6,7 @@ import BlogPostCard from '@/components/BlogPostCard.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 
 const posts = await sanityClient.fetch(`
-  *[_type == "post" && status == "published"] | order(featured desc, publishedAt desc) {
+  *[_type == "post" && status == "published"] | order(coalesce(publishedAt, _updatedAt) desc) {
     _id,
     title,
     slug,
@@ -28,8 +28,12 @@ function formatDate(iso: string) {
   });
 }
 
-const featured = posts.filter((p: any) => p.featured);
-const rest = posts.filter((p: any) => !p.featured);
+/** Max posts in the large “featured” band. Older pinned posts stay in date order below. */
+const MAX_FEATURED_STRIP = 3;
+const pinned = posts.filter((p: any) => p.featured).slice(0, MAX_FEATURED_STRIP);
+const pinnedIds = new Set(pinned.map((p: any) => p._id));
+const rest = posts.filter((p: any) => !pinnedIds.has(p._id));
+const featured = pinned;
 ---
 
 <Layout

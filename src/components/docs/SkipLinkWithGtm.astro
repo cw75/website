@@ -1,0 +1,19 @@
+---
+/**
+ * Renders GTM noscript iframe first in <body> (Google’s recommended placement),
+ * then the default Starlight skip link.
+ */
+import DefaultSkipLink from '@astrojs/starlight/components/SkipLink.astro';
+import { GTM_CONTAINER_ID } from '@/lib/gtmSnippet.mjs';
+---
+
+<noscript>
+  <iframe
+    src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(GTM_CONTAINER_ID)}`}
+    height="0"
+    width="0"
+    style="display:none;visibility:hidden"
+    title="Google Tag Manager"
+  />
+</noscript>
+<DefaultSkipLink />

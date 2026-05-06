@@ -55,6 +55,8 @@ const seoOgImage = page.seo?.ogImage ? urlFor(page.seo.ogImage).width(1200).heig
           <ContactForm
             hubspotPortalId={page.form?.hubspotPortalId}
             hubspotFormId={page.form?.hubspotFormId}
+            formsApiRegion={page.form?.formsApiRegion}
+            hubspotSubmissionUrlOverride={page.form?.submissionUrlOverride}
           />
         </div>
       </div>

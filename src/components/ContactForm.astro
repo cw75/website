@@ -2,21 +2,52 @@
 /**
  * ContactForm — reusable lead-capture form.
  *
- * HubSpot integration: pass hubspotPortalId + hubspotFormId to submit
- * directly to HubSpot's Forms API v3. Omit both to handle submission
- * via the onSubmitCallback global or show the built-in success state.
+ * HubSpot Forms API v3 (non-embed): submits JSON to
+ * `https://api.hsforms.com/submissions/v3/integration/submit/{portalId}/{formGuid}`
+ * (or the EU host / an override URL when configured).
+ *
+ * Defaults: `PUBLIC_HUBSPOT_PORTAL_ID`, `PUBLIC_HUBSPOT_FORM_ID`,
+ * `PUBLIC_HUBSPOT_FORMS_API_REGION` (`us` | `eu`). CMS may pass partial
+ * overrides per page; unset props fall back to env.
+ *
+ * If neither HubSpot nor `onSubmitCallback` is configured, submit shows success UI only.
  */
 
 interface Props {
+  /** Overrides `PUBLIC_HUBSPOT_PORTAL_ID` when set. */
   hubspotPortalId?: string;
+  /** Overrides `PUBLIC_HUBSPOT_FORM_ID` (form GUID) when set. */
   hubspotFormId?: string;
+  /** When set, overrides `PUBLIC_HUBSPOT_FORMS_API_REGION`. Omit to inherit env. */
+  formsApiRegion?: '' | 'us' | 'eu';
+  /** Full POST URL; rare. When set, portal/form IDs are not used to build the path. */
+  hubspotSubmissionUrlOverride?: string;
   /** Name of a globally-defined JS function to call on valid submission.
    *  Receives a FormData-like plain object of field values.
-   *  Ignored when HubSpot props are provided. */
+   *  Ignored when HubSpot submission is configured. */
   onSubmitCallback?: string;
 }
 
-const { hubspotPortalId, hubspotFormId, onSubmitCallback } = Astro.props;
+const props = Astro.props;
+const {
+  hubspotPortalId: portalProp,
+  hubspotFormId: formProp,
+  formsApiRegion: regionProp,
+  hubspotSubmissionUrlOverride: urlOverrideProp,
+  onSubmitCallback,
+} = props;
+
+const envPortal = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID as string | undefined;
+const envForm = import.meta.env.PUBLIC_HUBSPOT_FORM_ID as string | undefined;
+const envRegion = import.meta.env.PUBLIC_HUBSPOT_FORMS_API_REGION as 'us' | 'eu' | undefined;
+
+const hubspotPortalId = portalProp ?? envPortal;
+const hubspotFormId = formProp ?? envForm;
+const formsApiRegion =
+  regionProp !== undefined && regionProp !== ''
+    ? regionProp
+    : (envRegion ?? 'us');
+const hubspotSubmissionUrlOverride = urlOverrideProp;
 
 const BLOCKED_DOMAINS = [
   'gmail.com', 'googlemail.com',
@@ -180,7 +211,16 @@ const INCIDENTS_OPTIONS = [
 
 </form>
 
-<script define:vars={{ hubspotPortalId, hubspotFormId, onSubmitCallback, BLOCKED_DOMAINS }}>
+<script
+  define:vars={{
+    hubspotPortalId,
+    hubspotFormId,
+    formsApiRegion,
+    hubspotSubmissionUrlOverride,
+    onSubmitCallback,
+    BLOCKED_DOMAINS,
+  }}
+>
   const form    = document.getElementById('contact-form');
   const success = document.getElementById('cf-success');
   const submit  = document.getElementById('cf-submit');
@@ -233,8 +273,17 @@ const INCIDENTS_OPTIONS = [
     return ok;
   }
 
+  function hubspotSubmitUrl() {
+    if (hubspotSubmissionUrlOverride) return hubspotSubmissionUrlOverride;
+    const base =
+      formsApiRegion === 'eu'
+        ? 'https://api-eu1.hsforms.com'
+        : 'https://api.hsforms.com';
+    return `${base}/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
+  }
+
   async function submitToHubspot(data) {
-    const url = `https://api.hsforms.com/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
+    const url = hubspotSubmitUrl();
     const fields = Object.entries(data)
       .filter(([, v]) => v)
       .map(([name, value]) => ({ name, value }));
@@ -264,7 +313,7 @@ const INCIDENTS_OPTIONS = [
     cmdSpan.textContent = 'sending…';
 
     try {
-      if (hubspotPortalId && hubspotFormId) {
+      if (hubspotSubmissionUrlOverride || (hubspotPortalId && hubspotFormId)) {
         await submitToHubspot(data);
       } else if (onSubmitCallback && typeof window[onSubmitCallback] === 'function') {
         await window[onSubmitCallback](data);

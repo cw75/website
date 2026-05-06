@@ -69,21 +69,10 @@ export default defineType({
 
     defineField({
       name: 'form',
-      title: 'Form',
-      type: 'object',
-      description: 'HubSpot form to render alongside the hero.',
-      fields: [
-        defineField({
-          name: 'hubspotPortalId',
-          title: 'HubSpot Portal ID',
-          type: 'string',
-        }),
-        defineField({
-          name: 'hubspotFormId',
-          title: 'HubSpot Form ID',
-          type: 'string',
-        }),
-      ],
+      title: 'Lead form (HubSpot)',
+      type: 'hubspotFormSubmission',
+      description:
+        'Optional per-resource overrides for the hero form. Leave fields blank to use the site default (`PUBLIC_HUBSPOT_*`). Set Form GUID (and optionally Portal ID) to route submissions to a different HubSpot workflow.',
     }),
 
     defineField({

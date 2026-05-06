@@ -1,5 +1,8 @@
 ---
 import { brand } from '@/config/brand';
+import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from '@/lib/googleConsentMode.mjs';
+import { HUBSPOT_TRACKING_SCRIPT_SRC } from '@/lib/hubspotTracking.mjs';
+import { buildGtmHeadInlineScript, GTM_CONTAINER_ID } from '@/lib/gtmSnippet.mjs';
 
 /** How `<title>` is assembled from `title`. */
 type TitleMode = 'runllm' | 'runllm-blog' | 'plain';
@@ -69,6 +72,8 @@ const twitterCard        = seo.twitterCard        ?? 'summary_large_image';
 const twitterTitle       = seo.twitterTitle       ?? ogTitle;
 const twitterDescription = seo.twitterDescription ?? ogDescription;
 const twitterImage       = seo.twitterImage       ?? ogImage;
+
+const gtmHeadInline = buildGtmHeadInlineScript();
 ---
 
 <!doctype html>
@@ -76,6 +81,14 @@ const twitterImage       = seo.twitterImage       ?? ogImage;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline set:html={GOOGLE_CONSENT_MODE_HEAD_INLINE} />
+    <script is:inline set:html={gtmHeadInline} />
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src={HUBSPOT_TRACKING_SCRIPT_SRC}></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -101,6 +114,15 @@ const twitterImage       = seo.twitterImage       ?? ogImage;
     <link href={brand.fonts.googleFontsUrl} rel="stylesheet" />
   </head>
   <body>
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(GTM_CONTAINER_ID)}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      />
+    </noscript>
     <slot />
   </body>
 </html>

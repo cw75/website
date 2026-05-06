@@ -4,8 +4,26 @@ import sanity from '@sanity/astro';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
+import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from './src/lib/googleConsentMode.mjs';
+import { HUBSPOT_TRACKING_SCRIPT_SRC } from './src/lib/hubspotTracking.mjs';
+import { buildGtmHeadInlineScript } from './src/lib/gtmSnippet.mjs';
 
 const shouldEmbedStudio = process.env.VERCEL !== '1';
+
+const consentGtmHubspotStarlightHead = [
+  { tag: 'script', attrs: {}, content: GOOGLE_CONSENT_MODE_HEAD_INLINE },
+  { tag: 'script', attrs: {}, content: buildGtmHeadInlineScript() },
+  {
+    tag: 'script',
+    attrs: {
+      type: 'text/javascript',
+      id: 'hs-script-loader',
+      async: true,
+      defer: true,
+      src: HUBSPOT_TRACKING_SCRIPT_SRC,
+    },
+  },
+];
 
 // https://astro.build/config
 export default defineConfig({
@@ -29,6 +47,7 @@ export default defineConfig({
       },
       customCss: ['./src/styles/docs.css'],
       head: [
+        ...consentGtmHubspotStarlightHead,
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap' } },
@@ -38,6 +57,7 @@ export default defineConfig({
         Search: './src/components/docs/Search.astro',
         Footer: './src/components/docs/Footer.astro',
         PageTitle: './src/components/docs/PageTitle.astro',
+        SkipLink: './src/components/docs/SkipLinkWithGtm.astro',
       },
       sidebar: [
         { label: 'Overview', link: '/docs/' },

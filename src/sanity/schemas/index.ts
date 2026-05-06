@@ -9,8 +9,10 @@ import pricingPage from './pricingPage';
 import productPage from './productPage';
 import landingPage from './landingPage';
 import resourcePage from './resourcePage';
+import hubspotFormSubmission from './hubspotFormSubmission';
 
 export const schemaTypes = [
+  hubspotFormSubmission,
   aboutTeamMember,
   homePage,
   aboutPage,

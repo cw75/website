@@ -13,7 +13,7 @@ const { eyebrow, heading } = Astro.props;
 const eyebrowDisplayed = stripOrdinalEyebrowPrefix(eyebrow) ?? eyebrow;
 
 const posts = await sanityClient.fetch(`
-  *[_type == "post" && status == "published" && defined(publishedAt)] | order(publishedAt desc)[0...3] {
+  *[_type == "post" && status == "published"] | order(coalesce(publishedAt, _updatedAt) desc)[0...3] {
     _id,
     title,
     slug,
