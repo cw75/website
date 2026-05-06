@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">RunLLM</title>
+  <desc id="og-desc">RunLLM &#8212; The only AI SRE built for offense</desc>
+  <defs>
+    <style type="text/css">
+      /* Same stack as src/styles/tokens.css --font-mono (STYLE.md: use var(--font-mono)) */
+      .tagline {
+        font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+        font-size: 40px;
+        font-weight: 400;
+        fill: #1c2033;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#f2f3f5"/>
+  <image
+    href="/logo-light.png"
+    xlink:href="/logo-light.png"
+    x="180"
+    y="212"
+    width="840"
+    height="132"
+    preserveAspectRatio="xMidYMid meet"
+  />
+  <text class="tagline" x="600" y="432" text-anchor="middle">The only AI SRE built for offense</text>
+</svg>

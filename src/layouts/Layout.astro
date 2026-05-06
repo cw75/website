@@ -16,6 +16,7 @@ interface SeoProps {
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
+  /** Absolute URL; defaults to `/og-default.svg` on the production domain. */
   ogImage?: string;
   ogUrl?: string;
   ogType?: string;
@@ -49,6 +50,7 @@ function normalizeMarketingTitle(raw: string): string {
 
 const { seo } = Astro.props;
 const siteUrl = `https://${brand.domain}`;
+const defaultOgImageUrl = `${siteUrl}/og-default.svg`;
 const defaultDescription = 'Advanced AI agents for SRE teams.';
 
 const titleMode = seo.titleMode ?? 'runllm';
@@ -65,7 +67,7 @@ const noindex     = seo.noindex ?? false;
 const canonical   = seo.canonical;
 const ogTitle       = seo.ogTitle       ?? documentTitle;
 const ogDescription = seo.ogDescription ?? description;
-const ogImage       = seo.ogImage;
+const ogImage       = seo.ogImage ?? defaultOgImageUrl;
 const ogUrl         = seo.ogUrl ?? seo.canonical ?? undefined;
 const ogType        = seo.ogType ?? 'website';
 const twitterCard        = seo.twitterCard        ?? 'summary_large_image';
@@ -100,14 +102,14 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta property="og:site_name"   content={brand.name} />
     <meta property="og:title"       content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
-    {ogUrl   && <meta property="og:url"   content={ogUrl} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogUrl && <meta property="og:url" content={ogUrl} />}
+    <meta property="og:image" content={ogImage} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card"        content={twitterCard} />
     <meta name="twitter:title"       content={twitterTitle} />
     <meta name="twitter:description" content={twitterDescription} />
-    {twitterImage && <meta name="twitter:image" content={twitterImage} />}
+    <meta name="twitter:image" content={twitterImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
