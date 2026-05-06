@@ -72,7 +72,7 @@ export default defineType({
       title: 'Lead form (HubSpot)',
       type: 'hubspotFormSubmission',
       description:
-        'Optional per-resource overrides for the hero form. Leave fields blank to use the site default (`PUBLIC_HUBSPOT_*`). Set Form GUID (and optionally Portal ID) to route submissions to a different HubSpot workflow.',
+        'Optional per-resource overrides for the hero form. Leave fields blank for site defaults (portal + form GUID in code). Set Form GUID (and optionally Portal ID) to route submissions to a different HubSpot workflow.',
     }),
 
     defineField({

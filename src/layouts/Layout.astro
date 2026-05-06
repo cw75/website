@@ -83,6 +83,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline set:html={GOOGLE_CONSENT_MODE_HEAD_INLINE} />
     <script is:inline set:html={gtmHeadInline} />
+    <!-- If you POST via Forms API, disable HubSpot “Collect data from website forms” (Settings → Marketing → Forms → Non-HubSpot Forms) or you’ll get duplicate submissions from tracking. -->
     <script
       type="text/javascript"
       id="hs-script-loader"

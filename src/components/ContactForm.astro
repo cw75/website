@@ -1,4 +1,6 @@
 ---
+import { HUBSPOT_PORTAL_ID, HUBSPOT_FORM_ID } from '@/lib/hubspotTracking.mjs';
+
 /**
  * ContactForm — reusable lead-capture form.
  *
@@ -6,15 +8,15 @@
  * `https://api.hsforms.com/submissions/v3/integration/submit/{portalId}/{formGuid}`
  * (or the EU host / an override URL when configured).
  *
- * Defaults: `PUBLIC_HUBSPOT_PORTAL_ID`, `PUBLIC_HUBSPOT_FORM_ID`,
- * `PUBLIC_HUBSPOT_FORMS_API_REGION` (`us` | `eu`). CMS may pass partial
- * overrides per page; unset props fall back to env.
+ * Portal default: `@/lib/hubspotTracking.mjs` (`HUBSPOT_PORTAL_ID`).
+ * Form GUID default: `HUBSPOT_FORM_ID` in `@/lib/hubspotTracking.mjs`.
+ * Optional: `PUBLIC_HUBSPOT_FORMS_API_REGION` (`us` | `eu`), `PUBLIC_HUBSPOT_*` ids — env overrides hardcoded portal/form when set. CMS may pass partial overrides per page.
  *
  * If neither HubSpot nor `onSubmitCallback` is configured, submit shows success UI only.
  */
 
 interface Props {
-  /** Overrides `PUBLIC_HUBSPOT_PORTAL_ID` when set. */
+  /** Overrides hardcoded/env portal id when set. */
   hubspotPortalId?: string;
   /** Overrides `PUBLIC_HUBSPOT_FORM_ID` (form GUID) when set. */
   hubspotFormId?: string;
@@ -41,8 +43,8 @@ const envPortal = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID as string | undefined
 const envForm = import.meta.env.PUBLIC_HUBSPOT_FORM_ID as string | undefined;
 const envRegion = import.meta.env.PUBLIC_HUBSPOT_FORMS_API_REGION as 'us' | 'eu' | undefined;
 
-const hubspotPortalId = portalProp ?? envPortal;
-const hubspotFormId = formProp ?? envForm;
+const hubspotPortalId = portalProp ?? envPortal ?? HUBSPOT_PORTAL_ID;
+const hubspotFormId = formProp ?? envForm ?? HUBSPOT_FORM_ID;
 const formsApiRegion =
   regionProp !== undefined && regionProp !== ''
     ? regionProp
@@ -63,12 +65,12 @@ const BLOCKED_DOMAINS = [
 ];
 
 const INCIDENTS_OPTIONS = [
-  { value: '',       label: 'select range…'         },
-  { value: '1-10',   label: '1–10 / month'           },
-  { value: '11-50',  label: '11–50 / month'          },
-  { value: '51-200', label: '51–200 / month'         },
-  { value: '201-500',label: '201–500 / month'        },
-  { value: '500+',   label: '500+ / month'           },
+  { value: '', label: 'select range…' },
+  { value: '1-10', label: '1-10' },
+  { value: '11-50', label: '11-50' },
+  { value: '51-200', label: '51-200' },
+  { value: '201-500', label: '201-500' },
+  { value: '500+', label: '500+' },
 ];
 ---
 
@@ -104,7 +106,7 @@ const INCIDENTS_OPTIONS = [
         <input
           class="field-input"
           id="cf-name"
-          name="name"
+          name="full_name"
           type="text"
           autocomplete="name"
           placeholder="Jane Smith"
@@ -239,8 +241,13 @@ const INCIDENTS_OPTIONS = [
   function validate(data) {
     let ok = true;
 
-    if (!data.name.trim()) {
+    const fullName = (data.full_name || '').trim().replace(/\s+/g, ' ');
+    const nameParts = fullName.split(/\s+/).filter(Boolean);
+    if (!fullName) {
       fieldError('cf-name', 'required');
+      ok = false;
+    } else if (nameParts.length < 2) {
+      fieldError('cf-name', 'enter your full name (first and last)');
       ok = false;
     } else {
       fieldError('cf-name', '');
@@ -273,6 +280,28 @@ const INCIDENTS_OPTIONS = [
     return ok;
   }
 
+  /** First token → firstname, remainder → lastname (HubSpot contact fields). */
+  function splitFullName(normalizedFullName) {
+    const parts = normalizedFullName.trim().replace(/\s+/g, ' ').split(/\s+/).filter(Boolean);
+    const firstname = parts[0] ?? '';
+    const lastname = parts.slice(1).join(' ');
+    return { firstname, lastname };
+  }
+
+  function submissionPayload(formDataFlat) {
+    const fullNormalized = (formDataFlat.full_name || '')
+      .trim()
+      .replace(/\s+/g, ' ');
+    const { firstname, lastname } = splitFullName(fullNormalized);
+    const email = (formDataFlat.email || '').trim().toLowerCase();
+    const incidents = formDataFlat.incidents_per_month || '';
+    const useCase = (formDataFlat.use_case || '').trim();
+    // Only explicit keys — avoids stray FormData/autofill leaking into HubSpot POST.
+    const payload = { firstname, lastname, email, incidents_per_month: incidents };
+    if (useCase) payload.use_case = useCase;
+    return payload;
+  }
+
   function hubspotSubmitUrl() {
     if (hubspotSubmissionUrlOverride) return hubspotSubmissionUrlOverride;
     const base =
@@ -284,17 +313,26 @@ const INCIDENTS_OPTIONS = [
 
   async function submitToHubspot(data) {
     const url = hubspotSubmitUrl();
+    // Contacts (`0-1`); without this, HubSpot can mis-map fields on mixed-object forms.
+    const CONTACT_OBJECT_TYPE = '0-1';
     const fields = Object.entries(data)
-      .filter(([, v]) => v)
-      .map(([name, value]) => ({ name, value }));
+      .filter(([, v]) => v !== '' && v != null)
+      .map(([name, value]) => ({
+        objectTypeId: CONTACT_OBJECT_TYPE,
+        name,
+        value: String(value),
+      }));
+
+    const hubspotBody = {
+      fields,
+      context: { pageUri: window.location.href, pageName: document.title },
+    };
+    const hubspotBodyJson = JSON.stringify(hubspotBody);
 
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fields,
-        context: { pageUri: window.location.href, pageName: document.title },
-      }),
+      body: hubspotBodyJson,
     });
 
     if (!res.ok) throw new Error(`HubSpot error ${res.status}`);
@@ -312,11 +350,13 @@ const INCIDENTS_OPTIONS = [
     submit.disabled = true;
     cmdSpan.textContent = 'sending…';
 
+    const payload = submissionPayload(data);
+
     try {
       if (hubspotSubmissionUrlOverride || (hubspotPortalId && hubspotFormId)) {
-        await submitToHubspot(data);
+        await submitToHubspot(payload);
       } else if (onSubmitCallback && typeof window[onSubmitCallback] === 'function') {
-        await window[onSubmitCallback](data);
+        await window[onSubmitCallback](payload);
       }
 
       form.querySelector('.form-fields').style.display = 'none';

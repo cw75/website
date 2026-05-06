@@ -55,7 +55,7 @@ export default defineType({
       title: 'Lead form (HubSpot)',
       type: 'hubspotFormSubmission',
       description:
-        'Optional overrides for the hero contact form. Leave blank to use the site default from environment (`PUBLIC_HUBSPOT_PORTAL_ID`, `PUBLIC_HUBSPOT_FORM_ID`). Use this to attach a different HubSpot form / workflow per landing page.',
+        'Optional overrides for the hero contact form. Leave blank for site defaults (portal + form GUID in code; env can still override ids). Use this to attach a different HubSpot form / workflow per landing page.',
     }),
 
     defineField({

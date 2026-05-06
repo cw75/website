@@ -16,7 +16,7 @@ export default defineType({
       title: 'HubSpot Portal ID',
       type: 'string',
       description:
-        'Optional. When set, overrides `PUBLIC_HUBSPOT_PORTAL_ID` for this page only. Leave blank to use the site default.',
+        'Optional. When set, overrides the site default portal id (hardcoded, or `PUBLIC_HUBSPOT_PORTAL_ID` if set). Leave blank to use that default.',
     }),
     defineField({
       name: 'hubspotFormId',
@@ -70,7 +70,7 @@ export default defineType({
       if (!portal && !form) {
         return {
           title: 'Site default',
-          subtitle: 'PUBLIC_HUBSPOT_PORTAL_ID / PUBLIC_HUBSPOT_FORM_ID',
+          subtitle: 'Site defaults: portal + form GUID in codebase',
         };
       }
       const suffix = region === 'eu' ? ' · EU' : '';
