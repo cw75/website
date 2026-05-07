@@ -32,7 +32,8 @@
       "Bash(mv docs/data-sources/sre-tools/*.md docs/docs/data-sources/sre-tools/)",
       "Bash(mv docs/deployments/*.md docs/docs/deployments/)",
       "Bash(xargs sed *)",
-      "Bash(curl -s -X POST https://b3uvbvvc.api.sanity.io/v2024-01-01/data/mutate/production -H 'Content-Type: application/json' -H 'Authorization: Bearer sknBSEUInMICPA3m85AzNzQwY8YHAyr17v3YNKTpPRsQrcPK1npvAkOMJBuk3I24X6JbDsdAD0Cwb1JIK0AcUIljgPIvCeLtmtkbxCDh2V4tbQMwx3HIlzvIPYnpWNy7Fr8rtgWEj2DXBUvbgH01tIwRuU1KB9IDZ1cns9ICicgtHN6YDynJ' -d @/tmp/sanity-mutation.json)"
+      "Bash(curl -s -X POST https://b3uvbvvc.api.sanity.io/v2024-01-01/data/mutate/production -H 'Content-Type: application/json' -H 'Authorization: Bearer sknBSEUInMICPA3m85AzNzQwY8YHAyr17v3YNKTpPRsQrcPK1npvAkOMJBuk3I24X6JbDsdAD0Cwb1JIK0AcUIljgPIvCeLtmtkbxCDh2V4tbQMwx3HIlzvIPYnpWNy7Fr8rtgWEj2DXBUvbgH01tIwRuU1KB9IDZ1cns9ICicgtHN6YDynJ' -d @/tmp/sanity-mutation.json)",
+      "WebFetch(domain:website-peach-xi-68.vercel.app)"
     ]
   }
 }

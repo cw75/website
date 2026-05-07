@@ -42,7 +42,18 @@ export default defineType({
         }),
         defineField({ name: 'headline', title: 'Headline', type: 'string' }),
         defineField({ name: 'subheadline', title: 'Subheadline', type: 'text', rows: 3 }),
-        defineField({ name: 'secondaryLinkText', title: 'Secondary Link Text', type: 'string' }),
+        defineField({
+          name: 'primaryCtaLabel',
+          title: 'Primary CTA label',
+          type: 'string',
+          description: 'Main hero button text (e.g. See an investigation).',
+        }),
+        defineField({
+          name: 'primaryCtaHref',
+          title: 'Primary CTA URL',
+          type: 'string',
+          description: 'Destination for the main hero button (e.g. /demo).',
+        }),
         defineField({ name: 'metaBadge', title: 'Meta Badge', type: 'string', description: 'e.g. "SOC 2 Type II"' }),
         defineField({
           name: 'investigationChromeBreadcrumb',

@@ -28,6 +28,12 @@ const consentGtmHubspotStarlightHead = [
 // https://astro.build/config
 export default defineConfig({
   adapter: vercel(),
+  redirects: {
+    '/li-tla': {
+      status: 301,
+      destination: '/lp/linkedin',
+    },
+  },
   integrations: [
     sanity({
       projectId: 'b3uvbvvc',

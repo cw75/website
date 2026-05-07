@@ -97,6 +97,11 @@ const ctaBanner = await getGlobalCtaBanner();
           b: document.querySelector('[data-evidence-content="b"]'),
           c: document.querySelector('[data-evidence-content="c"]'),
         };
+        const hypothesisDetails = {
+          a: document.querySelector('[data-hypothesis-detail="a"]'),
+          b: document.querySelector('[data-hypothesis-detail="b"]'),
+          c: document.querySelector('[data-hypothesis-detail="c"]'),
+        };
         function setToolCallRows(key) {
           document.querySelectorAll('[data-tool-calls-row]').forEach(function (row) {
             const rk = row.getAttribute('data-tool-calls-row');
@@ -113,6 +118,8 @@ const ctaBanner = await getGlobalCtaBanner();
             if (el) el.hidden = k !== key;
             const ev = evidencePanels[k];
             if (ev) ev.hidden = k !== key;
+            const hyp = hypothesisDetails[k];
+            if (hyp) hyp.hidden = k !== key;
           });
           setToolCallRows(key);
           setAfterToolCallsLabel(key);

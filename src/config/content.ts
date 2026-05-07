@@ -103,7 +103,8 @@ export const homepage = {
     headline: "Stop reacting. Start preventing.",
     subheadline:
       "RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.",
-    secondaryLinkText: "See a sample investigation →",
+    primaryCtaLabel: "See an investigation",
+    primaryCtaHref: "/demo",
     metaBadge: "SOC 2 Type II",
     investigationChromeBreadcrumb: "INVESTIGATION-2847 / hypotheses",
     investigationChromeTimestamp: "14:23 PST",

@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro",
     "sanity:import-pricing": "node scripts/sanity/print-pricing-ndjson.mjs > scripts/sanity/.pricing-import.ndjson && sanity dataset import scripts/sanity/.pricing-import.ndjson --dataset production --replace && rm -f scripts/sanity/.pricing-import.ndjson"
   },
@@ -24,5 +25,9 @@
     "react-dom": "^19.2.5",
     "sanity": "^5.23.0",
     "styled-components": "^6.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
   }
 }

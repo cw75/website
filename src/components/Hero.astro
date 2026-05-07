@@ -1,5 +1,4 @@
 ---
-import { brand } from '@/config/brand';
 import HypothesisBlock from './primitives/HypothesisBlock.astro';
 import type { Hypothesis } from './primitives/HypothesisBlock.astro';
 
@@ -7,7 +6,8 @@ interface Props {
   eyebrow: string;
   headline: string;
   subheadline: string;
-  secondaryLinkText: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
   metaBadge: string;
   hypotheses: Hypothesis[];
   investigationChromeBreadcrumb: string;
@@ -21,7 +21,8 @@ const {
   eyebrow,
   headline,
   subheadline,
-  secondaryLinkText,
+  primaryCtaLabel,
+  primaryCtaHref,
   metaBadge,
   hypotheses,
   investigationChromeBreadcrumb,
@@ -44,14 +45,13 @@ const {
       <p class="hero-sub">{subheadline}</p>
 
       <div class="hero-actions">
-        <a href={brand.cta.primary.href} class="btn btn-primary btn-lg">
-          {brand.cta.primary.label}
+        <a href={primaryCtaHref} class="btn btn-primary btn-lg">
+          {primaryCtaLabel}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
                   stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="/demo" class="hero-text-link">{secondaryLinkText}</a>
       </div>
 
       <p class="hero-meta">{metaBadge}</p>
@@ -136,28 +136,11 @@ const {
     max-width: 46ch;
   }
 
-  /* ── Actions: primary button + text link ─────────────────────────── */
+  /* ── Actions: primary CTA ─────────────────────────────────────────── */
   .hero-actions {
     display: flex;
     align-items: center;
     gap: var(--sp-6);
-  }
-
-  .hero-text-link {
-    font-size: var(--text-sm);
-    line-height: var(--lh-sm);
-    color: var(--text-secondary);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border-default);
-    padding-bottom: 1px;
-    transition:
-      color var(--duration-fast) var(--ease-default),
-      border-color var(--duration-fast) var(--ease-default);
-  }
-
-  .hero-text-link:hover {
-    color: var(--text-primary);
-    border-color: var(--text-primary);
   }
 
   /* ── Metadata strip ─────────────────────────────────────────────── */
@@ -220,11 +203,6 @@ const {
 
     .hero-actions .btn {
       justify-content: center;
-    }
-
-    .hero-text-link {
-      align-self: center;
-      width: auto;
     }
   }
 

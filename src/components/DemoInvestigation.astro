@@ -14,7 +14,6 @@ const hypotheses = [
     id: 'A',
     name: 'Schema Drift',
     confidence: 'high' as const,
-    selected: true,
     description:
       'A deployment changed <code>JiraToolConfig</code> to forbid/rename fields, but existing Vault-stored Jira configs still include legacy keys (<code>jira_pat</code>, <code>api_version</code>, <code>fast_thread_token</code>), causing <code>extra_forbidden</code> and 500s on <code>GET /api/external-tools/{id}/config</code>.',
   },
@@ -252,71 +251,116 @@ vault_secret_path: secret/data/external-tools/65/jira
           <div class="demo-block">
             <p class="demo-block-label">Generate hypotheses</p>
             <p class="demo-hypothesis-hint">
-              Select a hypothesis to update the tool calls and report below.
+              Click a hypothesis to see how it was investigated.
             </p>
             <div
-              class="hypothesis-block"
+              class="demo-hypothesis-pills"
               role="radiogroup"
               aria-label="Choose which hypothesis to preview"
             >
               {hypotheses.map((h) => (
                 <button
                   type="button"
-                  class:list={['hypothesis-card', { 'is-selected': h.key === 'a' }]}
+                  class:list={['demo-hypothesis-pill', { 'is-selected': h.key === 'a' }]}
                   data-report={h.key}
                   role="radio"
                   aria-checked={h.key === 'a' ? 'true' : 'false'}
                 >
-                  <div class="card-header">
-                    <div class="card-meta">
-                      <span class="card-id">HYPOTHESIS {h.id}</span>
-                      <span class="card-name-row">
-                        <span class="card-name">{h.name}</span>
-                        {h.key === 'a' && (
-                          <svg
-                            class="validate-check"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M3 7l2.5 2.5L11 4"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
-                          </svg>
-                        )}
-                        {(h.key === 'b' || h.key === 'c') && (
-                          <svg
-                            class="dismiss-x"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M3.5 3.5l7 7M10.5 3.5l-7 7"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                              stroke-linecap="round"
-                            />
-                          </svg>
-                        )}
-                      </span>
-                    </div>
-                    <div class="card-signals">
-                      <span class:list={['confidence-chip', `chip-${h.confidence}`]}>
-                        {confidenceLabel[h.confidence]}
-                      </span>
-                    </div>
-                  </div>
-                  <p class="card-desc" set:html={h.description} />
+                  <span class="demo-hypothesis-pill-inner">
+                    <span>{h.id}: {h.name}</span>
+                    {h.key === 'a' && (
+                      <svg
+                        class="validate-check"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 7l2.5 2.5L11 4"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    {(h.key === 'b' || h.key === 'c') && (
+                      <svg
+                        class="dismiss-x"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3.5 3.5l7 7M10.5 3.5l-7 7"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    )}
+                  </span>
                 </button>
+              ))}
+            </div>
+            <div class="demo-hypothesis-detail-shell">
+              {hypotheses.map((h) => (
+                <div
+                  class="demo-hypothesis-detail"
+                  data-hypothesis-detail={h.key}
+                  hidden={h.key !== 'a'}
+                >
+                  <div class="demo-hypothesis-detail-header">
+                    <h3 class="demo-hypothesis-detail-title">
+                      <span class="demo-hypothesis-detail-title-text">
+                        Hypothesis {h.id}: {h.name}
+                      </span>
+                      {h.key === 'a' && (
+                        <svg
+                          class="validate-check"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 7l2.5 2.5L11 4"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      )}
+                      {(h.key === 'b' || h.key === 'c') && (
+                        <svg
+                          class="dismiss-x"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3.5 3.5l7 7M10.5 3.5l-7 7"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                      )}
+                    </h3>
+                    <span class:list={['confidence-chip', `chip-${h.confidence}`]}>
+                      {confidenceLabel[h.confidence]}
+                    </span>
+                  </div>
+                  <p class="demo-hypothesis-detail-desc" set:html={h.description} />
+                </div>
               ))}
             </div>
           </div>
@@ -329,9 +373,6 @@ vault_secret_path: secret/data/external-tools/65/jira
             <span class="demo-line-dot" aria-hidden="true"></span>
           </div>
           <div class="demo-block">
-            <p class="demo-hypothesis-context">
-              Hypothesis {hypotheses[0].id} — {hypotheses[0].name}
-            </p>
             <p class="demo-block-label demo-block-label--tool-call">
               <span class="demo-tool-call-prefix">Tool call:</span>{' '}
               <span class="demo-tool-call-name-inline">{toolCallsA[0].tool}</span>
@@ -357,9 +398,6 @@ vault_secret_path: secret/data/external-tools/65/jira
             <span class="demo-line-dot" aria-hidden="true"></span>
           </div>
           <div class="demo-block">
-            <p class="demo-hypothesis-context">
-              Hypothesis {hypotheses[1].id} — {hypotheses[1].name}
-            </p>
             <p class="demo-block-label demo-block-label--tool-call">
               <span class="demo-tool-call-prefix">Tool call:</span>{' '}
               <span class="demo-tool-call-name-inline">{toolCallsB[0].tool}</span>
@@ -410,9 +448,6 @@ vault_secret_path: secret/data/external-tools/65/jira
             <span class="demo-line-dot" aria-hidden="true"></span>
           </div>
           <div class="demo-block">
-            <p class="demo-hypothesis-context">
-              Hypothesis {hypotheses[2].id} — {hypotheses[2].name}
-            </p>
             <p class="demo-block-label demo-block-label--tool-call">
               <span class="demo-tool-call-prefix">Tool call:</span>{' '}
               <span class="demo-tool-call-name-inline">{toolCallsC[0].tool}</span>
@@ -764,16 +799,6 @@ vault_secret_path: secret/data/external-tools/65/jira
     max-width: 42rem;
   }
 
-  .demo-hypothesis-context {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--lh-sm);
-    color: var(--text-secondary);
-    margin-bottom: var(--sp-3);
-    padding-bottom: var(--sp-3);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
   .demo-block-label--tool-call {
     text-transform: none;
     letter-spacing: normal;
@@ -850,100 +875,137 @@ vault_secret_path: secret/data/external-tools/65/jira
     color: var(--text-primary);
   }
 
-  /* Hypothesis cards — aligned with HypothesisBlock.astro */
-  .hypothesis-block {
+  .demo-hypothesis-pills {
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
   }
 
-  .hypothesis-card {
-    padding: var(--sp-4) var(--sp-5);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+  .demo-hypothesis-pill {
+    appearance: none;
+    padding: var(--sp-2) var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
     background: var(--surface-raised);
-    text-align: left;
-    width: 100%;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
     cursor: pointer;
     transition:
       border-color var(--duration-fast) var(--ease-default),
-      background-color var(--duration-fast) var(--ease-default);
-    font: inherit;
-    color: inherit;
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
   }
 
-  .hypothesis-card:hover {
+  .demo-hypothesis-pill-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 0;
+  }
+
+  .demo-hypothesis-pill .validate-check,
+  .demo-hypothesis-pill .dismiss-x {
+    flex-shrink: 0;
+  }
+
+  .demo-hypothesis-pill:hover {
     border-color: var(--border-hover);
+    color: var(--text-primary);
   }
 
-  .hypothesis-card.is-selected:hover {
-    border-color: var(--brand-cta);
-    background: color-mix(in srgb, var(--brand-cta) 6%, var(--surface-raised));
-  }
-
-  .hypothesis-card:focus-visible {
+  .demo-hypothesis-pill:focus-visible {
     outline: 2px solid var(--brand-cta-ring);
     outline-offset: 2px;
   }
 
-  .hypothesis-card.is-selected {
+  .demo-hypothesis-pill.is-selected {
     border-color: var(--brand-cta);
-    background: color-mix(in srgb, var(--brand-cta) 4%, var(--surface-raised));
+    background: color-mix(in srgb, var(--brand-cta) 8%, var(--surface-raised));
+    color: var(--text-primary);
+    font-weight: 600;
   }
 
-  .card-header {
+  .demo-hypothesis-detail-shell {
+    position: relative;
+    min-height: 0;
+  }
+
+  .demo-hypothesis-detail[hidden] {
+    display: none;
+  }
+
+  .demo-hypothesis-detail {
+    padding: var(--sp-4) var(--sp-5);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .demo-hypothesis-detail-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--sp-4);
+    gap: var(--sp-3) var(--sp-4);
     flex-wrap: wrap;
     margin-bottom: var(--sp-3);
   }
 
-  .card-meta {
+  .demo-hypothesis-detail-title {
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-1);
-    min-width: 0;
-  }
-
-  .card-id {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--lh-xs);
-    color: var(--text-tertiary);
-    letter-spacing: 0.07em;
-  }
-
-  .card-name-row {
-    display: inline-flex;
     align-items: center;
-    gap: var(--sp-2);
     flex-wrap: wrap;
-  }
-
-  .card-name {
+    gap: var(--sp-2);
     font-size: var(--text-sm);
     font-weight: 600;
     line-height: var(--lh-sm);
     color: var(--text-primary);
+    margin: 0;
+    min-width: 0;
+    flex: 1 1 12rem;
+  }
+
+  .demo-hypothesis-detail-title-text {
+    min-width: 0;
+  }
+
+  .demo-hypothesis-detail-title .validate-check,
+  .demo-hypothesis-detail-title .dismiss-x {
+    flex-shrink: 0;
   }
 
   .validate-check {
     color: var(--signal-green-fg);
-    flex-shrink: 0;
   }
 
   .dismiss-x {
     color: var(--signal-red-fg);
+  }
+
+  .demo-hypothesis-detail-header .confidence-chip {
     flex-shrink: 0;
   }
 
-  .card-signals {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    flex-shrink: 0;
+  .demo-hypothesis-detail-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .demo-hypothesis-detail-desc :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-base);
+    padding: 0.1em var(--sp-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
   }
 
   .confidence-chip {
@@ -963,22 +1025,6 @@ vault_secret_path: secret/data/external-tools/65/jira
   .chip-medium {
     color: var(--signal-amber-fg);
     background: var(--signal-amber-bg);
-  }
-
-  .card-desc {
-    font-size: var(--text-sm);
-    line-height: 1.65;
-    color: var(--text-secondary);
-  }
-
-  .card-desc :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background: var(--surface-base);
-    padding: 0.1em var(--sp-1);
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    overflow-wrap: anywhere;
   }
 
   .demo-answer-meta {
@@ -1264,7 +1310,7 @@ vault_secret_path: secret/data/external-tools/65/jira
       padding: var(--sp-4) var(--sp-4);
     }
 
-    .hypothesis-card {
+    .demo-hypothesis-detail {
       padding: var(--sp-3) var(--sp-4);
     }
 
@@ -1273,7 +1319,7 @@ vault_secret_path: secret/data/external-tools/65/jira
       padding: 2px var(--sp-1);
     }
 
-    .card-desc {
+    .demo-hypothesis-detail-desc {
       font-size: var(--text-xs);
     }
 

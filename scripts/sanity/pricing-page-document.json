@@ -3,8 +3,8 @@
   "_type": "pricingPage",
   "title": "Pricing",
   "seo": {
-    "title": "Pricing — Herald",
-    "description": "Transparent, predictable pricing for Herald. No per-seat tax, no token surprises — priced on the work Herald does for your team."
+    "title": "Pricing — RunLLM",
+    "description": "Transparent, predictable pricing for RunLLM. No per-seat tax, no token surprises — priced on the work RunLLM does for your team."
   },
   "customersIntro": "Trusted by engineering teams at —",
   "hero": {
@@ -21,7 +21,7 @@
     },
     {
       "title": "Predictable.",
-      "body": "Pricing is fixed and tied to the scope of what Herald handles for you. Your bill doesn't double after a noisy incident week or a major deployment. Finance gets the same number every month.",
+      "body": "Pricing is fixed and tied to the scope of what RunLLM handles for you. Your bill doesn't double after a noisy incident week or a major deployment. Finance gets the same number every month.",
       "icon": "predictable"
     },
     {
@@ -31,12 +31,12 @@
     }
   ],
   "pricingModel": {
-    "paragraph": "Herald is priced on the volume of real work it does for you — not seats, not tokens, and not artificial tier gates. Add or remove grid rows in Sanity as your story evolves.",
+    "paragraph": "RunLLM is priced on the volume of real work it does for you — not seats, not tokens, and not artificial tier gates. Add or remove grid rows in Sanity as your story evolves.",
     "items": [
       {
         "icon": "flag",
         "title": "Seats or named users",
-        "description": "Every engineer who needs Herald uses it — we do not multiply your bill by headcount."
+        "description": "Every engineer who needs RunLLM uses it — we do not multiply your bill by headcount."
       },
       {
         "icon": "magnifier",
@@ -46,17 +46,17 @@
       {
         "icon": "cursor",
         "title": "Detections",
-        "description": "Issues Herald surfaces from your signals before they become customer-facing incidents."
+        "description": "Issues RunLLM surfaces from your signals before they become customer-facing incidents."
       },
       {
         "icon": "question",
         "title": "Investigations",
-        "description": "Structured analysis Herald runs against your live system to narrow root cause."
+        "description": "Structured analysis RunLLM runs against your live system to narrow root cause."
       },
       {
         "icon": "flag",
         "title": "Resolutions",
-        "description": "Work Herald drives to closure when your runbooks and policies say it should."
+        "description": "Work RunLLM drives to closure when your runbooks and policies say it should."
       }
     ]
   },
@@ -64,13 +64,13 @@
     {
       "number": "01",
       "title": "Intro & scoping",
-      "description": "A 30-minute call to understand your environment, integrations, and reliability goals. We map what Herald can cover and outline a pilot.",
+      "description": "A 30-minute call to understand your environment, integrations, and reliability goals. We map what RunLLM can cover and outline a pilot.",
       "timeline": "Week 1"
     },
     {
       "number": "02",
       "title": "Scoped pilot",
-      "description": "Herald runs in your environment against real signals. You see actual detections, investigations, and resolutions on your systems — not a sandbox.",
+      "description": "RunLLM runs in your environment against real signals. You see actual detections, investigations, and resolutions on your systems — not a sandbox.",
       "timeline": "Weeks 2–4"
     },
     {
@@ -83,7 +83,7 @@
   "faqs": [
     {
       "question": "Is there a free trial?",
-      "answer": "We don't run self-serve trials, but every engagement starts with a scoped pilot in your real environment. You see Herald work on your actual systems before you commit to anything."
+      "answer": "We don't run self-serve trials, but every engagement starts with a scoped pilot in your real environment. You see RunLLM work on your actual systems before you commit to anything."
     },
     {
       "question": "How quickly will we see value?",
@@ -95,7 +95,7 @@
     },
     {
       "question": "How does pricing scale as we grow?",
-      "answer": "Pricing scales with the volume of work Herald does — detections, investigations, resolutions. We right-size the contract with you as your environment grows, so there are no end-of-quarter surprises."
+      "answer": "Pricing scales with the volume of work RunLLM does — detections, investigations, resolutions. We right-size the contract with you as your environment grows, so there are no end-of-quarter surprises."
     }
   ]
 }
