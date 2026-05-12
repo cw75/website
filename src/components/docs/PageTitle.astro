@@ -115,10 +115,7 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
       <img src={integrationLogo.src} alt="" loading="eager" />
     </span>
   )}
-  <span>
-    {titleLabel}
-    {hasBetaSuffix && <span class="title-beta"> (beta)</span>}
-  </span>
+  <span>{title}</span>
 </h1>
 
 <style>
@@ -170,9 +167,5 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
     width: 1.35rem;
     height: 1.35rem;
     object-fit: contain;
-  }
-  .title-beta {
-    color: var(--sl-color-gray-4);
-    font-weight: 400;
   }
 </style>
