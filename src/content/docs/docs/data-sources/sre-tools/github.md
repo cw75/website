@@ -4,6 +4,8 @@ title: "GitHub"
 
 Connect your GitHub repositories to give RunLLM's SRE agent direct access to your code. The agent clones the repositories at setup and keeps them up to date during investigations, enabling it to read code, trace history, and correlate recent changes with incidents.
 
+GitHub is configured once from the unified `Add Integration` list. The same setup connects repository access for investigations and ingests issue and pull request context for your agent.
+
 **The agent can:**
 - Report current branch and repository status
 - Switch branches and pull latest changes
@@ -11,11 +13,13 @@ Connect your GitHub repositories to give RunLLM's SRE agent direct access to you
 
 | Parameter | Description |
 |-----------|-------------|
-| **Repository URLs** | One or more GitHub repository URLs (e.g., `https://github.com/owner/repo`). The agent will clone and maintain a local copy of each. |
+| **Data source name** | A label for this GitHub connection in RunLLM. |
+| **Repository URLs** | One or more GitHub repository URLs from the same organization (e.g., `https://github.com/owner/repo`). |
 
-**Optional parameters**
+After submitting the form, authorize the RunLLM GitHub App for the repositories you selected. A personal access token is not required for the unified GitHub setup.
 
-| Parameter | Description |
-|-----------|-------------|
-| **Access Token** | A GitHub personal access token (`ghp_xxxxxxxxx`). Required for private repositories. Create one under **Settings > Developer settings > Personal access tokens** with `repo` scope. |
-| **Rules / Instructions** | Free-form instructions that guide the agent on how to use this integration (e.g., `"Focus on the main branch of the payments-service repo"`). |
+::::note[Repository scope]
+
+Enter repository URLs, not organization URLs. If you need to connect repositories across multiple GitHub organizations, create one GitHub integration per organization.
+
+::::

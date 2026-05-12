@@ -187,6 +187,142 @@
   font-weight: 400 !important;
 }
 
+#starlight__sidebar .sidebar-content :is(
+  a[href*="/docs/data-sources/sre-tools/appdynamics"],
+  a[href*="/docs/data-sources/sre-tools/aws-cloudwatch"],
+  a[href*="/docs/data-sources/sre-tools/aws-s3"],
+  a[href*="/docs/data-sources/sre-tools/buildkite"],
+  a[href*="/docs/data-sources/sre-tools/chronosphere"],
+  a[href*="/docs/data-sources/sre-tools/circleci"],
+  a[href*="/docs/data-sources/knowledge/confluence"],
+  a[href*="/docs/data-sources/knowledge/cortex"],
+  a[href*="/docs/data-sources/sre-tools/datadog"],
+  a[href*="/docs/data-sources/knowledge/discord"],
+  a[href*="/docs/data-sources/knowledge/discourse"],
+  a[href*="/docs/data-sources/sre-tools/dynatrace"],
+  a[href*="/docs/data-sources/knowledge/file-uploads"],
+  a[href*="/docs/data-sources/knowledge/freshdesk"],
+  a[href*="/docs/data-sources/sre-tools/gcp-logging"],
+  a[href*="/docs/data-sources/sre-tools/github"],
+  a[href*="/docs/data-sources/knowledge/google-drive"],
+  a[href*="/docs/data-sources/sre-tools/grafana"],
+  a[href*="/docs/data-sources/knowledge/guru"],
+  a[href*="/docs/data-sources/sre-tools/honeycomb"],
+  a[href*="/docs/data-sources/sre-tools/incident-io"],
+  a[href*="/docs/data-sources/knowledge/intercom"],
+  a[href*="/docs/data-sources/sre-tools/jira"],
+  a[href*="/docs/data-sources/knowledge/linear"],
+  a[href*="/docs/data-sources/sre-tools/motherduck"],
+  a[href*="/docs/data-sources/sre-tools/new-relic"],
+  a[href*="/docs/data-sources/sre-tools/opsgenie"],
+  a[href*="/docs/data-sources/sre-tools/pagerduty"],
+  a[href*="/docs/data-sources/knowledge/plain"],
+  a[href*="/docs/data-sources/sre-tools/runllm-scout"],
+  a[href*="/docs/data-sources/knowledge/salesforce"],
+  a[href*="/docs/data-sources/sre-tools/sentry"],
+  a[href*="/docs/data-sources/knowledge/sharepoint"],
+  a[href*="/docs/data-sources/knowledge/slack"],
+  a[href*="/docs/data-sources/sre-tools/splunk"],
+  a[href*="/docs/data-sources/sre-tools/sql"],
+  a[href*="/docs/data-sources/knowledge/web-crawler"],
+  a[href*="/docs/data-sources/knowledge/youtube"],
+  a[href*="/docs/data-sources/knowledge/zendesk"]
+) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#starlight__sidebar .sidebar-content :is(
+  a[href*="/docs/data-sources/sre-tools/appdynamics"],
+  a[href*="/docs/data-sources/sre-tools/aws-cloudwatch"],
+  a[href*="/docs/data-sources/sre-tools/aws-s3"],
+  a[href*="/docs/data-sources/sre-tools/buildkite"],
+  a[href*="/docs/data-sources/sre-tools/chronosphere"],
+  a[href*="/docs/data-sources/sre-tools/circleci"],
+  a[href*="/docs/data-sources/knowledge/confluence"],
+  a[href*="/docs/data-sources/knowledge/cortex"],
+  a[href*="/docs/data-sources/sre-tools/datadog"],
+  a[href*="/docs/data-sources/knowledge/discord"],
+  a[href*="/docs/data-sources/knowledge/discourse"],
+  a[href*="/docs/data-sources/sre-tools/dynatrace"],
+  a[href*="/docs/data-sources/knowledge/file-uploads"],
+  a[href*="/docs/data-sources/knowledge/freshdesk"],
+  a[href*="/docs/data-sources/sre-tools/gcp-logging"],
+  a[href*="/docs/data-sources/sre-tools/github"],
+  a[href*="/docs/data-sources/knowledge/google-drive"],
+  a[href*="/docs/data-sources/sre-tools/grafana"],
+  a[href*="/docs/data-sources/knowledge/guru"],
+  a[href*="/docs/data-sources/sre-tools/honeycomb"],
+  a[href*="/docs/data-sources/sre-tools/incident-io"],
+  a[href*="/docs/data-sources/knowledge/intercom"],
+  a[href*="/docs/data-sources/sre-tools/jira"],
+  a[href*="/docs/data-sources/knowledge/linear"],
+  a[href*="/docs/data-sources/sre-tools/motherduck"],
+  a[href*="/docs/data-sources/sre-tools/new-relic"],
+  a[href*="/docs/data-sources/sre-tools/opsgenie"],
+  a[href*="/docs/data-sources/sre-tools/pagerduty"],
+  a[href*="/docs/data-sources/knowledge/plain"],
+  a[href*="/docs/data-sources/sre-tools/runllm-scout"],
+  a[href*="/docs/data-sources/knowledge/salesforce"],
+  a[href*="/docs/data-sources/sre-tools/sentry"],
+  a[href*="/docs/data-sources/knowledge/sharepoint"],
+  a[href*="/docs/data-sources/knowledge/slack"],
+  a[href*="/docs/data-sources/sre-tools/splunk"],
+  a[href*="/docs/data-sources/sre-tools/sql"],
+  a[href*="/docs/data-sources/knowledge/web-crawler"],
+  a[href*="/docs/data-sources/knowledge/youtube"],
+  a[href*="/docs/data-sources/knowledge/zendesk"]
+)::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/appdynamics"]::before { background-image: url('/img/appdynamics-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/aws-cloudwatch"]::before { background-image: url('/img/aws-cloudwatch-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/aws-s3"]::before { background-image: url('/img/aws-s3.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/buildkite"]::before { background-image: url('/img/buildkite-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/chronosphere"]::before { background-image: url('/img/chronosphere-logo.jpg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/circleci"]::before { background-image: url('/logos/stack/circleci.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/confluence"]::before { background-image: url('/img/confluence-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/cortex"]::before { background-image: url('/img/cortex-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/datadog"]::before { background-image: url('/img/datadog-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/discord"]::before { background-image: url('/img/discord-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/discourse"]::before { background-image: url('/img/discourse-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/dynatrace"]::before { background-image: url('/img/dynatrace-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/file-uploads"]::before { background-image: url('/img/file-upload-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/freshdesk"]::before { background-image: url('/img/freshdesk-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/gcp-logging"]::before { background-image: url('/img/googlecloud-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/github"]::before { background-image: url('/img/github-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/google-drive"]::before { background-image: url('/img/googledrive-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/grafana"]::before { background-image: url('/img/grafanalogo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/guru"]::before { background-image: url('/img/guru-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/honeycomb"]::before { background-image: url('/img/honeycomb-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/incident-io"]::before { background-image: url('/img/incident-io-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/intercom"]::before { background-image: url('/img/intercom-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/jira"]::before { background-image: url('/img/jira-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/linear"]::before { background-image: url('/img/linear-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/motherduck"]::before { background-image: url('/img/motherduck-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/new-relic"]::before { background-image: url('/img/newrelic-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/opsgenie"]::before { background-image: url('/img/opsgenie-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/pagerduty"]::before { background-image: url('/img/pagerduty-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/plain"]::before { background-image: url('/img/plain-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/runllm-scout"]::before { background-image: url('/img/runllm-blue.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/salesforce"]::before { background-image: url('/img/salesforce-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/sentry"]::before { background-image: url('/img/sentry-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/sharepoint"]::before { background-image: url('/img/sharepoint-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/slack"]::before { background-image: url('/img/slack-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/splunk"]::before { background-image: url('/img/splunk-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/sql"]::before { background-image: url('/img/sql-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/web-crawler"]::before { background-image: url('/img/web-crawler-logo.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/youtube"]::before { background-image: url('/img/youtube-logo.svg'); }
+#starlight__sidebar a[href*="/docs/data-sources/knowledge/zendesk"]::before { background-image: url('/img/zendesk-logo.svg'); }
+
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    Right-rail "On this page" — match sidebar (sans, no all-caps label).

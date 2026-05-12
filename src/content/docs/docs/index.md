@@ -22,8 +22,8 @@ RunLLM works both sides of the incident lifecycle: proactively detecting issues 
 ## Use Cases
 
 - **Alert Triage**: Automatically correlates and prioritizes incoming alerts, cutting through noise to surface the incidents that matter. RunLLM investigates root causes in parallel so your on-call team can jump straight to resolution.
-- **Predictive Log Analytics**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
-- **Technical Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
+- **Predictive Incident Detection**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
+- **Developer Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
 
 ## Why RunLLM
 

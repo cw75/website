@@ -1,89 +1,57 @@
 ---
-title: "Data Sources"
+title: "Integrations"
 ---
 
-RunLLM can learn from a wide variety of data sources, including your documentation, customer conversations, and codebases. Each data connector is backed by a custom-built data pipeline that reads, classifies, and annotates the information as its ingested into your assistant's knowledge base.
+Integrations connect RunLLM to the systems your team already uses: documentation, customer conversations, code, incident tooling, observability platforms, CI systems, and databases. They give your agent the context and read-oriented access it needs to answer questions, investigate issues, and understand how your environment behaves in practice.
 
-Configuring data sources is easy. Navigate to the config tab of your assistant page, click `Add New` next to Data, and select the data source you would like to add. Fill out the form on the next page, give RunLLM any necessary permissions, and you're done!
+Use the integration-specific pages in this section for setup details, required credentials, and configuration notes.
 
-Once you add a data source, you can track its ingestion progress from the RunLLM dashboard. When you register the source, you should see a new entry under the data table on the config tab. Clicking on the entry will show you how much data RunLLM's ingested and what work is left.
+## How integrations work
 
-RunLLM supports the following integrations:
+RunLLM uses integrations in two main ways:
 
-<details open>
-<summary><strong>Knowledge</strong></summary>
+1. **Knowledge sources** ingest content such as docs, tickets, Slack threads, repository information, and uploaded files. This helps the agent answer questions with the same context your team would normally search for manually.
+2. **SRE tools** provide live, read-oriented access to operational systems such as logs, metrics, traces, incidents, builds, and databases. This helps the agent investigate current issues without requiring you to copy and paste evidence from each tool.
 
-* [Confluence documents](./knowledge/confluence)
-* [Cortex](./knowledge/cortex)
-* [Discord channels](./knowledge/discord)
-* [Discourse forums](./knowledge/discourse)
-* [File uploads](./knowledge/file-uploads)
-* [Freshdesk](./knowledge/freshdesk)
-* [GitHub Issues, Discussions, and PRs](./knowledge/github-issues)
-* [GitHub Repos](./knowledge/github-repos)
-* [Google Drive](./knowledge/google-drive)
-* [Guru cards](./knowledge/guru)
-* [Intercom tickets](./knowledge/intercom)
-* [Jira tickets](./knowledge/jira)
-* [Linear](./knowledge/linear)
-* [Notion documents](./knowledge/notion)
-* [Plain](./knowledge/plain)
-* [Salesforce](./knowledge/salesforce)
-* [Sharepoint documents](./knowledge/sharepoint)
-* [Slack channels](./knowledge/slack)
-* [Web crawler](./knowledge/web-crawler)
-* [YouTube videos](./knowledge/youtube)
-* [Zendesk tickets](./knowledge/zendesk)
+Some integrations do both. For example, an integration may add background knowledge while also giving the agent a tool it can query during an investigation.
 
-</details>
+## Add an integration
 
-<details open>
-<summary><strong>SRE Tools</strong></summary>
+To add an integration:
 
-* [AppDynamics](./sre-tools/appdynamics)
-* [AWS CloudWatch](./sre-tools/aws-cloudwatch)
-* [AWS S3](./sre-tools/aws-s3)
-* [Buildkite](./sre-tools/buildkite)
-* [Chronosphere](./sre-tools/chronosphere)
-* [CircleCI](./sre-tools/circleci)
-* [Datadog](./sre-tools/datadog)
-* [Dynatrace](./sre-tools/dynatrace)
-* [GCP Logging](./sre-tools/gcp-logging)
-* [GitHub](./sre-tools/github)
-* [Grafana](./sre-tools/grafana)
-* [Honeycomb](./sre-tools/honeycomb)
-* [incident.io](./sre-tools/incident-io)
-* [JIRA](./sre-tools/jira)
-* [MotherDuck](./sre-tools/motherduck)
-* [New Relic](./sre-tools/new-relic)
-* [Notion](./sre-tools/notion)
-* [Opsgenie](./sre-tools/opsgenie)
-* [PagerDuty](./sre-tools/pagerduty)
-* [RunLLM Scout](./sre-tools/runllm-scout)
-* [Sentry](./sre-tools/sentry)
-* [Splunk](./sre-tools/splunk)
-* [SQL Database](./sre-tools/sql)
+1. Open your agent in the RunLLM dashboard.
+2. Go to `Data`.
+3. Click `Add data source`.
+4. Choose the integration you want to connect.
+5. Provide the required credentials, scopes, and connection details.
+6. Authorize RunLLM when prompted.
 
-</details>
+After you save the integration, it appears in the `Data` table. Open an integration from that table to check its status, view ingestion progress when applicable, and run available actions.
 
-:::note[We're always adding new data sources]
+::::tip[Start with your incident workflow]
 
-If you find that something you'd like to see is missing, please don't hesitate to [reach out](mailto:vikram@runllm.com). Here are some of the data sources we're currently working on adding:
+If you are setting up RunLLM for the first time, start with the systems your on-call engineers check most often: observability data, incident history, runbooks, code, deployment context, and team conversations. This gives the agent enough context to connect symptoms, recent changes, and past fixes during an investigation.
 
-* Salesforce tickets
-* Slab documents
+::::
 
-:::
+## Configuration basics
 
-## Data Source Configuration
+Most integrations ask for a small set of values:
 
-There are a handful of parameters that are shared across every data source:
-1. **Name**: Every data source requires a name. This should hopefully be self-explanatory.
-2. **Update schedule**: By default, every data source will be ingested monthly. You can set up update schedule under the advanced configuration for each data source. A daily update schedule will update every midnight, a weekly schedule on Sunday at midnight, and a monthly schedule on the 1st at midnight. If you would like to specify a Cron string, you can use a `Custom` schedule.
-3. **Data source group**: *By default, this should be left blank.* This field can be used if there are priorities amongst different categories of data (e.g., prioritize documentation over Slack messages). **Please [contact our team](mailto:vikram@runllm.com) if you'd like to set this up.**
+1. **Name**: A label for the connection in RunLLM.
+2. **Credentials**: API keys, tokens, service account keys, OAuth authorization, or cloud account details, depending on the service.
+3. **Scope**: The repositories, projects, sites, channels, workspaces, databases, clusters, or URLs RunLLM should access.
+4. **Instructions**: Optional guidance that tells the agent how to use the integration, such as which environments to prioritize or which indexes to avoid.
+5. **Update schedule**: For integrations that ingest data, RunLLM uses a default schedule. You can adjust the schedule from advanced configuration where available.
 
-:::tip[Updating data on demand]
+Use the narrowest practical scope and read-only credentials whenever possible. RunLLM only needs access to the data required for your support, engineering, and incident response workflows.
 
-Sometimes, data needs to be updated between scheduled ingestion jobs. To update your data source, go to the RunLLM dashboard, click on the data source you'd like to update, and click the `Run Now` button. Within a few minutes, your data source should be updated!
+::::tip[Update data on demand]
 
-:::
+Sometimes data needs to be refreshed between scheduled ingestion jobs. To update an integration manually, open it from the `Data` table and click `Run now`.
+
+::::
+
+## Missing an integration?
+
+RunLLM is always adding new integrations. If there is a system you want to connect that is not listed in this section, please [reach out](mailto:vikram@runllm.com).

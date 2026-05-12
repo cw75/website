@@ -10,13 +10,63 @@ const PAGE_TITLE_ID = '_top';
 const route = Astro.locals.starlightRoute;
 const title = route.entry.data.title;
 const pathname = Astro.url.pathname.replace(/\/$/, ''); // strip trailing /
+const leafSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
+
+const integrationLogos: Record<string, { src: string; alt: string }> = {
+  'appdynamics': { src: '/img/appdynamics-logo.png', alt: 'AppDynamics logo' },
+  'aws-cloudwatch': { src: '/img/aws-cloudwatch-logo.svg', alt: 'AWS CloudWatch logo' },
+  'aws-s3': { src: '/img/aws-s3.png', alt: 'AWS S3 logo' },
+  'buildkite': { src: '/img/buildkite-logo.svg', alt: 'Buildkite logo' },
+  'chronosphere': { src: '/img/chronosphere-logo.jpg', alt: 'Chronosphere logo' },
+  'circleci': { src: '/logos/stack/circleci.svg', alt: 'CircleCI logo' },
+  'confluence': { src: '/img/confluence-logo.svg', alt: 'Confluence logo' },
+  'cortex': { src: '/img/cortex-logo.svg', alt: 'Cortex logo' },
+  'datadog': { src: '/img/datadog-logo.png', alt: 'Datadog logo' },
+  'discord': { src: '/img/discord-logo.svg', alt: 'Discord logo' },
+  'discourse': { src: '/img/discourse-logo.svg', alt: 'Discourse logo' },
+  'dynatrace': { src: '/img/dynatrace-logo.svg', alt: 'Dynatrace logo' },
+  'file-uploads': { src: '/img/file-upload-logo.png', alt: 'File uploads logo' },
+  'freshdesk': { src: '/img/freshdesk-logo.svg', alt: 'Freshdesk logo' },
+  'gcp-logging': { src: '/img/googlecloud-logo.svg', alt: 'Google Cloud logo' },
+  'github': { src: '/img/github-logo.svg', alt: 'GitHub logo' },
+  'github-issues': { src: '/img/github-logo.svg', alt: 'GitHub logo' },
+  'github-repos': { src: '/img/github-logo.svg', alt: 'GitHub logo' },
+  'google-drive': { src: '/img/googledrive-logo.svg', alt: 'Google Drive logo' },
+  'grafana': { src: '/img/grafanalogo.svg', alt: 'Grafana logo' },
+  'guru': { src: '/img/guru-logo.svg', alt: 'Guru logo' },
+  'honeycomb': { src: '/img/honeycomb-logo.png', alt: 'Honeycomb logo' },
+  'incident-io': { src: '/img/incident-io-logo.png', alt: 'incident.io logo' },
+  'intercom': { src: '/img/intercom-logo.svg', alt: 'Intercom logo' },
+  'jira': { src: '/img/jira-logo.svg', alt: 'Jira logo' },
+  'linear': { src: '/img/linear-logo.svg', alt: 'Linear logo' },
+  'motherduck': { src: '/img/motherduck-logo.png', alt: 'MotherDuck logo' },
+  'new-relic': { src: '/img/newrelic-logo.svg', alt: 'New Relic logo' },
+  'notion': { src: '/img/notion-logo.svg', alt: 'Notion logo' },
+  'notion-sre': { src: '/img/notion-logo.svg', alt: 'Notion logo' },
+  'opsgenie': { src: '/img/opsgenie-logo.svg', alt: 'Opsgenie logo' },
+  'pagerduty': { src: '/img/pagerduty-logo.svg', alt: 'PagerDuty logo' },
+  'plain': { src: '/img/plain-logo.svg', alt: 'Plain logo' },
+  'runllm-scout': { src: '/img/runllm-blue.png', alt: 'RunLLM Scout logo' },
+  'salesforce': { src: '/img/salesforce-logo.svg', alt: 'Salesforce logo' },
+  'sentry': { src: '/img/sentry-logo.svg', alt: 'Sentry logo' },
+  'sharepoint': { src: '/img/sharepoint-logo.svg', alt: 'SharePoint logo' },
+  'slack': { src: '/img/slack-logo.svg', alt: 'Slack logo' },
+  'splunk': { src: '/img/splunk-logo.png', alt: 'Splunk logo' },
+  'sql': { src: '/img/sql-logo.png', alt: 'SQL database logo' },
+  'web-crawler': { src: '/img/web-crawler-logo.png', alt: 'Web crawler logo' },
+  'youtube': { src: '/img/youtube-logo.svg', alt: 'YouTube logo' },
+  'zendesk': { src: '/img/zendesk-logo.svg', alt: 'Zendesk logo' },
+};
+const integrationLogo = pathname.includes('/docs/data-sources/')
+  ? integrationLogos[leafSegment]
+  : undefined;
 
 // Section labels for intermediate URL segments. Only segments listed
 // here with an `href` get rendered as a link; bare labels (no href)
 // are non-clickable group headers (those URLs don't have index pages).
 const sections: Record<string, { label: string; href?: string }> = {
   '': { label: 'Docs', href: '/docs/' },
-  'data-sources': { label: 'Data Sources', href: '/docs/data-sources/' },
+  'data-sources': { label: 'Integrations', href: '/docs/data-sources/' },
   'knowledge': { label: 'Knowledge' },
   'sre-tools': { label: 'SRE Tools' },
   'deployments': { label: 'Deploy Your Agent' },
@@ -56,7 +106,14 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
   </nav>
 )}
 
-<h1 id={PAGE_TITLE_ID}>{title}</h1>
+<h1 id={PAGE_TITLE_ID} class:list={[integrationLogo && 'with-logo']}>
+  {integrationLogo && (
+    <span class="integration-logo" aria-hidden="true">
+      <img src={integrationLogo.src} alt="" loading="eager" />
+    </span>
+  )}
+  <span>{title}</span>
+</h1>
 
 <style>
   .docs-breadcrumb {
@@ -82,11 +139,30 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
   }
 
   h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 0.5rem;
     font-size: var(--sl-text-h1);
     line-height: var(--sl-line-height-headings);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--sl-color-white);
+  }
+  .integration-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border: 1px solid var(--sl-color-gray-6);
+    border-radius: 0.75rem;
+    background: var(--sl-color-black);
+  }
+  .integration-logo img {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
   }
 </style>
