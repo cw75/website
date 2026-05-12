@@ -1,5 +1,5 @@
 ---
-title: "CLI"
+title: "CLI (beta)"
 ---
 
 The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once installed, run `runllm` from a repository and start asking questions about your code, services, and local environment.
