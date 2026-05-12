@@ -9,9 +9,6 @@ const PAGE_TITLE_ID = '_top';
 
 const route = Astro.locals.starlightRoute;
 const title = route.entry.data.title;
-const betaSuffix = ' (beta)';
-const hasBetaSuffix = title.endsWith(betaSuffix);
-const titleLabel = hasBetaSuffix ? title.slice(0, -betaSuffix.length) : title;
 const pathname = Astro.url.pathname.replace(/\/$/, ''); // strip trailing /
 const leafSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
 

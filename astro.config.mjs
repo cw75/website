@@ -122,7 +122,7 @@ export default defineConfig({
             { label: 'Microsoft Teams', link: '/docs/deployments/teams' },
           ],
         },
-        { label: 'CLI', link: '/docs/deployments/cli' },
+        { label: 'CLI', link: '/docs/cli' },
         { label: 'Release Notes', link: '/docs/release-notes' },
       ],
     }),
