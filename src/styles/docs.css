@@ -135,23 +135,23 @@
 
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Inline links — soft underline, brand blue on hover.
-   Brand blue dominating every link is the anti-pattern STYLE.md
-   warns about; this gives links emphasis without flooding the page.
+   Inline links — accent color at rest so they read clearly as links;
+   hover deepens underline for extra affordance.
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 .sl-markdown-content a:not(:where(.not-content *)) {
-  color: var(--sl-color-text);
+  color: var(--sl-color-accent);
   text-decoration: underline;
-  text-decoration-color: var(--sl-color-gray-5);
+  text-decoration-color: color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1),
               text-decoration-color 120ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .sl-markdown-content a:not(:where(.not-content *)):hover {
-  color: var(--sl-color-accent);
-  text-decoration-color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
+  text-decoration-color: var(--sl-color-accent-high);
+  text-decoration-thickness: 2px;
 }
 
 

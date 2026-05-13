@@ -6,35 +6,13 @@ The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once i
 
 ## Install the CLI
 
-### Install pipx (if needed)
-
-[pipx](https://pipx.pypa.io/) installs Python CLI apps in isolated environments. If you already have `pipx` on your `PATH`, skip to the next step.
-
-**Python 3.8+** (works on macOS, Linux, and Windows):
-
-```bash
-python3 -m pip install --user pipx
-python3 -m pipx ensurepath
-```
-
-Then open a new terminal (or run `hash -r` in bash or zsh) so your shell picks up the updated `PATH`.
-
-**Homebrew** (macOS or Linux):
-
-```bash
-brew install pipx
-pipx ensurepath
-```
-
-### Install RunLLM
-
-Install the `runllm` command:
+Install the `runllm` command with [pipx](https://pipx.pypa.io/). If you do not have pipx yet, follow [Install pipx](#install-pipx) at the bottom of this page first.
 
 ```bash
 pipx install runllm
 ```
 
-If you do not use `pipx`, install it with your Python package manager of choice. The only requirement is that the `runllm` command is available on your `PATH`.
+If you do not use `pipx`, install `runllm` with your Python package manager of choice, or follow [Install pipx](#install-pipx) to use pipx instead. The only requirement is that the `runllm` command is available on your `PATH`.
 
 ## Start a Session
 
@@ -98,6 +76,26 @@ runllm tools configure-kubectl
 runllm tools configure-gcp-observability
 runllm tools configure-grafana
 runllm tools list
+```
+
+## Install pipx
+
+[pipx](https://pipx.pypa.io/) installs Python CLI apps in isolated environments.
+
+**Python 3.8+** (works on macOS, Linux, and Windows):
+
+```bash
+python3 -m pip install --user pipx
+python3 -m pipx ensurepath
+```
+
+Then open a new terminal (or run `hash -r` in bash or zsh) so your shell picks up the updated `PATH`.
+
+**Homebrew** (macOS or Linux):
+
+```bash
+brew install pipx
+pipx ensurepath
 ```
 
 If you run into any issues, please reach out to us at support@runllm.com.
