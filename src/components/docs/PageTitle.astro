@@ -9,6 +9,9 @@ const PAGE_TITLE_ID = '_top';
 
 const route = Astro.locals.starlightRoute;
 const title = route.entry.data.title;
+const betaSuffix = ' (beta)';
+const hasBetaSuffix = title.endsWith(betaSuffix);
+const titleLabel = hasBetaSuffix ? title.slice(0, -betaSuffix.length) : title;
 const pathname = Astro.url.pathname.replace(/\/$/, ''); // strip trailing /
 const leafSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
 
@@ -112,7 +115,10 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
       <img src={integrationLogo.src} alt="" loading="eager" />
     </span>
   )}
-  <span>{title}</span>
+  <span>
+    {titleLabel}
+    {hasBetaSuffix && <span class="title-beta"> (beta)</span>}
+  </span>
 </h1>
 
 <style>
@@ -164,5 +170,9 @@ const showCrumbs = crumbs.length > 0 && pathname !== '/docs';
     width: 1.35rem;
     height: 1.35rem;
     object-fit: contain;
+  }
+  .title-beta {
+    color: var(--sl-color-gray-4);
+    font-weight: 400;
   }
 </style>

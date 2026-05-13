@@ -1,5 +1,5 @@
 ---
-title: "CLI"
+title: "CLI (beta)"
 ---
 
 The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once installed, run `runllm` from a repository and start asking questions about your code, services, and local environment.
@@ -37,6 +37,27 @@ The first time you run the CLI, RunLLM walks you through a short setup flow. It 
 During setup, RunLLM inspects what is available on your machine and does its best to connect to useful local tools. For example, if it sees Kubernetes, Google Cloud, Grafana, Prometheus, or similar infrastructure signals in your repo or environment, it can offer to connect to the matching local tools.
 
 These connections use your existing local credentials and configuration. RunLLM does not ask you to manually recreate everything you already have set up on your laptop.
+
+## Supported Tools
+
+Supported today:
+
+- Google Cloud
+- Grafana
+- GitHub
+- Kubernetes
+
+Coming soon:
+
+- AWS
+- ClickHouse
+- Datadog
+- GitHub CLI
+- MotherDuck
+
+:::note[Need another connection?]
+If there are other tools you want RunLLM to connect to, please reach out to kaveh@runllm.com and let us know.
+:::
 
 ## Ask One Question
 
