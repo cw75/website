@@ -6,6 +6,28 @@ The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once i
 
 ## Install the CLI
 
+### Install pipx (if needed)
+
+[pipx](https://pipx.pypa.io/) installs Python CLI apps in isolated environments. If you already have `pipx` on your `PATH`, skip to the next step.
+
+**Python 3.8+** (works on macOS, Linux, and Windows):
+
+```bash
+python3 -m pip install --user pipx
+python3 -m pipx ensurepath
+```
+
+Then open a new terminal (or run `hash -r` in bash or zsh) so your shell picks up the updated `PATH`.
+
+**Homebrew** (macOS or Linux):
+
+```bash
+brew install pipx
+pipx ensurepath
+```
+
+### Install RunLLM
+
 Install the `runllm` command:
 
 ```bash
