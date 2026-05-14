@@ -32,7 +32,7 @@ To exit the session, type `/exit`.
 
 ## First-Time Setup
 
-The first time you run `runllm` after installing the CLI, RunLLM walks you through a short setup flow. The terminal will show an authentication link, where you can sign in and generate your unique API key. Paste that key back into the CLI when prompted. By using a RunLLM API key, you agree to the [RunLLM Terms of Service](https://www.runllm.com/legal/terms).
+The first time you run `runllm` after installing the CLI, RunLLM walks you through a short setup flow. The terminal will show an authentication link, where you can sign in and generate your unique API key. Paste that key back into the CLI when prompted.
 
 During setup, RunLLM inspects what is available on your machine and does its best to connect to useful local tools. For example, if it sees Kubernetes, Google Cloud, Grafana, Prometheus, or similar infrastructure signals in your repo or environment, it can offer to connect to the matching local tools.
 
