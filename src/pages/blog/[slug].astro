@@ -108,9 +108,10 @@ const allAuthors = [
 
 const metaTitle = post.seo?.metaTitle || post.title;
 const metaDescription = post.seo?.metaDescription || post.excerpt || '';
+const canonical = post.canonicalUrl || Astro.url.href;
 ---
 
-<Layout seo={{ title: metaTitle, titleMode: 'runllm-blog', description: metaDescription }}>
+<Layout seo={{ title: metaTitle, titleMode: 'runllm-blog', description: metaDescription, canonical }}>
   <Nav />
   <main>
     <article>

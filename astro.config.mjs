@@ -27,6 +27,7 @@ const consentGtmHubspotStarlightHead = [
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://runllm.com',
   adapter: vercel(),
   redirects: {
     '/li-tla': {

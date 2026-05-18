@@ -20,7 +20,7 @@ const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Layout seo={{ title: doc.data.title, description: doc.data.description }}>
+<Layout seo={{ title: doc.data.title, description: doc.data.description, canonical: Astro.url.href }}>
   <Nav />
 
   <main class="legal-page">
