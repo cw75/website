@@ -2,37 +2,42 @@
 title: "CLI (beta)"
 ---
 
-The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once installed, run `runllm` from a repository and start asking questions about your code, services, and local environment.
+The RunLLM CLI lets developers use RunLLM directly from a local terminal. Once installed, run `herald` from a repository and start asking questions about your code, services, and local environment.
 
 ## Install the CLI
 
-Install the `runllm` command with [pipx](https://pipx.pypa.io/). If you do not have pipx yet, follow [Install pipx](#install-pipx) at the bottom of this page first.
+To try it out, first install `uv`:
 
 ```bash
-pipx install runllm
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-If you do not use `pipx`, install `runllm` with your Python package manager of choice, or follow [Install pipx](#install-pipx) to use pipx instead. The only requirement is that the `runllm` command is available on your `PATH`.
+Then install the npm package and start the CLI:
+
+```bash
+npm install -g @herald-ai/herald
+herald
+```
 
 ## Start a Session
 
 From the repository you want RunLLM to use, run:
 
 ```bash
-runllm
+herald
 ```
 
 This opens an interactive session where you can ask questions and continue with follow-ups.
 
 ```bash
-RunLLM> why are pods in the checkout namespace restarting?
+> why are pods in the checkout namespace restarting?
 ```
 
 To exit the session, type `/exit`.
 
 ## First-Time Setup
 
-The first time you run `runllm` after installing the CLI, RunLLM walks you through a short setup flow. The terminal will show an authentication link, where you can sign in and generate your unique API key. Paste that key back into the CLI when prompted.
+The first time you run `herald` after installing the CLI, RunLLM walks you through a short setup flow. The terminal will show an authentication link, where you can sign in and generate your unique API key. Paste that key back into the CLI when prompted.
 
 During setup, RunLLM inspects what is available on your machine and does its best to connect to useful local tools. For example, if it sees Kubernetes, Google Cloud, Grafana, Prometheus, or similar infrastructure signals in your repo or environment, it can offer to connect to the matching local tools.
 
@@ -54,48 +59,31 @@ Coming soon:
 - Datadog
 - GitHub CLI
 - MotherDuck
+- Bring your own LLM key
 
 :::note[Need another connection?]
 If there are other tools you want RunLLM to connect to, please reach out to kaveh@runllm.com and let us know.
 :::
 
-## Ask One Question
+Available slash commands:
 
-For a single question without staying in an interactive session, use `runllm ask`:
+- `/help` shows keyboard shortcuts and available commands.
+- `/history` shows questions asked in the current session.
+- `/calls` lets you browse tool calls and their full output.
+- `/tools` shows configured tool status.
+- `/share` exports the session to a Markdown file.
+- `/config` lets you edit your API key, repo path, and tools.
+- `/clear` clears the conversation.
+- `/exit` exits Herald.
 
-```bash
-runllm ask "what changed before this error started?"
-```
+## Security FAQ
 
-## Update Local Connections
+**Does RunLLM need my credentials?**
 
-You can update local connections later:
+The CLI can use local files and tools that are already configured on your machine, such as your kubeconfig, `kubectl`, and `gcloud`. You do not need to give RunLLM API keys, cloud credentials, tokens, or service account keys.
 
-```bash
-runllm tools configure-kubectl
-runllm tools configure-gcp-observability
-runllm tools configure-grafana
-runllm tools list
-```
+**Does RunLLM run locally?**
 
-## Install pipx
-
-[pipx](https://pipx.pypa.io/) installs Python CLI apps in isolated environments.
-
-**Python 3.8+** (works on macOS, Linux, and Windows):
-
-```bash
-python3 -m pip install --user pipx
-python3 -m pipx ensurepath
-```
-
-Then open a new terminal (or run `hash -r` in bash or zsh) so your shell picks up the updated `PATH`.
-
-**Homebrew** (macOS or Linux):
-
-```bash
-brew install pipx
-pipx ensurepath
-```
+The CLI runs on your local machine and uses your local repository, shell environment, and configured developer tools to gather context. Your existing credentials stay managed by those local tools.
 
 If you run into any issues, please reach out to us at support@runllm.com.
