@@ -80,7 +80,7 @@ Available slash commands:
 
 **Does RunLLM need my credentials?**
 
-The CLI can use local files and tools that are already configured on your machine, such as your kubeconfig, `kubectl`, and `gcloud`. You do not need to give RunLLM API keys, cloud credentials, tokens, or service account keys.
+The CLI can use local files and tools that are already configured on your machine, such as your kubeconfig, `kubectl`, and `gcloud`. You do not need to give RunLLM API keys, cloud credentials, tokens, or service account keys, and those credentials do not leave your local machine.
 
 **Does RunLLM run locally?**
 
