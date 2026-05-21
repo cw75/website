@@ -45,20 +45,23 @@ These connections use your existing local credentials and configuration. RunLLM 
 
 ## Supported Tools
 
-Supported today:
+The CLI can connect to the following local tools during setup or from `/config`.
 
-- Google Cloud
+**Supported today**
+
+- Local `git` repositories
+- Kubernetes `kubectl`/`kubeconfig`
+- Google Cloud `gcloud`
 - Grafana
-- GitHub
-- Kubernetes
+- ClickHouse
 
-Coming soon:
+
+**Coming soon**
 
 - AWS
-- ClickHouse
+- MotherDuck
 - Datadog
 - GitHub CLI
-- MotherDuck
 - Bring your own LLM key
 
 :::note[Need another connection?]
