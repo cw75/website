@@ -52,17 +52,20 @@ The CLI can connect to the following local tools during setup or from `/config`.
 - Local `git` repositories
 - Kubernetes `kubectl`/`kubeconfig`
 - Google Cloud `gcloud`
+- AWS CLI
 - Grafana
 - ClickHouse
-
+- MotherDuck
+- Datadog
 
 **Coming soon**
 
-- AWS
-- MotherDuck
-- Datadog
 - GitHub CLI
-- Bring your own LLM key
+- Azure CLI
+- Splunk
+- Elastic
+- NewRelic
+- Honeycomb
 
 :::note[Need another connection?]
 If there are other tools you want RunLLM to connect to, please reach out to kaveh@runllm.com and let us know.
@@ -84,6 +87,10 @@ Available slash commands:
 **Does RunLLM need my credentials?**
 
 The CLI can use local files and tools that are already configured on your machine, such as your kubeconfig, `kubectl`, and `gcloud`. You do not need to give RunLLM API keys, cloud credentials, tokens, or service account keys, and those credentials do not leave your local machine.
+
+**Can I bring my own LLM key?**
+
+Bring your own LLM key support is coming soon. It will be handled as a model configuration option, separate from local tool connections like `kubectl`, `gcloud`, and `git`.
 
 **Does RunLLM run locally?**
 
