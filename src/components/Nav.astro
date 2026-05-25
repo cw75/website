@@ -23,7 +23,7 @@ const headerNav = brand.nav;
       </ul>
     </nav>
 
-    <a href={brand.cta.primary.href} class="btn btn-primary nav-cta">
+    <a href={brand.cta.primary.href} class="btn btn-primary nav-cta" data-cta-location="nav">
       {brand.cta.primary.label}
     </a>
 
@@ -42,7 +42,7 @@ const headerNav = brand.nav;
         </li>
       ))}
     </ul>
-    <a href={brand.cta.primary.href} class="btn btn-primary mobile-cta">
+    <a href={brand.cta.primary.href} class="btn btn-primary mobile-cta" data-cta-location="nav_mobile">
       {brand.cta.primary.label}
     </a>
   </div>

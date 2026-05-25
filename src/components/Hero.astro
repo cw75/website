@@ -66,7 +66,7 @@ const graphicProps = {
       <p class="hero-sub">{subheadline}</p>
 
       <div class="hero-actions">
-        <a href={primaryCtaHref} class="btn btn-primary btn-lg">
+        <a href={primaryCtaHref} class="btn btn-primary btn-lg" data-cta-location="hero_primary">
           {primaryCtaLabel}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
@@ -74,7 +74,7 @@ const graphicProps = {
           </svg>
         </a>
         {secondaryCtaLabel?.trim() && secondaryCtaHref?.trim() && (
-          <a href={secondaryCtaHref} class="hero-text-link">{secondaryCtaLabel}</a>
+          <a href={secondaryCtaHref} class="hero-text-link" data-cta-location="hero_secondary">{secondaryCtaLabel}</a>
         )}
       </div>
 

@@ -209,7 +209,7 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
           <h1 class="product-hero-title">{page.hero.headline}</h1>
           {page.hero.subheadline && <p class="hero-copy">{page.hero.subheadline}</p>}
           {page.hero.primaryCtaLabel && page.hero.primaryCtaHref && (
-            <a href={page.hero.primaryCtaHref} class="btn btn-primary btn-lg">
+            <a href={page.hero.primaryCtaHref} class="btn btn-primary btn-lg" data-cta-location="product_hero">
               {page.hero.primaryCtaLabel}
             </a>
           )}

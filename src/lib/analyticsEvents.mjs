@@ -1,10 +1,17 @@
 /**
  * Site analytics events pushed to GTM `dataLayer`.
  * Configure GA4 key events in GTM from these custom event names.
+ *
+ * Scroll depth (25/50/75/90%) is tracked via GTM's Scroll Depth trigger.
+ * Disable GA4 enhanced-measurement "Scrolls" in the GA4 Configuration tag.
+ *
+ * CTA clicks: elements with `data-cta-location` push `cta_click` (Tier 1 + 2).
+ * Form submits push `contact_form_submit`. Sales mailto clicks push `sales_email_click`.
  */
 export const ANALYTICS_EVENTS = {
   CONTACT_FORM_SUBMIT: 'contact_form_submit',
   SALES_EMAIL_CLICK: 'sales_email_click',
+  CTA_CLICK: 'cta_click',
 };
 
 /**
@@ -30,6 +37,22 @@ export function buildAnalyticsListenersInline(salesEmail) {
       page_location:window.location.href,
       page_path:window.location.pathname
     });
+  },true);
+  document.addEventListener('click',function(e){
+    var link=e.target&&e.target.closest?e.target.closest('a[data-cta-location]'):null;
+    if(!link)return;
+    var ctaLocation=link.getAttribute('data-cta-location');
+    if(!ctaLocation)return;
+    var params={
+      cta_text:(link.textContent||'').replace(/\\s+/g,' ').trim(),
+      cta_location:ctaLocation,
+      cta_destination:link.getAttribute('href')||'',
+      page_location:window.location.href,
+      page_path:window.location.pathname
+    };
+    var pricingTier=link.getAttribute('data-pricing-tier');
+    if(pricingTier)params.pricing_tier=pricingTier;
+    window.pushSiteAnalyticsEvent(${JSON.stringify(ANALYTICS_EVENTS.CTA_CLICK)},params);
   },true);
 })();`;
 }

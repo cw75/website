@@ -84,6 +84,8 @@ const tiers = pricingTiers;
               <a
                 href={tier.cta.href}
                 class:list={['btn', 'btn-lg', tier.cta.variant === 'primary' ? 'btn-primary' : 'btn-ghost']}
+                data-cta-location="pricing_tier"
+                data-pricing-tier={tier.id}
               >
                 {tier.cta.label}
               </a>
