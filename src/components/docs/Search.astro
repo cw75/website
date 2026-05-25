@@ -1,6 +1,7 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import project from 'virtual:starlight/project-context';
+import { ANALYTICS_EVENTS } from '@/lib/analyticsEvents.mjs';
 
 const searchLabel = Astro.locals.t('search.label');
 const pagefindTranslations = {
@@ -52,8 +53,17 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
   </dialog>
 </site-search>
 
-<script is:inline>
+<script
+  is:inline
+  define:vars={{
+    docsSearchEvent: ANALYTICS_EVENTS.DOCS_SEARCH,
+    docsSearchResultClickEvent: ANALYTICS_EVENTS.DOCS_SEARCH_RESULT_CLICK,
+  }}
+>
   (function () {
+    var SEARCH_DEBOUNCE_MS = 600;
+    var MIN_SEARCH_TERM_LENGTH = 2;
+
     var pagefindConfig = {
       ranking: {
         pageLength: 0.1,
@@ -81,6 +91,68 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 
     function stripTrailingSlash(path) {
       return path.replace(/(.)\/(#.*)?$/, '$1$2');
+    }
+
+    function attachSearchAnalytics(searchRoot, attempt) {
+      attempt = attempt || 0;
+      if (searchRoot.dataset.searchAnalyticsReady === 'true' || attempt > 50) return;
+
+      var searchContainer = searchRoot.querySelector('#starlight__search');
+      if (!searchContainer) return;
+
+      var input =
+        searchContainer.querySelector('.pagefind-ui__search-input') ||
+        searchContainer.querySelector('input');
+      if (!input) {
+        setTimeout(function () {
+          attachSearchAnalytics(searchRoot, attempt + 1);
+        }, 100);
+        return;
+      }
+
+      searchRoot.dataset.searchAnalyticsReady = 'true';
+
+      var currentQuery = '';
+      var lastTrackedQuery = '';
+      var debounceTimer = null;
+
+      function trackSearch(term) {
+        if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
+
+        var normalized = term.trim();
+        if (normalized.length < MIN_SEARCH_TERM_LENGTH || normalized === lastTrackedQuery) return;
+
+        lastTrackedQuery = normalized;
+        window.pushSiteAnalyticsEvent(docsSearchEvent, {
+          search_term: normalized,
+          page_path: window.location.pathname,
+          search_section: 'docs',
+        });
+      }
+
+      input.addEventListener('input', function () {
+        currentQuery = input.value || '';
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          trackSearch(currentQuery);
+        }, SEARCH_DEBOUNCE_MS);
+      });
+
+      searchContainer.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+        if (!link || !searchContainer.contains(link)) return;
+        if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
+
+        var query = (input.value || currentQuery || '').trim();
+        if (query.length < MIN_SEARCH_TERM_LENGTH) return;
+
+        window.pushSiteAnalyticsEvent(docsSearchResultClickEvent, {
+          search_term: query,
+          result_url: link.getAttribute('href') || '',
+          page_path: window.location.pathname,
+          search_section: 'docs',
+        });
+      });
     }
 
     function initSearch(root) {
@@ -134,7 +206,9 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         root.dataset.pagefindReady = 'true';
 
         loadPagefindUI().then(function () {
-          window.PagefindUI && new window.PagefindUI(Object.assign({}, pagefindConfig, {
+          if (!window.PagefindUI) return;
+
+          new window.PagefindUI(Object.assign({}, pagefindConfig, {
             element: '#starlight__search',
             baseUrl: '/',
             bundlePath: '/pagefind/',
@@ -149,6 +223,8 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
               });
             },
           }));
+
+          attachSearchAnalytics(root);
         });
       }
 

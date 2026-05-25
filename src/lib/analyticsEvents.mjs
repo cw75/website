@@ -7,11 +7,14 @@
  *
  * CTA clicks: elements with `data-cta-location` push `cta_click` (Tier 1 + 2).
  * Form submits push `contact_form_submit`. Sales mailto clicks push `sales_email_click`.
+ * Docs Pagefind search pushes `docs_search` and `docs_search_result_click`.
  */
 export const ANALYTICS_EVENTS = {
   CONTACT_FORM_SUBMIT: 'contact_form_submit',
   SALES_EMAIL_CLICK: 'sales_email_click',
   CTA_CLICK: 'cta_click',
+  DOCS_SEARCH: 'docs_search',
+  DOCS_SEARCH_RESULT_CLICK: 'docs_search_result_click',
 };
 
 /**
