@@ -9,7 +9,7 @@ export const brand = {
   /** Legal entity — use in legal/policy pages only, not marketing UI. */
   legalName: "RunLLM, Inc.",
 
-  domain: "runllm.com",
+  domain: "herald.dev",
   tagline: "Toil Less. Build More. Love Work.",
   email: "sales@herald.dev",
 

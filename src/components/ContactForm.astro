@@ -312,6 +312,25 @@ const INCIDENTS_OPTIONS = [
     return `${base}/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
   }
 
+  function inferFormLocation() {
+    const path = window.location.pathname;
+    if (path === '/contact' || path.endsWith('/contact/')) return 'contact_page';
+    if (path.startsWith('/lp/')) return 'landing_page';
+    if (path.startsWith('/resources/')) return 'resource_page';
+    return 'other';
+  }
+
+  function trackContactFormSubmit() {
+    if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
+    window.pushSiteAnalyticsEvent('contact_form_submit', {
+      form_name: 'contact',
+      form_location: inferFormLocation(),
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+      ...(hubspotFormId ? { hubspot_form_id: hubspotFormId } : {}),
+    });
+  }
+
   async function submitToHubspot(data) {
     const url = hubspotSubmitUrl();
     // Contacts (`0-1`); without this, HubSpot can mis-map fields on mixed-object forms.
@@ -359,6 +378,8 @@ const INCIDENTS_OPTIONS = [
       } else if (onSubmitCallback && typeof window[onSubmitCallback] === 'function') {
         await window[onSubmitCallback](payload);
       }
+
+      trackContactFormSubmit();
 
       form.querySelector('.form-fields').style.display = 'none';
       form.querySelector('.form-runbar').style.display = 'none';

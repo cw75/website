@@ -8,6 +8,7 @@ import PricingTiers from '@/components/pricing/PricingTiers.astro';
 import { customerStripLogos } from '@/config/content';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 type Hero = {
   headline: string;
@@ -85,7 +86,7 @@ const faqs = page.faqs;
 
 const ctaBanner = await getGlobalCtaBanner();
 
-const canonical = Astro.url.href;
+const canonical = canonicalUrl(Astro.url);
 const seoTitle = page.seo?.title ?? page.title;
 const seoDescription = page.seo?.description;
 const seoOgImage = page.seo?.ogImage

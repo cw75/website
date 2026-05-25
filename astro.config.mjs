@@ -7,6 +7,7 @@ import vercel from '@astrojs/vercel';
 import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from './src/lib/googleConsentMode.mjs';
 import { HUBSPOT_TRACKING_SCRIPT_SRC } from './src/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript } from './src/lib/gtmSnippet.mjs';
+import { buildAnalyticsListenersInline } from './src/lib/analyticsEvents.mjs';
 import { brand } from './src/config/brand.ts';
 
 const shouldEmbedStudio = process.env.VERCEL !== '1';
@@ -14,6 +15,7 @@ const shouldEmbedStudio = process.env.VERCEL !== '1';
 const consentGtmHubspotStarlightHead = [
   { tag: /** @type {'script'} */ ('script'), attrs: {}, content: GOOGLE_CONSENT_MODE_HEAD_INLINE },
   { tag: /** @type {'script'} */ ('script'), attrs: {}, content: buildGtmHeadInlineScript() },
+  { tag: /** @type {'script'} */ ('script'), attrs: {}, content: buildAnalyticsListenersInline(brand.email) },
   {
     tag: /** @type {'script'} */ ('script'),
     attrs: {

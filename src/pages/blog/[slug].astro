@@ -5,6 +5,7 @@ import Footer from '@/components/Footer.astro';
 import Breadcrumb from '@/components/primitives/Breadcrumb.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { toHTML } from '@portabletext/to-html';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 export async function getStaticPaths() {
   const posts = await sanityClient.fetch(`
@@ -108,7 +109,7 @@ const allAuthors = [
 
 const metaTitle = post.seo?.metaTitle || post.title;
 const metaDescription = post.seo?.metaDescription || post.excerpt || '';
-const canonical = post.canonicalUrl || Astro.url.href;
+const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
 ---
 
 <Layout seo={{ title: metaTitle, titleMode: 'brand-blog', description: metaDescription, canonical }}>

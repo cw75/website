@@ -1,0 +1,6 @@
+---
+import { brand } from '@/config/brand';
+import { buildAnalyticsListenersInline } from '@/lib/analyticsEvents.mjs';
+---
+
+<script is:inline set:html={buildAnalyticsListenersInline(brand.email)} />

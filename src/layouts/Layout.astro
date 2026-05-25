@@ -3,6 +3,7 @@ import { brand } from '@/config/brand';
 import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from '@/lib/googleConsentMode.mjs';
 import { HUBSPOT_TRACKING_SCRIPT_SRC } from '@/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript, GTM_CONTAINER_ID } from '@/lib/gtmSnippet.mjs';
+import AnalyticsListeners from '@/components/AnalyticsListeners.astro';
 
 /** How `<title>` is assembled from `title`. */
 type TitleMode = 'brand' | 'brand-blog' | 'plain';
@@ -145,6 +146,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
       />
     </noscript>
     <slot />
+    <AnalyticsListeners />
   </body>
 </html>
 

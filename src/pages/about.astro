@@ -7,6 +7,7 @@ import CustomerLogos from '@/components/CustomerLogos.astro';
 import ShiftLeftDiagram from '@/components/ShiftLeftDiagram.astro';
 import { aboutHeroGridLogos } from '@/config/content';
 import { sanityClient, urlFor } from '@/sanity/client';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 type SanityImage = {
   asset?: { _ref?: string; _type?: string };
@@ -66,7 +67,7 @@ if (!page) {
   throw new Error('Missing Sanity document: aboutPage singleton-aboutPage');
 }
 
-const canonical = Astro.url.href;
+const canonical = canonicalUrl(Astro.url);
 const seoTitle = page.seo?.title ?? page.title;
 const seoDescription = page.seo?.description;
 const seoOgImage = page.seo?.ogImage

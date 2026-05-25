@@ -4,12 +4,13 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import ContactForm from '@/components/ContactForm.astro';
 import { brand } from '@/config/brand';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 ---
 
 <Layout seo={{
   title: 'Contact',
   description: `Get in touch with the ${brand.name} team to learn how our AI agents can help your engineering team move from reactive to proactive.`,
-  canonical: Astro.url.href,
+  canonical: canonicalUrl(Astro.url),
 }}>
   <Nav />
   <main>

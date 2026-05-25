@@ -5,6 +5,7 @@ import Footer from '@/components/Footer.astro';
 import BlogPostCard from '@/components/BlogPostCard.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { brand } from '@/config/brand';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const posts = await sanityClient.fetch(`
   *[_type == "post" && status == "published"] | order(coalesce(publishedAt, _updatedAt) desc) {
@@ -42,7 +43,7 @@ const featured = pinned;
     title: 'Blog',
     titleMode: 'brand-blog',
     description: `Insights on AI agents, SRE, and observability from the ${brand.name} team.`,
-    canonical: Astro.url.href,
+    canonical: canonicalUrl(Astro.url),
   }}
 >
   <Nav />
