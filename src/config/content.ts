@@ -2,8 +2,10 @@
  * Customer logos for the homepage strip (`Customers.astro`) and other placements.
  * Files live in public/logos/; white-on-transparent — CSS handles light/dark inversion.
  */
+import { brand } from '@/config/brand';
 export const customerStripLogos: Array<{ name: string; file: string }> = [
   { name: 'Databricks', file: '/logos/databricks.svg' },
+  { name: 'Anyscale', file: '/logos/anyscale.svg' },
   { name: 'LlamaIndex', file: '/logos/llamaindex.webp' },
   { name: 'DataHub', file: '/logos/datahub.webp' },
   { name: 'Corelight', file: '/logos/corelight.webp' },
@@ -19,6 +21,7 @@ export const customerStripLogos: Array<{ name: string; file: string }> = [
 /** Outbound links for homepage strip logos (by `name`). */
 const customerStripLogoSites: Record<string, string> = {
   Databricks: 'https://www.databricks.com',
+  Anyscale: 'https://www.anyscale.com',
   LlamaIndex: 'https://www.llamaindex.ai',
   DataHub: 'https://datahubproject.io',
   Corelight: 'https://www.corelight.com',
@@ -102,12 +105,13 @@ export const homepage = {
     eyebrow: "The AI SRE",
     headline: "Stop reacting. Start preventing.",
     subheadline:
-      "RunLLM investigates incidents autonomously, so your team ships features instead of chasing alerts.",
+      `${brand.name} investigates incidents autonomously, so your team ships features instead of chasing alerts.`,
     primaryCtaLabel: "See an investigation",
     primaryCtaHref: "/demo",
     metaBadge: "SOC 2 Type II",
     investigationChromeBreadcrumb: "INVESTIGATION-2847 / hypotheses",
     investigationChromeTimestamp: "14:23 PST",
+    terminalCommand: "GET /api/external-tools/{id}/config is returning null",
     hypotheses: [
       {
         id: "A",
@@ -115,8 +119,8 @@ export const homepage = {
         confidence: "high" as const,
         selected: true,
         description:
-          '<code>JiraToolConfig</code> was updated without a migration — <code>GET /api/external-tools/{id}/config</code> ' +
-          'returns schema <code>2.1</code> but callers expect <code>1.4</code>, causing silent null failures on <code>auth_method</code>.',
+          '<code>JiraToolConfig</code> was updated without a migration — GET returns schema <code>2.1</code> ' +
+          'but callers expect <code>1.4</code>, causing silent null failures on <code>auth_method</code>.',
       },
       {
         id: "B",
@@ -128,9 +132,10 @@ export const homepage = {
       },
     ],
     hypothesisCaption:
-      "Real investigation on RunLLM production; sensitive details redacted.",
+      `Real investigation on ${brand.name} production; sensitive details redacted.`,
     hypothesisCaptionMoreHref: "/demo",
     hypothesisCaptionMoreLabel: "See more",
+    graphicVariant: "terminal" as const,
   },
 
   problem: {
@@ -164,13 +169,13 @@ export const homepage = {
   },
 
   features: {
-    eyebrow: "THE RUNLLM APPROACH",
+    eyebrow: `THE ${brand.name.toUpperCase()} APPROACH`,
     heading: "Stop reacting. Start preventing.",
     items: [
       {
         title: "Build Context",
         description:
-          "RunLLM learns what normal looks like across your services, deploys, docs, ownership, and dependencies before an alert fires.",
+          `${brand.name} learns what normal looks like across your services, deploys, docs, ownership, and dependencies before an alert fires.`,
         artifact:
           "context: Jira tool 65 · config read path · <code>CUST-8291-X</code>",
       },
@@ -184,7 +189,7 @@ export const homepage = {
       {
         title: "Root Cause",
         description:
-          "RunLLM tests likely causes against the evidence, then returns the suspected source, supporting trail, and next step.",
+          `${brand.name} tests likely causes against the evidence, then returns the suspected source, supporting trail, and next step.`,
         artifact:
           "RCA: <strong>Schema Drift</strong> · legacy Vault keys rejected after <code>PR #4275</code>",
       },
@@ -192,7 +197,7 @@ export const homepage = {
   },
 
   why: {
-    label: "WHY RUNLLM",
+    label: `WHY ${brand.name.toUpperCase()}`,
     items: [
       {
         title: "Predictive Detection",
@@ -247,10 +252,10 @@ export const homepage = {
 
   ctaBanner: {
     eyebrow: "The AI SRE built for the unknown",
-    headline: "See RunLLM handle the unknown.",
+    headline: `See ${brand.name} handle the unknown.`,
     subheadline:
       "Evaluate how it predicts issues before thresholds fire, investigates without runbooks, and returns evidence-backed RCA.",
-    approachLabel: "RunLLM approach",
+    approachLabel: `${brand.name} approach`,
     approachSteps: [
       {
         number: "01",
@@ -270,6 +275,6 @@ export const homepage = {
       },
     ],
     summary:
-      "See how RunLLM moves from an unknown incident to an evidence-backed answer.",
+      `See how ${brand.name} moves from an unknown incident to an evidence-backed answer.`,
   },
 };

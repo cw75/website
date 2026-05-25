@@ -111,7 +111,7 @@ const metaDescription = post.seo?.metaDescription || post.excerpt || '';
 const canonical = post.canonicalUrl || Astro.url.href;
 ---
 
-<Layout seo={{ title: metaTitle, titleMode: 'runllm-blog', description: metaDescription, canonical }}>
+<Layout seo={{ title: metaTitle, titleMode: 'brand-blog', description: metaDescription, canonical }}>
   <Nav />
   <main>
     <article>

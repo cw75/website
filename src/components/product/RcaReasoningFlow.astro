@@ -1,11 +1,13 @@
 ---
+import { brand } from '@/config/brand';
+
 /**
  * RCA reasoning flow — ContextGraph-style panel.
  * Desktop: viewBox 500×546, tiles 150×64. Mobile (≤768px): 500×810, tile height 108 — same inter-row gaps as desktop.
  * Column centers x=87.5 / 250 / 412.5.
  */
 const logos = {
-  runllm: '/favicon.svg',
+  product: brand.logos.favicon,
   pagerduty: '/img/pagerduty-logo.svg',
   grafana: '/img/grafanalogo.svg',
   github: '/img/github-logo.svg',
@@ -55,7 +57,7 @@ const logos = {
         <div class="graph-node graph-node--rca graph-node--reason">
           <span class="graph-node-kind">Reason</span>
           <div class="graph-node-row">
-            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <img class="graph-node-logo" src={logos.product} alt="" width="20" height="20" loading="lazy" decoding="async" />
             <span class="graph-node-text">Explore possible causes</span>
           </div>
         </div>
@@ -63,7 +65,7 @@ const logos = {
         <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-top">
           <span class="graph-node-kind">Hypothesis</span>
           <div class="graph-node-row">
-            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <img class="graph-node-logo" src={logos.product} alt="" width="20" height="20" loading="lazy" decoding="async" />
             <span class="graph-node-text">Load spike</span>
           </div>
         </div>
@@ -71,7 +73,7 @@ const logos = {
         <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-mid">
           <span class="graph-node-kind">Hypothesis</span>
           <div class="graph-node-row">
-            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <img class="graph-node-logo" src={logos.product} alt="" width="20" height="20" loading="lazy" decoding="async" />
             <span class="graph-node-text">Code change</span>
           </div>
         </div>
@@ -79,7 +81,7 @@ const logos = {
         <div class="graph-node graph-node--rca graph-node--hyp graph-node--hyp-bot">
           <span class="graph-node-kind">Hypothesis</span>
           <div class="graph-node-row">
-            <img class="graph-node-logo" src={logos.runllm} alt="" width="20" height="20" loading="lazy" decoding="async" />
+            <img class="graph-node-logo" src={logos.product} alt="" width="20" height="20" loading="lazy" decoding="async" />
             <span class="graph-node-text">Memory leak</span>
           </div>
         </div>

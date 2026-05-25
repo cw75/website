@@ -1,4 +1,6 @@
 ---
+import { brand } from '@/config/brand';
+
 // Design token reference — unlinked route for internal use only.
 // Visit /_tokens during development to visually verify the token system.
 ---
@@ -8,8 +10,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design Tokens | RunLLM</title>
-  <link rel="icon" type="image/png" href="/logo-icon.png" />
+  <title>Design Tokens | {brand.name}</title>
+  <link rel="icon" type="image/svg+xml" href={brand.logos.favicon} />
 </head>
 <body>
 
@@ -141,28 +143,28 @@
     </div>
   </section>
 
-  <!-- ── Brand blue ───────────────────────────────────────────── -->
+  <!-- ── Brand accent ──────────────────────────────────────────── -->
   <section>
-    <h2>Brand Blue <span class="section-note">— use sparingly</span></h2>
+    <h2>Brand Accent <span class="section-note">— use sparingly</span></h2>
     <p class="section-desc">
-      Appears in two places only: the logo mark and the primary CTA button.
+      Interim Direction 3 sage. Appears on the logo mark and primary CTA only.
       Not an accent color. Do not use for section labels, badges, or decoration.
     </p>
     <div class="swatch-row">
-      <div class="swatch" style="background:var(--brand-logo); color:#fff;">
-        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-logo</span>
-        <span class="swatch-value">#0A40FF</span>
-        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">Logo mark only</span>
+      <div class="swatch" style="background:var(--brand-logo); color:var(--brand-cta-text);">
+        <span class="swatch-name" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">--brand-logo</span>
+        <span class="swatch-value">#4C604A / #DCFED8</span>
+        <span class="swatch-role" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">Logo mark only</span>
       </div>
-      <div class="swatch" style="background:var(--brand-cta); color:#fff;">
-        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-cta</span>
-        <span class="swatch-value">#0A40FF</span>
-        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">Primary CTA button</span>
+      <div class="swatch" style="background:var(--brand-cta); color:var(--brand-cta-text);">
+        <span class="swatch-name" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">--brand-cta</span>
+        <span class="swatch-value">#4C604A / #DCFED8</span>
+        <span class="swatch-role" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">Primary CTA button</span>
       </div>
-      <div class="swatch" style="background:var(--brand-cta-hover); color:#fff;">
-        <span class="swatch-name" style="color:rgba(255,255,255,0.7);">--brand-cta-hover</span>
-        <span class="swatch-value">#0830CC</span>
-        <span class="swatch-role" style="color:rgba(255,255,255,0.7);">CTA hover state</span>
+      <div class="swatch" style="background:var(--brand-cta-hover); color:var(--brand-cta-text);">
+        <span class="swatch-name" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">--brand-cta-hover</span>
+        <span class="swatch-value">#3D4D3B / #C5EBBF</span>
+        <span class="swatch-role" style="color:color-mix(in srgb, var(--brand-cta-text) 70%, transparent);">CTA hover state</span>
       </div>
     </div>
     <div style="margin-top:var(--sp-4);">
@@ -488,7 +490,7 @@
   .demo-cta {
     padding: 0.625rem 1.25rem;
     background: var(--brand-cta);
-    color: #fff;
+    color: var(--brand-cta-text);
     border: none;
     border-radius: var(--radius-md);
     font-size: var(--text-sm);

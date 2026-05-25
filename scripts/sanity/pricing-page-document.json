@@ -3,99 +3,36 @@
   "_type": "pricingPage",
   "title": "Pricing",
   "seo": {
-    "title": "Pricing — RunLLM",
-    "description": "Transparent, predictable pricing for RunLLM. No per-seat tax, no token surprises — priced on the work RunLLM does for your team."
+    "title": "Pricing — Herald",
+    "description": "Simple, credit-based pricing for Herald. Start free on Hobby, scale to Individual, Teams, or Enterprise as your agents and integrations grow."
   },
   "customersIntro": "Trusted by engineering teams at —",
   "hero": {
-    "headline": "Pricing built the way SRE teams want to buy.",
-    "subhead": "Transparent, predictable, batteries included. No per-seat tax, no token surprises, no premium tiers gating the features you actually need.",
-    "primaryCtaLabel": "Talk to the team",
+    "headline": "Pricing",
+    "subhead": "Pay for credits and capability—not seats. Start on Hobby with no credit card, then upgrade when you need more agent capacity, integrations, and team features.",
+    "primaryCtaLabel": "Get started",
     "primaryCtaUrl": "/contact"
   },
-  "principles": [
-    {
-      "title": "Transparent.",
-      "body": "We tell you exactly what you're paying for and why. No hidden minimums, no inflated \"starting at\" numbers, no overages buried in a contract addendum. If you ask how a number was calculated, you'll get a real answer.",
-      "icon": "transparent"
-    },
-    {
-      "title": "Predictable.",
-      "body": "Pricing is fixed and tied to the scope of what RunLLM handles for you. Your bill doesn't double after a noisy incident week or a major deployment. Finance gets the same number every month.",
-      "icon": "predictable"
-    },
-    {
-      "title": "Batteries included.",
-      "body": "Every customer gets the full product. All integrations, all environments, every team member, dedicated onboarding, ongoing support. No premium tiers gating the features that matter.",
-      "icon": "batteries"
-    }
-  ],
-  "pricingModel": {
-    "paragraph": "RunLLM is priced on the volume of real work it does for you — not seats, not tokens, and not artificial tier gates. Add or remove grid rows in Sanity as your story evolves.",
-    "items": [
-      {
-        "icon": "flag",
-        "title": "Seats or named users",
-        "description": "Every engineer who needs RunLLM uses it — we do not multiply your bill by headcount."
-      },
-      {
-        "icon": "magnifier",
-        "title": "LLM tokens",
-        "description": "No surprise inference line items or metering you have to reconcile every month."
-      },
-      {
-        "icon": "cursor",
-        "title": "Detections",
-        "description": "Issues RunLLM surfaces from your signals before they become customer-facing incidents."
-      },
-      {
-        "icon": "question",
-        "title": "Investigations",
-        "description": "Structured analysis RunLLM runs against your live system to narrow root cause."
-      },
-      {
-        "icon": "flag",
-        "title": "Resolutions",
-        "description": "Work RunLLM drives to closure when your runbooks and policies say it should."
-      }
-    ]
-  },
-  "gettingStartedSteps": [
-    {
-      "number": "01",
-      "title": "Intro & scoping",
-      "description": "A 30-minute call to understand your environment, integrations, and reliability goals. We map what RunLLM can cover and outline a pilot.",
-      "timeline": "Week 1"
-    },
-    {
-      "number": "02",
-      "title": "Scoped pilot",
-      "description": "RunLLM runs in your environment against real signals. You see actual detections, investigations, and resolutions on your systems — not a sandbox.",
-      "timeline": "Weeks 2–4"
-    },
-    {
-      "number": "03",
-      "title": "Production rollout",
-      "description": "Expand coverage across services, environments, and teams. Integration support, tuning, and ongoing partnership included.",
-      "timeline": "Week 4+"
-    }
-  ],
   "faqs": [
     {
-      "question": "Is there a free trial?",
-      "answer": "We don't run self-serve trials, but every engagement starts with a scoped pilot in your real environment. You see RunLLM work on your actual systems before you commit to anything."
+      "question": "What counts as a credit?",
+      "answer": "Credits cover agent work—requests, investigations, RCA runs, and similar operations. Each plan includes a per-user monthly credit allowance; usage beyond that depends on your tier and billing setup."
     },
     {
-      "question": "How quickly will we see value?",
-      "answer": "Most teams see meaningful detections within the first two weeks of the pilot. Production rollout typically happens within 30–45 days of the first conversation."
+      "question": "Can I stay on Hobby without a credit card?",
+      "answer": "Yes. Hobby is free, requires no payment method, and includes the Herald CLI agent with local integrations and a limited number of agent requests per month."
     },
     {
-      "question": "What's included at every tier?",
-      "answer": "Everything. All integrations, all environments, unlimited users, dedicated onboarding, and ongoing support. There are no premium tiers."
+      "question": "What's the difference between Individual and Teams?",
+      "answer": "Individual adds higher credit limits and production features like predictive issue detection, on-demand RCA, and developer questions. Teams adds Slack and Teams agents, Herald Cloud Agent, SAML SSO, usage analytics, centralized billing, and OAuth/API cloud integrations."
     },
     {
-      "question": "How does pricing scale as we grow?",
-      "answer": "Pricing scales with the volume of work RunLLM does — detections, investigations, resolutions. We right-size the contract with you as your environment grows, so there are no end-of-quarter surprises."
+      "question": "How does annual billing work?",
+      "answer": "Individual and Teams are 20% less per user per month when billed yearly. Toggle Yearly on the pricing table to see annual rates; your subscription is charged once per year at that discounted rate."
+    },
+    {
+      "question": "When should we talk to sales?",
+      "answer": "Choose Enterprise when you need pooled usage, custom credit limits, invoice or PO billing, BYOK/BYOC, custom integrations, or a designated customer success contact. Reach out and we'll scope terms to your environment."
     }
   ]
 }

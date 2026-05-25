@@ -1,5 +1,5 @@
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Starlight overrides — wire docs to RunLLM design tokens.
+   Starlight overrides — wire docs to Herald design tokens.
 
    Strategy: override only the public Starlight CSS vars. We hard-code
    token values here (instead of `var(--surface-base)`) because the
@@ -37,12 +37,14 @@
   --sl-color-hairline:       #E2E5EC;
   --sl-color-hairline-shade: #CBD0DC;
 
-  /* Brand blue — kept for Starlight's accent slot but most surfaces
+  /* Brand accent — kept for Starlight's accent slot but most surfaces
      below override it explicitly so it only appears on the logo,
      CTA, and a couple of intentional spots. */
-  --sl-color-accent-low:  rgba(10, 64, 255, 0.08);
-  --sl-color-accent:      #0A40FF;
-  --sl-color-accent-high: #0A40FF;
+  --sl-color-accent-low:   rgba(76, 96, 74, 0.08);
+  --sl-color-accent:       #4C604A;
+  --sl-color-accent-high:  #4C604A;
+  --sl-color-accent-hover: #3D4D3B;
+  --sl-color-accent-text:  #FFFFFF;
 
   /* Type scale — closer to the marketing site's --text-* */
   --sl-text-h1: 2.25rem;        /* 36px — was 35px, near-identical */
@@ -72,9 +74,11 @@
   --sl-color-hairline:       #1E2540;
   --sl-color-hairline-shade: #2A3454;
 
-  --sl-color-accent-low:  rgba(107, 155, 250, 0.12);
-  --sl-color-accent:      #6B9BFA;
-  --sl-color-accent-high: #6B9BFA;
+  --sl-color-accent-low:   rgba(220, 254, 216, 0.12);
+  --sl-color-accent:       #DCFED8;
+  --sl-color-accent-high:  #DCFED8;
+  --sl-color-accent-hover: #C5EBBF;
+  --sl-color-accent-text:  #0B0E1C;
 }
 
 
@@ -223,7 +227,7 @@
   a[href*="/docs/data-sources/sre-tools/opsgenie"],
   a[href*="/docs/data-sources/sre-tools/pagerduty"],
   a[href*="/docs/data-sources/knowledge/plain"],
-  a[href*="/docs/data-sources/sre-tools/runllm-scout"],
+  a[href*="/docs/data-sources/sre-tools/herald-scout"],
   a[href*="/docs/data-sources/knowledge/salesforce"],
   a[href*="/docs/data-sources/sre-tools/sentry"],
   a[href*="/docs/data-sources/knowledge/sharepoint"],
@@ -269,7 +273,7 @@
   a[href*="/docs/data-sources/sre-tools/opsgenie"],
   a[href*="/docs/data-sources/sre-tools/pagerduty"],
   a[href*="/docs/data-sources/knowledge/plain"],
-  a[href*="/docs/data-sources/sre-tools/runllm-scout"],
+  a[href*="/docs/data-sources/sre-tools/herald-scout"],
   a[href*="/docs/data-sources/knowledge/salesforce"],
   a[href*="/docs/data-sources/sre-tools/sentry"],
   a[href*="/docs/data-sources/knowledge/sharepoint"],
@@ -318,7 +322,7 @@
 #starlight__sidebar a[href*="/docs/data-sources/sre-tools/opsgenie"]::before { background-image: url('/img/opsgenie-logo.svg'); }
 #starlight__sidebar a[href*="/docs/data-sources/sre-tools/pagerduty"]::before { background-image: url('/img/pagerduty-logo.svg'); }
 #starlight__sidebar a[href*="/docs/data-sources/knowledge/plain"]::before { background-image: url('/img/plain-logo.svg'); }
-#starlight__sidebar a[href*="/docs/data-sources/sre-tools/runllm-scout"]::before { background-image: url('/img/runllm-blue.png'); }
+#starlight__sidebar a[href*="/docs/data-sources/sre-tools/herald-scout"]::before { background-image: url('/brand/direction-3/R3-Logo-black.svg'); }
 #starlight__sidebar a[href*="/docs/data-sources/knowledge/salesforce"]::before { background-image: url('/img/salesforce-logo.svg'); }
 #starlight__sidebar a[href*="/docs/data-sources/sre-tools/sentry"]::before { background-image: url('/img/sentry-logo.svg'); }
 #starlight__sidebar a[href*="/docs/data-sources/knowledge/sharepoint"]::before { background-image: url('/img/sharepoint-logo.svg'); }

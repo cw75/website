@@ -1,5 +1,6 @@
 ---
 import { HUBSPOT_PORTAL_ID, HUBSPOT_FORM_ID } from '@/lib/hubspotTracking.mjs';
+import { brand } from '@/config/brand';
 
 /**
  * ContactForm — reusable lead-capture form.
@@ -78,7 +79,7 @@ const INCIDENTS_OPTIONS = [
   class="contact-form"
   id="contact-form"
   novalidate
-  aria-label="Contact RunLLM"
+  aria-label={`Contact ${brand.name}`}
 >
 
   <!-- ── File tab header ───────────────────────────────────────────── -->
@@ -206,7 +207,7 @@ const INCIDENTS_OPTIONS = [
       </p>
       <p class="success-heading">We'll be in touch soon.</p>
       <p class="success-sub">
-        Thanks for reaching out — someone from the RunLLM team will follow up within one business day.
+        Thanks for reaching out — someone from the {brand.name} team will follow up within one business day.
       </p>
     </div>
   </div>
@@ -443,7 +444,7 @@ const INCIDENTS_OPTIONS = [
   }
 
   .field-row:focus-within {
-    background: rgba(10, 64, 255, 0.02);
+    background: var(--brand-subtle);
   }
 
   /* ── Field metadata line ────────────────────────────────────────── */
@@ -578,7 +579,7 @@ const INCIDENTS_OPTIONS = [
     gap: var(--sp-2);
     padding: var(--sp-3) var(--sp-5);
     background: var(--brand-cta);
-    color: #fff;
+    color: var(--brand-cta-text);
     border: none;
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
@@ -599,7 +600,7 @@ const INCIDENTS_OPTIONS = [
   }
 
   .run-sigil {
-    color: rgba(255, 255, 255, 0.55);
+    color: color-mix(in srgb, var(--brand-cta-text) 55%, transparent);
     user-select: none;
   }
 

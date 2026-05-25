@@ -14,6 +14,7 @@ import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { homepage } from '@/config/content';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
+import { brand } from '@/config/brand';
 
 const cms = await sanityClient.fetch(
   `*[_type == "homePage" && _id == $id][0]`,
@@ -24,6 +25,8 @@ const heroMerged = { ...homepage.hero, ...(cms?.hero ?? {}) };
 const hero = {
   ...heroMerged,
   eyebrow: stripOrdinalEyebrowPrefix(heroMerged.eyebrow) ?? heroMerged.eyebrow,
+  secondaryCtaLabel: cms?.hero?.secondaryCtaLabel,
+  secondaryCtaHref: cms?.hero?.secondaryCtaHref,
 };
 
 const customers = {
@@ -67,12 +70,16 @@ const team = {
 const ctaBanner = await getGlobalCtaBanner();
 const blogSection = cms?.blog ?? null;
 
-/** Left side of `… | RunLLM`; strip legacy `RunLLM —` prefix from CMS meta titles. */
+/** Left side of `… | ${brand.name}`; strip legacy brand prefixes from CMS meta titles. */
 function homeDocumentTitle(raw: string | undefined): string {
   const fallback = 'The AI SRE That Plays Offense';
   if (!raw) return fallback;
-  const stripped = raw.replace(/^\s*RunLLM\s*[—–-]\s*/i, '').trim();
-  return stripped || fallback;
+  let t = raw.trim();
+  for (const name of [brand.name, ...brand.legacyNames]) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    t = t.replace(new RegExp(`^\\s*${escaped}\\s*[—–-]\\s*`, 'i'), '').trim();
+  }
+  return t || fallback;
 }
 
 const seoTitle = homeDocumentTitle(cms?.seo?.title);

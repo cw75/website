@@ -1,4 +1,6 @@
 ---
+import { brand } from '@/config/brand';
+
 interface Props {
   label: string;
   heading?: string;
@@ -64,7 +66,7 @@ const videoPath = embedUrl?.replace(/^https?:\/\//, '');
           <div class="team-video">
             <iframe
               src={embedUrl}
-              title="Team behind RunLLM video"
+              title={`Team behind ${brand.name} video`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy"

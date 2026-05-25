@@ -8,8 +8,8 @@ const headerNav = brand.nav;
   <div class="nav-inner container">
     <a href="/" class="nav-logo" aria-label={brand.name}>
       <picture>
-        <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
-        <img src="/logo-light.png" alt={brand.name} height="20" />
+        <source srcset={brand.logos.dark} media="(prefers-color-scheme: dark)" />
+        <img src={brand.logos.light} alt={brand.name} height="20" />
       </picture>
     </a>
 

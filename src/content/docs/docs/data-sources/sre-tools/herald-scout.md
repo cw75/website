@@ -1,10 +1,10 @@
 ---
-title: "RunLLM Scout"
+title: "Herald Scout"
 ---
 
-### RunLLM Scout
+### Herald Scout
 
-Register a **RunLLM Scout** instance so it can send cluster metadata to RunLLM and integrate with your SRE workflows.
+Register a **Herald Scout** instance so it can send cluster metadata to Herald and integrate with your SRE workflows.
 
 **How it works**
 

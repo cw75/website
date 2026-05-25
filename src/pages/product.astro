@@ -7,9 +7,10 @@ import ContextGraph from '@/components/product/ContextGraph.astro';
 import PredictivePipeline from '@/components/product/PredictivePipeline.astro';
 import RcaReasoningFlow from '@/components/product/RcaReasoningFlow.astro';
 import PrunedDecisionTree from '@/components/product/PrunedDecisionTree.astro';
-import DeveloperQaRunLLMCard from '@/components/product/DeveloperQaRunLLMCard.astro';
+import DeveloperQaCard from '@/components/product/DeveloperQaCard.astro';
 import ProductStackLogoGrid from '@/components/product/ProductStackLogoGrid.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import { brand } from '@/config/brand';
 import { productStackGridLogos } from '@/config/content';
 import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { sanityClient, urlFor } from '@/sanity/client';
@@ -122,7 +123,7 @@ const isPrunedDecisionTreeSection = (section: NonNullable<ProductPage['sections'
   return title.includes('pruned decision') || eyebrow.includes('continuous learning');
 };
 
-/** Developer Q&A section: replace generic graphic note with RunLLM answer card (graphic title "Q&A Interface" or heading mentions developer Q&A). */
+/** Developer Q&A section: replace generic graphic note with product answer card (graphic title "Q&A Interface" or heading mentions developer Q&A). */
 const isDeveloperQaSection = (section: NonNullable<ProductPage['sections']>[number]) => {
   const title = section.graphic?.title?.toLowerCase() ?? '';
   const heading = section.heading?.toLowerCase() ?? '';
@@ -213,18 +214,21 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
           )}
         </div>
 
-        <aside class="hero-slack-visual" aria-label="RunLLM message in oncall production Slack channel">
+        <aside class="hero-slack-visual" aria-label={`${brand.name} message in oncall production Slack channel`}>
           <article class="slack-card">
             <div class="slack-channel"># oncall-prod</div>
 
             <div class="slack-message">
               <div class="slack-avatar" aria-hidden="true">
-                <img src="/favicon.svg" alt="" width="36" height="36" decoding="async" />
+                <picture>
+                  <source srcset={brand.logos.markOnBrandDark} media="(prefers-color-scheme: dark)" />
+                  <img src={brand.logos.markOnBrandLight} alt="" width="36" height="36" decoding="async" />
+                </picture>
               </div>
 
               <div class="slack-content">
                 <div class="slack-message-head">
-                  <span class="slack-name">RunLLM</span>
+                  <span class="slack-name">{brand.name}</span>
                   <span class="slack-app">APP</span>
                   <time datetime="11:42">11:42 AM</time>
                 </div>
@@ -255,8 +259,11 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
 
                 <div class="slack-thread">
                   <span class="thread-avatars" aria-hidden="true">
-                    <span class="thread-avatar thread-avatar--runllm">
-                      <img src="/favicon.svg" alt="" width="24" height="24" decoding="async" />
+                    <span class="thread-avatar thread-avatar--brand">
+                      <picture>
+                        <source srcset={brand.logos.markOnBrandDark} media="(prefers-color-scheme: dark)" />
+                        <img src={brand.logos.markOnBrandLight} alt="" width="24" height="24" decoding="async" />
+                      </picture>
                     </span>
                     <span class="thread-avatar thread-avatar--initials">SR</span>
                     <span class="thread-avatar thread-avatar--ops">MK</span>
@@ -322,7 +329,7 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
                     ) : isPredictivePipelineSection(section) ? (
                       <PredictivePipeline />
                     ) : isDeveloperQaSection(section) ? (
-                      <DeveloperQaRunLLMCard />
+                      <DeveloperQaCard />
                     ) : (
                       <div class="graphic-note">
                         {section.graphic.title && <h3>{section.graphic.title}</h3>}
@@ -462,13 +469,16 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
     overflow: hidden;
     border-radius: 6px;
     background: var(--brand-cta);
+    display: grid;
+    place-items: center;
   }
 
   .slack-avatar img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 7px;
   }
 
   .slack-content {
@@ -626,10 +636,16 @@ const integrationStackLogos = integrationStackLogosForGrid(page.integrations?.gr
     margin-left: -0.375rem;
   }
 
+  .thread-avatar--brand {
+    background: var(--brand-cta);
+    border-color: var(--surface-raised);
+  }
+
   .thread-avatar img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 3px;
   }
 
   .thread-avatar--initials {

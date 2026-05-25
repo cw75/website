@@ -54,6 +54,19 @@ export default defineType({
           type: 'string',
           description: 'Destination for the main hero button (e.g. /demo).',
         }),
+        defineField({
+          name: 'secondaryCtaLabel',
+          title: 'Secondary CTA label',
+          type: 'string',
+          description:
+            'Optional text link beside the primary button (light style, underlined). Leave empty to hide.',
+        }),
+        defineField({
+          name: 'secondaryCtaHref',
+          title: 'Secondary CTA URL',
+          type: 'string',
+          description: 'Destination for the secondary text link. Only shown when the label above is set.',
+        }),
         defineField({ name: 'metaBadge', title: 'Meta Badge', type: 'string', description: 'e.g. "SOC 2 Type II"' }),
         defineField({
           name: 'investigationChromeBreadcrumb',

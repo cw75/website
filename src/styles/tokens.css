@@ -1,5 +1,5 @@
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   RunLLM Design Tokens
+   Herald Design Tokens
    Single source of truth. Every visual value in the system lives here.
    Components read tokens; tokens are never hard-coded in components.
 
@@ -72,19 +72,20 @@
   --signal-red-bg:   rgba(191, 45, 59, 0.09);
 
 
-  /* ── Brand blue — use sparingly ────────────────────────────────
-     Brand blue appears in two places only: the logo mark and the
-     primary CTA button. It is not an accent color. Never use it for
-     section labels, badges, underlines, or decorative highlights.
+  /* ── Brand accent — use sparingly ──────────────────────────────
+     Interim Direction 3 sage palette. Appears on the logo mark and
+     the primary CTA button only — not for section labels, badges,
+     underlines, or decorative highlights.
 
      Two tokens exist to make the constraint explicit: even if
      --brand-logo and --brand-cta share the same value today, they
      are semantically distinct and may diverge in a future rebrand.
   ──────────────────────────────────────────────────────────────── */
-  --brand-logo:     #0A40FF;
-  --brand-cta:      #0A40FF;
-  --brand-cta-hover:#0830CC;
-  --brand-cta-ring: rgba(10, 64, 255, 0.20);
+  --brand-logo:      #4C604A;
+  --brand-cta:       #4C604A;
+  --brand-cta-hover: #3D4D3B;
+  --brand-cta-text:  #FFFFFF;
+  --brand-cta-ring:  rgba(76, 96, 74, 0.20);
 
 
   /* ── Typography ────────────────────────────────────────────────
@@ -195,8 +196,8 @@
 
   --brand:        var(--brand-cta);
   --brand-hover:  var(--brand-cta-hover);
-  --brand-subtle: rgba(10, 64, 255, 0.08);
-  --brand-border: rgba(10, 64, 255, 0.25);
+  --brand-subtle: rgba(76, 96, 74, 0.08);
+  --brand-border: rgba(76, 96, 74, 0.25);
 
   --duration:     var(--duration-fast);
   --ease:         var(--ease-default);
@@ -239,13 +240,15 @@
 
     --nav-bg: rgba(11, 14, 28, 0.88);
 
-    /* Brand blue lightened for legibility on dark surfaces */
-    --brand-cta:      #6B9BFA;
-    --brand-cta-hover:#90B4FC;
-    --brand-cta-ring: rgba(107, 155, 250, 0.30);
-    --brand:          var(--brand-cta);
-    --brand-hover:    var(--brand-cta-hover);
-    --brand-subtle:   rgba(107, 155, 250, 0.10);
-    --brand-border:   rgba(107, 155, 250, 0.25);
+    /* Sage lightened for legibility on dark surfaces */
+    --brand-logo:      #DCFED8;
+    --brand-cta:       #DCFED8;
+    --brand-cta-hover: #C5EBBF;
+    --brand-cta-text:  #0B0E1C;
+    --brand-cta-ring:  rgba(220, 254, 216, 0.30);
+    --brand:           var(--brand-cta);
+    --brand-hover:     var(--brand-cta-hover);
+    --brand-subtle:    rgba(220, 254, 216, 0.10);
+    --brand-border:    rgba(220, 254, 216, 0.25);
   }
 }

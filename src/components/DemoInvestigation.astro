@@ -43,7 +43,7 @@ const confidenceLabel: Record<'high' | 'medium' | 'low', string> = {
 
 /** Same alert framing for every hypothesis view */
 const reportAlertSummary =
-  'A <code>GET /api/external-tools/65/config</code> request in GKE (<code>runllm-prod</code>, ' +
+  'A <code>GET /api/external-tools/65/config</code> request in GKE (<code>herald-prod</code>, ' +
   '<code>app/server</code>, <code>us-central1</code>) returned HTTP 500 due to a Pydantic validation ' +
   'failure when parsing Jira external tool config from Vault (GCP Errors).';
 
@@ -73,7 +73,7 @@ const toolCallsA: DemoToolCall[] = [
   {
     tool: 'Grafana · Prometheus query',
     callBlock: `POST /api/ds/query HTTP/1.1
-Host: grafana.runllm.internal
+Host: grafana.herald.internal
 Content-Type: application/json
 Cookie: grafana_session=***
 
@@ -81,7 +81,7 @@ Cookie: grafana_session=***
   "queries": [
     {
       "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-      "expr": "sum(rate(http_server_requests_seconds_count{cluster=\\"runllm-prod\\",job=\\"app/server\\",route=\\"/api/external-tools/65/config\\",status=\\"500\\"}[5m]))",
+      "expr": "sum(rate(http_server_requests_seconds_count{cluster=\\"herald-prod\\",job=\\"app/server\\",route=\\"/api/external-tools/65/config\\",status=\\"500\\"}[5m]))",
       "refId": "A",
       "legendFormat": "500s — route"
     }
@@ -121,7 +121,7 @@ Cookie: grafana_session=***
 const toolCallsB: DemoToolCall[] = [
   {
     tool: 'Vault · KV v2 read',
-    callBlock: `$ export VAULT_ADDR=https://vault.runllm.internal:8200
+    callBlock: `$ export VAULT_ADDR=https://vault.herald.internal:8200
 $ vault kv get -mount=secret -format=json external-tools/65/jira`,
     resultSummary:
       'JSON decodes cleanly. Top-level keys include <code>jira_pat</code>, <code>api_version</code>, and <code>fast_thread_token</code> — the same names surfaced in the Pydantic <code>extra_forbidden</code> list.',
@@ -159,8 +159,8 @@ X-Request-Id: 8f3c1a2b-4d5e-6f70-8a9b-0c1d2e3f4a5b
 
 {
   "account_id": "712020:deadbeef-cafe-babe-0000-111122223333",
-  "email": "runllm-jira-bot@acme.corp",
-  "display_name": "RunLLM Jira Integration",
+  "email": "herald-jira-bot@acme.corp",
+  "display_name": "${brand.name} Jira Integration",
   "active": true,
   "time_zone": "Etc/UTC"
 }`,
@@ -202,7 +202,7 @@ vault_secret_path: secret/data/external-tools/65/jira
     <header class="demo-inv-header">
       <p class="demo-inv-eyebrow">Sample investigation</p>
       <p class="demo-inv-disclosure" id="demo-inv-disclosure">
-        This is a real investigation performed on RunLLM&rsquo;s production infrastructure. Potentially sensitive
+        This is a real investigation performed on {brand.name}&rsquo;s production infrastructure. Potentially sensitive
         information has been redacted.
       </p>
       <h1 id="demo-inv-title" class="demo-inv-title" aria-describedby="demo-inv-disclosure">
@@ -223,14 +223,14 @@ vault_secret_path: secret/data/external-tools/65/jira
           </div>
           <div class="demo-block">
             <div class="demo-block-head">
-              <span class="demo-block-label">Triggered by RunLLM Predictive Issue Detection</span>
+              <span class="demo-block-label">Triggered by {brand.name} Predictive Issue Detection</span>
             </div>
             <div class="demo-trigger-box">
               <div class="demo-trigger-brand">
                 <span class="demo-trigger-meta">SOURCE: PREDICTIVE DETECTION</span>
                 <img
                   class="demo-trigger-mark"
-                  src="/favicon.svg"
+                  src={brand.logos.favicon}
                   alt=""
                   width="28"
                   height="28"
@@ -498,7 +498,7 @@ vault_secret_path: secret/data/external-tools/65/jira
                         decoding="async"
                       />
                       <span>
-                        Grafana &mdash; request &amp; route logs (<code>runllm-prod</code> /{' '}
+                        Grafana &mdash; request &amp; route logs (<code>herald-prod</code> /{' '}
                         <code>app/server</code>) tied to deploy window and 500 rate
                       </span>
                     </li>

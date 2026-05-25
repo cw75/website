@@ -1,12 +1,23 @@
 /**
  * Brand configuration — single source of truth for rebrand.
- * Update name, colors, fonts, and links here; nothing else changes.
+ * Update name, colors, fonts, logos, and links here; nothing else changes.
  */
 export const brand = {
-  name: "RunLLM",
+  /** Public-facing product name (marketing site, UI copy, meta titles). */
+  name: "Herald",
+
+  /** Legal entity — use in legal/policy pages only, not marketing UI. */
+  legalName: "RunLLM, Inc.",
+
   domain: "runllm.com",
   tagline: "Toil Less. Build More. Love Work.",
-  email: "sales@runllm.com",
+  email: "sales@herald.dev",
+
+  /** Suffix for blog `<title>` tags — `${pageTitle} | ${blogTitleSuffix}` */
+  blogTitleSuffix: "Herald Blog",
+
+  /** Prior product names to strip from CMS meta titles during migration. */
+  legacyNames: ["RunLLM"],
 
   cta: {
     primary: { label: "Book a Demo", href: "/contact" },
@@ -21,13 +32,29 @@ export const brand = {
   ],
 
   /**
-   * Core palette — swap hex values when rebranding.
-   * The CSS layer in Layout.astro reads these via inline style injection.
+   * Interim Direction 3 logo assets. Swap paths when final brand files land.
+   * Light mode → dark lockup on light surface; dark mode → white lockup.
+   * Note: lockup SVGs still render the legacy wordmark until final Herald files arrive.
+   */
+  logos: {
+    light: "/brand/direction-3/R3-Lockup-black.svg",
+    dark:  "/brand/direction-3/R3-Lockup-white.svg",
+    favicon: "/brand/direction-3/R3-Logo-black.svg",
+    /** Logomark on `--brand-cta` fills — white on dark sage (light mode). */
+    markOnBrandLight: "/brand/direction-3/R3-Logo-white.svg",
+    /** Logomark on `--brand-cta` fills — black on light sage (dark mode). */
+    markOnBrandDark: "/brand/direction-3/R3-Logo-black.svg",
+  },
+
+  /**
+   * Core palette — mirrors src/styles/tokens.css for reference.
+   * CSS tokens are the runtime source of truth.
    */
   colors: {
-    brand:          "#0A40FF",
-    brandDark:      "#6B9BFA", /* lightened for legibility on dark surfaces */
-    brandDarkHover: "#90B4FC",
+    brand:          "#4C604A",
+    brandHover:     "#3D4D3B",
+    brandDark:      "#DCFED8",
+    brandDarkHover: "#C5EBBF",
   },
 
   /**

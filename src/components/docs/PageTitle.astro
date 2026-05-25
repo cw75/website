@@ -1,4 +1,6 @@
 ---
+import { brand } from '@/config/brand';
+
 /**
  * Docs page title with breadcrumbs above the H1.
  * Mirrors the marketing-site Breadcrumb pattern from STYLE.md
@@ -49,7 +51,7 @@ const integrationLogos: Record<string, { src: string; alt: string }> = {
   'opsgenie': { src: '/img/opsgenie-logo.svg', alt: 'Opsgenie logo' },
   'pagerduty': { src: '/img/pagerduty-logo.svg', alt: 'PagerDuty logo' },
   'plain': { src: '/img/plain-logo.svg', alt: 'Plain logo' },
-  'runllm-scout': { src: '/img/runllm-blue.png', alt: 'RunLLM Scout logo' },
+  'herald-scout': { src: brand.logos.favicon, alt: `${brand.name} Scout logo` },
   'salesforce': { src: '/img/salesforce-logo.svg', alt: 'Salesforce logo' },
   'sentry': { src: '/img/sentry-logo.svg', alt: 'Sentry logo' },
   'sharepoint': { src: '/img/sharepoint-logo.svg', alt: 'SharePoint logo' },

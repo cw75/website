@@ -19,8 +19,8 @@ const shouldRenderSearch =
 <div class="docs-header">
   <a href="/" class="docs-header-logo" aria-label={brand.name}>
     <picture>
-      <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
-      <img src="/logo-light.png" alt={brand.name} height="20" />
+      <source srcset={brand.logos.dark} media="(prefers-color-scheme: dark)" />
+      <img src={brand.logos.light} alt={brand.name} height="20" />
     </picture>
   </a>
 
@@ -108,8 +108,8 @@ const shouldRenderSearch =
     display: inline-flex;
     align-items: center;
     padding: 0.5rem 1rem;
-    background: #0A40FF;
-    color: #fff;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-accent-text);
     border-radius: 8px;
     font-size: 0.875rem;
     font-weight: 600;
@@ -118,14 +118,7 @@ const shouldRenderSearch =
     transition: background 120ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   .docs-header-cta:hover {
-    background: #0830CC;
-  }
-  :global([data-theme='dark']) .docs-header-cta {
-    background: #6B9BFA;
-    color: #0B0E1C;
-  }
-  :global([data-theme='dark']) .docs-header-cta:hover {
-    background: #90B4FC;
+    background: var(--sl-color-accent-hover);
   }
 
   /* Tablet and below — hide marketing nav links; sidebar hamburger is preserved by Starlight */

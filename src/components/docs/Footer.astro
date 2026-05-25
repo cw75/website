@@ -26,12 +26,12 @@ const year = new Date().getFullYear();
     <div class="docs-site-footer-brand">
       <a href="/" aria-label={brand.name}>
         <picture>
-          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
-          <img src="/logo-light.png" alt={brand.name} height="20" />
+          <source srcset={brand.logos.dark} media="(prefers-color-scheme: dark)" />
+          <img src={brand.logos.light} alt={brand.name} height="20" />
         </picture>
       </a>
       <p class="docs-site-footer-tagline">{brand.tagline}</p>
-      <p class="docs-site-footer-copy">© {year} {brand.name}. All rights reserved.</p>
+      <p class="docs-site-footer-copy">© {year} {brand.legalName} All rights reserved.</p>
     </div>
 
     <div class="docs-site-footer-cols">
@@ -156,11 +156,11 @@ const year = new Date().getFullYear();
     color: var(--sl-color-text-accent);
   }
   .docs-site-footer-cta {
-    color: #0A40FF !important;
+    color: var(--sl-color-accent) !important;
     font-weight: 500;
   }
-  :global([data-theme='dark']) .docs-site-footer-cta {
-    color: #6B9BFA !important;
+  .docs-site-footer-cta:hover {
+    color: var(--sl-color-accent-hover) !important;
   }
 
   @media (max-width: 50rem) {

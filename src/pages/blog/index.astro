@@ -4,6 +4,7 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import BlogPostCard from '@/components/BlogPostCard.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
+import { brand } from '@/config/brand';
 
 const posts = await sanityClient.fetch(`
   *[_type == "post" && status == "published"] | order(coalesce(publishedAt, _updatedAt) desc) {
@@ -39,8 +40,8 @@ const featured = pinned;
 <Layout
   seo={{
     title: 'Blog',
-    titleMode: 'runllm-blog',
-    description: 'Insights on AI agents, SRE, and observability from the RunLLM team.',
+    titleMode: 'brand-blog',
+    description: `Insights on AI agents, SRE, and observability from the ${brand.name} team.`,
     canonical: Astro.url.href,
   }}
 >

@@ -7,6 +7,7 @@ import vercel from '@astrojs/vercel';
 import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from './src/lib/googleConsentMode.mjs';
 import { HUBSPOT_TRACKING_SCRIPT_SRC } from './src/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript } from './src/lib/gtmSnippet.mjs';
+import { brand } from './src/config/brand.ts';
 
 const shouldEmbedStudio = process.env.VERCEL !== '1';
 
@@ -27,7 +28,7 @@ const consentGtmHubspotStarlightHead = [
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://runllm.com',
+  site: `https://${brand.domain}`,
   adapter: vercel(),
   redirects: {
     '/li-tla': {
@@ -48,9 +49,9 @@ export default defineConfig({
         : {}),
     }),
     starlight({
-      title: 'RunLLM Docs',
+      title: `${brand.name} Docs`,
       logo: {
-        src: './src/assets/runllm-blue.png',
+        src: './src/assets/brand-logomark.svg',
       },
       customCss: ['./src/styles/docs.css'],
       head: [
@@ -103,7 +104,7 @@ export default defineConfig({
             { label: 'Opsgenie', link: '/docs/data-sources/sre-tools/opsgenie' },
             { label: 'PagerDuty', link: '/docs/data-sources/sre-tools/pagerduty' },
             { label: 'Plain', link: '/docs/data-sources/knowledge/plain' },
-            { label: 'RunLLM Scout', link: '/docs/data-sources/sre-tools/runllm-scout' },
+            { label: 'Herald Scout', link: '/docs/data-sources/sre-tools/herald-scout' },
             { label: 'Salesforce', link: '/docs/data-sources/knowledge/salesforce' },
             { label: 'Sentry', link: '/docs/data-sources/sre-tools/sentry' },
             { label: 'SharePoint', link: '/docs/data-sources/knowledge/sharepoint' },

@@ -9,12 +9,12 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <a href="/" aria-label={brand.name}>
         <picture>
-          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)" />
-          <img src="/logo-light.png" alt={brand.name} height="24" />
+          <source srcset={brand.logos.dark} media="(prefers-color-scheme: dark)" />
+          <img src={brand.logos.light} alt={brand.name} height="24" />
         </picture>
       </a>
       <p class="footer-tagline">{brand.tagline}</p>
-      <p class="footer-copy">© {year} {brand.name}. All rights reserved.</p>
+      <p class="footer-copy">© {year} {brand.legalName} All rights reserved.</p>
     </div>
 
     <div class="footer-cols">

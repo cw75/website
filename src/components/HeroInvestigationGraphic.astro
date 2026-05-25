@@ -1,0 +1,145 @@
+---
+/**
+ * Original hero product artifact — investigation panel with hypothesis cards.
+ * Preserved for easy switch-back via Hero `graphicVariant="investigation"`.
+ */
+import HypothesisBlock from './primitives/HypothesisBlock.astro';
+import type { Hypothesis } from './primitives/HypothesisBlock.astro';
+
+interface Props {
+  investigationChromeBreadcrumb: string;
+  investigationChromeTimestamp: string;
+  hypotheses: Hypothesis[];
+  hypothesisCaption: string;
+  hypothesisCaptionMoreHref?: string;
+  hypothesisCaptionMoreLabel?: string;
+}
+
+const {
+  investigationChromeBreadcrumb,
+  investigationChromeTimestamp,
+  hypotheses,
+  hypothesisCaption,
+  hypothesisCaptionMoreHref,
+  hypothesisCaptionMoreLabel = 'See more',
+} = Astro.props;
+---
+
+<div class="hero-investigation">
+  <div class="hero-investigation-frame">
+    <div class="hero-investigation-chrome">
+      <span class="hero-investigation-bc">{investigationChromeBreadcrumb}</span>
+      <span class="hero-investigation-ts">{investigationChromeTimestamp}</span>
+    </div>
+    <div class="hero-investigation-body">
+      <HypothesisBlock hypotheses={hypotheses} showCaption={false} embeddedInPanel />
+    </div>
+  </div>
+  {hypothesisCaption && (
+    <p class="hero-investigation-caption">
+      {hypothesisCaption}
+      {hypothesisCaptionMoreHref && (
+        <>
+          {" "}
+          <a href={hypothesisCaptionMoreHref} class="hero-investigation-caption-link">
+            {hypothesisCaptionMoreLabel}
+          </a>
+        </>
+      )}
+    </p>
+  )}
+</div>
+
+<style>
+  .hero-investigation {
+    box-sizing: border-box;
+    width: min(100%, calc(17 * var(--sp-10) * 1.1));
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .hero-investigation-frame {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    overflow: hidden;
+  }
+
+  .hero-investigation-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    min-height: 0;
+    padding-block: var(--sp-4);
+    padding-inline: var(--sp-5);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-investigation-bc {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-investigation-ts {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-investigation-body {
+    padding: 0;
+    background: var(--surface-raised);
+  }
+
+  .hero-investigation-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    padding-top: var(--sp-2);
+    padding-inline: var(--sp-1);
+  }
+
+  .hero-investigation-caption-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-investigation-caption-link:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .hero-investigation {
+      width: 100%;
+      max-width: none;
+    }
+
+    .hero-investigation-ts {
+      display: none;
+    }
+  }
+</style>

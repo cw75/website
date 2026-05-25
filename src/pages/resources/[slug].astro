@@ -6,6 +6,7 @@ import Customers from '@/components/Customers.astro';
 import ContactForm from '@/components/ContactForm.astro';
 import { sanityClient, urlFor } from '@/sanity/client';
 import { homepage } from '@/config/content';
+import { brand } from '@/config/brand';
 
 export async function getStaticPaths() {
   const pages = await sanityClient.fetch<Array<{ slug: string }>>(
@@ -24,7 +25,7 @@ if (!page) return Astro.redirect('/404');
 
 const customers = { intro: homepage.customers.intro, logos: homepage.customers.logos };
 
-const seoTitle   = page.seo?.title       ?? page.hero?.title ?? 'RunLLM';
+const seoTitle   = page.seo?.title       ?? page.hero?.title ?? brand.name;
 const seoDesc    = page.seo?.description ?? page.hero?.description ?? '';
 const seoOgImage = page.seo?.ogImage ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url() : undefined;
 ---

@@ -5,11 +5,11 @@ import { HUBSPOT_TRACKING_SCRIPT_SRC } from '@/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript, GTM_CONTAINER_ID } from '@/lib/gtmSnippet.mjs';
 
 /** How `<title>` is assembled from `title`. */
-type TitleMode = 'runllm' | 'runllm-blog' | 'plain';
+type TitleMode = 'brand' | 'brand-blog' | 'plain';
 
 interface SeoProps {
   title: string;
-  /** Default: `runllm` → `title | RunLLM`. Blog uses `runllm-blog`. */
+  /** Default: `brand` → `title | ${brand.name}`. Blog uses `brand-blog`. */
   titleMode?: TitleMode;
   description?: string;
   noindex?: boolean;
@@ -32,14 +32,32 @@ interface Props {
 
 /**
  * CMS and older builds stored meta titles like `About — RunLLM` or `Foo | RunLLM Blog`.
- * Strip those tails so we can apply a single uniform `… | RunLLM` / `… | RunLLM Blog`.
+ * Strip those tails so we can apply a single uniform title suffix from brand config.
  */
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function normalizeMarketingTitle(raw: string): string {
+  const namesToStrip = [brand.name, ...brand.legacyNames];
   let t = raw.trim();
-  // "RunLLM — The pitch" → keep the pitch part only
-  t = t.replace(/^\s*RunLLM\s*[—–-]\s*/i, '').trim();
-  const trailingBrand =
-    /\s*(?:\|\s*RunLLM(?:\s+Blog)?|[—–]\s*RunLLM|\s-\sRunLLM)\s*$/i;
+
+  for (const name of namesToStrip) {
+    const escaped = escapeRegExp(name);
+    t = t.replace(new RegExp(`^\\s*${escaped}\\s*[—–-]\\s*`, 'i'), '').trim();
+  }
+
+  const trailingPatterns = namesToStrip.flatMap((name) => {
+    const escaped = escapeRegExp(name);
+    return [
+      `\\|\\s*${escaped}(?:\\s+Blog)?`,
+      `[—–]\\s*${escaped}`,
+      `\\s-\\s${escaped}`,
+    ];
+  });
+  trailingPatterns.push(`\\|\\s*${escapeRegExp(brand.blogTitleSuffix)}`);
+  const trailingBrand = new RegExp(`\\s*(?:${trailingPatterns.join('|')})\\s*$`, 'i');
+
   let prev: string;
   do {
     prev = t;
@@ -53,14 +71,14 @@ const siteUrl = `https://${brand.domain}`;
 const defaultOgImageUrl = `${siteUrl}/og-default.svg`;
 const defaultDescription = 'Advanced AI agents for SRE teams.';
 
-const titleMode = seo.titleMode ?? 'runllm';
+const titleMode = seo.titleMode ?? 'brand';
 const pageTitle = titleMode === 'plain' ? seo.title.trim() : normalizeMarketingTitle(seo.title);
 const documentTitle =
   titleMode === 'plain'
     ? pageTitle
-    : titleMode === 'runllm-blog'
-      ? `${pageTitle} | RunLLM Blog`
-      : `${pageTitle} | RunLLM`;
+    : titleMode === 'brand-blog'
+      ? `${pageTitle} | ${brand.blogTitleSuffix}`
+      : `${pageTitle} | ${brand.name}`;
 
 const description = seo.description ?? defaultDescription;
 const noindex     = seo.noindex ?? false;
@@ -111,7 +129,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta name="twitter:description" content={twitterDescription} />
     <meta name="twitter:image" content={twitterImage} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={brand.logos.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={brand.fonts.googleFontsUrl} rel="stylesheet" />
@@ -205,7 +223,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
 
   .btn-primary {
     background: var(--brand);
-    color: #fff;
+    color: var(--brand-cta-text);
     border-color: var(--brand);
   }
   .btn-primary:hover {

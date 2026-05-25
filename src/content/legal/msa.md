@@ -7,7 +7,7 @@ description: RunLLM Master Subscription Agreement (Enterprise Terms) governing a
 
 These Enterprise Terms ("Agreement") establish binding conditions when Customer executes Order Forms referencing these terms. By signing an Order Form, authorized representatives confirm their authority to bind their respective organizations.
 
-**Company:** Aqueduct, Inc. d/b/a RunLLM ("RunLLM")
+**Company:** RunLLM, Inc. ("RunLLM")
 
 ---
 
