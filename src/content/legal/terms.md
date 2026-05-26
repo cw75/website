@@ -2,16 +2,18 @@
 title: Terms of Service
 effectiveDate: 2024-06-21
 lastUpdated: 2024-06-21
-description: RunLLM Terms of Service governing use of our AI-powered services.
+description: Herald Terms of Service governing use of our AI-powered services.
 ---
 
-These Terms of Service ("Terms") govern your access to and use of the services provided by RunLLM ("RunLLM," "we," "us," or "our"). By using our services, you agree to be bound by these Terms.
+**RunLLM Inc. (d/b/a Herald)**
+
+These Terms of Service ("Terms") govern your access to and use of the services provided by Herald ("we," "us," or "our"). By using our services, you agree to be bound by these Terms.
 
 **ARBITRATION NOTICE AND CLASS ACTION WAIVER:** EXCEPT FOR CERTAIN TYPES OF DISPUTES DESCRIBED BELOW, YOU AGREE THAT DISPUTES BETWEEN YOU AND US WILL BE RESOLVED BY BINDING, INDIVIDUAL ARBITRATION AND YOU WAIVE YOUR RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.
 
 ## 1. Acceptance of Terms
 
-By accessing or using RunLLM's services, you agree to be bound by these Terms. If you do not agree, do not use our services.
+By accessing or using Herald's services, you agree to be bound by these Terms. If you do not agree, do not use our services.
 
 We may modify these Terms at any time by providing notice via our website, email, or other means. Continued use of our services after changes constitutes acceptance of the updated Terms.
 
@@ -50,7 +52,7 @@ You retain ownership of content you contribute and warrant that you have all nec
 
 ## 6. Liability for Content
 
-RunLLM disclaims liability for information you or others post publicly or transmit privately through our services. You access all content at your own risk. We are not responsible for third-party links or services. You release us from liability arising from your interactions with third parties through our services.
+Herald disclaims liability for information you or others post publicly or transmit privately through our services. You access all content at your own risk. We are not responsible for third-party links or services. You release us from liability arising from your interactions with third parties through our services.
 
 Disputes between users remain between those users; we have no obligation to intervene.
 
@@ -82,7 +84,7 @@ If the amount to be charged varies from the pre-authorized amount (excluding tax
 
 ### 8.6 Auto-Renewal
 
-Paid services automatically renew unless you opt out through your account settings or by contacting us before the end of the current term. You will continue to have access through the end of the paid period; no prorated refunds will be issued. RunLLM will not refund fees already paid except as expressly provided in these Terms.
+Paid services automatically renew unless you opt out through your account settings or by contacting us before the end of the current term. You will continue to have access through the end of the paid period; no prorated refunds will be issued. Herald will not refund fees already paid except as expressly provided in these Terms.
 
 ### 8.7 Free Trials and Promotions
 
@@ -96,15 +98,15 @@ The following provisions survive termination: payment obligations, limitation of
 
 ## 10. Warranty Disclaimer
 
-RUNLLM AND ALL AFFILIATED PARTIES PROVIDE THE SERVICES AND ALL CONTENT ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE.
+HERALD AND ALL AFFILIATED PARTIES PROVIDE THE SERVICES AND ALL CONTENT ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE.
 
 ## 11. Limitation of Liability
 
-TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, RUNLLM AND ITS AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, BUSINESS INTERRUPTION, OR DATA LOSS. OUR AGGREGATE LIABILITY SHALL NOT EXCEED THE GREATER OF $100 OR THE AMOUNTS YOU HAVE PAID TO US IN THE PRECEDING 12 MONTHS.
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, HERALD AND ITS AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, BUSINESS INTERRUPTION, OR DATA LOSS. OUR AGGREGATE LIABILITY SHALL NOT EXCEED THE GREATER OF $100 OR THE AMOUNTS YOU HAVE PAID TO US IN THE PRECEDING 12 MONTHS.
 
 ## 12. Indemnification
 
-You agree to indemnify and hold harmless RunLLM and its affiliates, officers, agents, and employees from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising out of your use of our services or your violation of these Terms.
+You agree to indemnify and hold harmless Herald and its affiliates, officers, agents, and employees from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising out of your use of our services or your violation of these Terms.
 
 ## 13. Assignment
 
@@ -130,7 +132,7 @@ You may bring qualifying claims in small claims court in San Francisco County or
 
 ### 15.4 Jury Trial Waiver
 
-**YOU AND RUNLLM WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY.**
+**YOU AND HERALD WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY.**
 
 ### 15.5 Class Action Waiver
 
@@ -140,7 +142,7 @@ You may bring qualifying claims in small claims court in San Francisco County or
 
 You may opt out of this arbitration agreement by sending written notice within 30 days of first accepting these Terms to:
 
-RunLLM  
+Herald  
 282 2nd St, Suite 450  
 San Francisco, California 94105
 
@@ -156,16 +158,16 @@ If the class action waiver is found unenforceable, the entire arbitration sectio
 
 ## 16. Miscellaneous
 
-You are responsible for all applicable taxes. Our failure to exercise any right is not a waiver of that right. If any provision is found unenforceable, it will be limited to the minimum extent necessary and the remaining Terms will remain in effect. These Terms represent the complete agreement between you and RunLLM and supersede all prior understandings.
+You are responsible for all applicable taxes. Our failure to exercise any right is not a waiver of that right. If any provision is found unenforceable, it will be limited to the minimum extent necessary and the remaining Terms will remain in effect. These Terms represent the complete agreement between you and Herald and supersede all prior understandings.
 
 You are not our employee, agent, partner, or joint venturer, and you have no authority to bind us.
 
-There are no third-party beneficiaries to these Terms except as specified in the arbitration section with respect to RunLLM personnel.
+There are no third-party beneficiaries to these Terms except as specified in the arbitration section with respect to Herald personnel.
 
 ---
 
 **Contact us:**  
-RunLLM  
+Herald  
 16 N San Mateo Drive  
 San Mateo, California 94401  
 info@runllm.com

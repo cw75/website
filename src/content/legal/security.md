@@ -1,10 +1,12 @@
 ---
 title: Security
 lastUpdated: 2025-10-07
-description: RunLLM's security practices and commitments for protecting customer data.
+description: Herald's security practices and commitments for protecting customer data.
 ---
 
-At RunLLM, Inc., we are committed to maintaining the highest standards of security to protect our customers' data. Our security program is designed to meet SOC 2 Type II requirements.
+**RunLLM Inc. (d/b/a Herald)**
+
+Herald is committed to maintaining the highest standards of security to protect our customers' data. Our security program is designed to meet SOC 2 Type II requirements.
 
 ## Data Protection
 

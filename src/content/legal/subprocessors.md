@@ -1,10 +1,12 @@
 ---
 title: Subprocessors
 lastUpdated: 2025-05-16
-description: List of third-party subprocessors engaged by RunLLM to support platform operations.
+description: List of third-party subprocessors engaged by Herald to support platform operations.
 ---
 
-RunLLM engages the following subprocessors to support its platform operations. This list is updated when subprocessors are added or removed. Customers who have executed a [Data Processing Addendum](/legal/dpa) may object to new subprocessors per the terms described therein.
+**RunLLM Inc. (d/b/a Herald)**
+
+Herald engages the following subprocessors to support its platform operations. This list is updated when subprocessors are added or removed. Customers who have executed a [Data Processing Addendum](/legal/dpa) may object to new subprocessors per the terms described therein.
 
 | Subprocessor | Purpose |
 |---|---|

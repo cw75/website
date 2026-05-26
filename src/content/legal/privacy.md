@@ -2,18 +2,20 @@
 title: Privacy Policy
 effectiveDate: 2024-06-13
 lastUpdated: 2024-06-13
-description: RunLLM Privacy Policy describing how we collect, use, and disclose your personal data.
+description: Herald Privacy Policy describing how we collect, use, and disclose your personal data.
 ---
 
-RunLLM prioritizes user privacy. This policy outlines how we handle personal information when you access or use our Services. By using RunLLM Services, you acknowledge acceptance of these practices and consent to data collection and sharing as described.
+**RunLLM Inc. (d/b/a Herald)**
 
-Use of RunLLM Services remains subject to our [Terms of Service](/legal/terms), which incorporates this Privacy Policy. We may modify this policy periodically, notifying users through website notices, emails, or other communications. Continued use after changes constitutes acceptance.
+Herald prioritizes user privacy. This policy outlines how we handle personal information when you access or use our Services. By using Herald Services, you acknowledge acceptance of these practices and consent to data collection and sharing as described.
+
+Use of Herald Services remains subject to our [Terms of Service](/legal/terms), which incorporates this Privacy Policy. We may modify this policy periodically, notifying users through website notices, emails, or other communications. Continued use after changes constitutes acceptance.
 
 ---
 
 ## 1. What This Privacy Policy Covers
 
-This policy addresses how RunLLM handles Personal Data collected when you access or use our Services. "Personal Data" includes any information identifying or relating to an individual, including data referred to as personally identifiable information or personal information under applicable regulations. This policy excludes the practices of unaffiliated companies or individuals we do not manage.
+This policy addresses how Herald handles Personal Data collected when you access or use our Services. "Personal Data" includes any information identifying or relating to an individual, including data referred to as personally identifiable information or personal information under applicable regulations. This policy excludes the practices of unaffiliated companies or individuals we do not manage.
 
 ---
 
@@ -23,11 +25,11 @@ This policy addresses how RunLLM handles Personal Data collected when you access
 
 | Category | Examples | Third Parties Shared With |
 |---|---|---|
-| **Profile or Contact Data** | First and last name; email address | RunLLM customers you contact |
+| **Profile or Contact Data** | First and last name; email address | Herald customers you contact |
 | **Payment Data** | Payment card type; credit or debit card number | Service providers (Stripe, Inc.) |
 | **Device / IP Data** | IP address | None |
-| **Web Analytics** | Web page interactions; non-identifiable request IDs | RunLLM customers you contact |
-| **Social Network Data** | Email; usernames; IP address | RunLLM customers you contact |
+| **Web Analytics** | Web page interactions; non-identifiable request IDs | Herald customers you contact |
+| **Social Network Data** | Email; usernames; IP address | Herald customers you contact |
 
 ### Categories of Sources
 
@@ -57,13 +59,13 @@ This policy addresses how RunLLM handles Personal Data collected when you access
 
 **Corresponding with users**
 - Responding to user correspondence and requests
-- Sending information about RunLLM or the Services
+- Sending information about Herald or the Services
 - Sending emails and communications according to your preferences
 
 **Meeting legal requirements and enforcing legal terms**
 - Fulfilling legal obligations under law, regulations, court orders, or legal processes
 - Preventing, detecting, and investigating security incidents and potentially illegal activities
-- Protecting the rights, property, or safety of users, RunLLM, or other parties
+- Protecting the rights, property, or safety of users, Herald, or other parties
 - Enforcing agreements with users
 
 We will not collect additional Personal Data categories or use collected data for materially different, unrelated, or incompatible purposes without providing prior notice.
@@ -80,7 +82,7 @@ These parties support Service provision or perform business functions on our beh
 
 **Business partners**
 
-Organizations providing Services in partnership with RunLLM, including our customers.
+Organizations providing Services in partnership with Herald, including our customers.
 
 **Legal obligations**
 

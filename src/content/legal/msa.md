@@ -2,18 +2,20 @@
 title: Master Subscription Agreement
 effectiveDate: 2024-03-29
 lastUpdated: 2024-03-29
-description: RunLLM Master Subscription Agreement (Enterprise Terms) governing access to and use of our services.
+description: Herald Master Subscription Agreement (Enterprise Terms) governing access to and use of our services.
 ---
+
+**RunLLM Inc. (d/b/a Herald)**
 
 These Enterprise Terms ("Agreement") establish binding conditions when Customer executes Order Forms referencing these terms. By signing an Order Form, authorized representatives confirm their authority to bind their respective organizations.
 
-**Company:** RunLLM, Inc. ("RunLLM")
+**Company:** RunLLM Inc. (d/b/a Herald) ("Herald")
 
 ---
 
 ## 1. Order Forms and Service Access
 
-RunLLM grants Customer a nonexclusive, limited, personal, nonsublicensable, nontransferable right to internally access the Services during the applicable Order Form term. Usage must comply with official Documentation and is restricted to internal business purposes only.
+Herald grants Customer a nonexclusive, limited, personal, nonsublicensable, nontransferable right to internally access the Services during the applicable Order Form term. Usage must comply with official Documentation and is restricted to internal business purposes only.
 
 Key restrictions:
 - Nonexclusive license
@@ -25,29 +27,29 @@ Key restrictions:
 
 ## 2. Implementation
 
-RunLLM provides standard implementation assistance only if specified in the Order Form. Additional services beyond agreed-upon hours are billed at RunLLM's then-current hourly rates for consultation.
+Herald provides standard implementation assistance only if specified in the Order Form. Additional services beyond agreed-upon hours are billed at Herald's then-current hourly rates for consultation.
 
 ---
 
 ## 3. Support and Service Levels
 
-RunLLM commits to commercially reasonable efforts to provide support, maintenance, and uptime consistent with industry standards, contingent on Customer's timely payment of fees.
+Herald commits to commercially reasonable efforts to provide support, maintenance, and uptime consistent with industry standards, contingent on Customer's timely payment of fees.
 
 ---
 
 ## 4. Service Updates
 
-Updates, enhancements, and fixes are provided without additional charge and automatically incorporated into the Services. RunLLM reserves discretion to modify the Services and will use commercially reasonable efforts to provide advance notice of material changes.
+Updates, enhancements, and fixes are provided without additional charge and automatically incorporated into the Services. Herald reserves discretion to modify the Services and will use commercially reasonable efforts to provide advance notice of material changes.
 
 ---
 
 ## 5. Ownership and Feedback
 
-### 5.1 RunLLM Ownership
-RunLLM retains all right, title, and interest in the Services, including all software, intellectual property, and derivative works. RunLLM maintains the right to develop competing products.
+### 5.1 Herald Ownership
+Herald retains all right, title, and interest in the Services, including all software, intellectual property, and derivative works. Herald maintains the right to develop competing products.
 
 ### 5.2 Customer Feedback
-Customer grants RunLLM a nonexclusive, worldwide, perpetual, irrevocable, transferable, sublicensable, royalty-free license to use any feedback provided for any purpose.
+Customer grants Herald a nonexclusive, worldwide, perpetual, irrevocable, transferable, sublicensable, royalty-free license to use any feedback provided for any purpose.
 
 ---
 
@@ -57,11 +59,11 @@ Customer grants RunLLM a nonexclusive, worldwide, perpetual, irrevocable, transf
 - Invoiced annually in advance unless otherwise specified in the Order Form
 - Due within 30 days of invoice in U.S. dollars
 - Past-due invoices accrue interest at 1.5% per month or the maximum rate permitted by law, whichever is lower
-- Customer is responsible for all applicable taxes, excluding RunLLM income taxes
+- Customer is responsible for all applicable taxes, excluding Herald income taxes
 - Fees are non-refundable and not subject to set-off
 
 ### 6.2 Overages
-Exceeding usage limits triggers pro-rata billing at Order Form rates or RunLLM's then-current standard overage rates. Renewal terms include additional fees for excess usage.
+Exceeding usage limits triggers pro-rata billing at Order Form rates or Herald's then-current standard overage rates. Renewal terms include additional fees for excess usage.
 
 ---
 
@@ -88,11 +90,11 @@ Customer shall not, directly or indirectly:
 Customer retains all right, title, and interest in Customer Data. Customer bears sole responsibility for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership of all Customer Data.
 
 ### 8.2 Representations
-Customer warrants that it possesses all rights necessary to provide Customer Data to RunLLM without infringement, violation, or misappropriation of any third-party rights.
+Customer warrants that it possesses all rights necessary to provide Customer Data to Herald without infringement, violation, or misappropriation of any third-party rights.
 
-### 8.3 RunLLM's Obligations
+### 8.3 Herald's Obligations
 - Maintains commercially reasonable efforts to protect the security and integrity of Customer Data
-- Not responsible for unauthorized access unless caused by RunLLM's gross negligence or willful misconduct
+- Not responsible for unauthorized access unless caused by Herald's gross negligence or willful misconduct
 - Complies with applicable data protection laws
 - Shall not sell personal data or use it for any commercial purpose beyond providing the Services
 
@@ -100,7 +102,7 @@ Customer warrants that it possesses all rights necessary to provide Customer Dat
 Customer Data may be irretrievably deleted if an account is 90 or more days delinquent.
 
 ### 8.5 Permitted Uses
-RunLLM may:
+Herald may:
 - Internally use and modify (but not disclose) Customer Data for the purpose of providing the Services
 - Generate and freely use Aggregated De-Identified Data, defined as aggregate, de-identified data that cannot in any way be linked specifically to Customer
 
@@ -115,12 +117,12 @@ RunLLM may:
 
 ### 9.2 Customer Responsibilities
 - Customer warrants possession of all rights, licenses, permissions, and consents necessary to connect Third-Party Integrations
-- Customer indemnifies RunLLM for claims arising from use of Third-Party Integrations
+- Customer indemnifies Herald for claims arising from use of Third-Party Integrations
 - Customer is solely responsible for procuring all necessary integration rights
 - All data exchanges with third-party services are governed by the applicable third-party terms
 
-### 9.3 RunLLM Disclaimers
-RunLLM cannot and does not guarantee continued incorporation of any specific integrations and makes no representations or warranties regarding Third-Party Integrations.
+### 9.3 Herald Disclaimers
+Herald cannot and does not guarantee continued incorporation of any specific integrations and makes no representations or warranties regarding Third-Party Integrations.
 
 ---
 
@@ -138,13 +140,13 @@ This Agreement commences on the date of the first Order Form and continues until
 Either party may terminate upon written notice if the breaching party fails to materially cure such breach within thirty (30) days of receiving written notice.
 
 ### 10.4 Suspension Rights
-RunLLM may suspend or limit access if:
+Herald may suspend or limit access if:
 - Customer's account is 60 or more days past due, or
 - Customer's usage causes or is likely to cause damage or degradation that interferes with other customers' access to the Services
 
 ### 10.5 Suspension Procedures
-- RunLLM will use reasonable good-faith efforts to resolve issues before suspending access
-- RunLLM will use commercially reasonable efforts to notify Customer of the nature of any degradation
+- Herald will use reasonable good-faith efforts to resolve issues before suspending access
+- Herald will use commercially reasonable efforts to notify Customer of the nature of any degradation
 - Access will be reinstated if Customer remediates the issue within 30 days of notice
 
 ### 10.6 Post-Termination
@@ -158,7 +160,7 @@ Provisions that survive termination include accrued payment obligations, ownersh
 Each party ("Indemnitor") shall defend, indemnify, and hold harmless the other party and its affiliates and each of their respective employees, contractors, directors, suppliers, and representatives from third-party liabilities and claims arising from:
 
 - (i) Customer Data or use of the Services (where Customer is Indemnitor)
-- (ii) Claims that the Services infringe a third party's intellectual property rights (where RunLLM is Indemnitor)
+- (ii) Claims that the Services infringe a third party's intellectual property rights (where Herald is Indemnitor)
 
 ### 11.2 Conditions
 To receive indemnification, the Indemnitee must:
@@ -166,12 +168,12 @@ To receive indemnification, the Indemnitee must:
 - (y) Grant the Indemnitor the option to assume sole control of the defense
 - (z) Provide reasonable information and assistance at the Indemnitor's expense
 
-### 11.3 RunLLM Exclusions
-RunLLM's indemnification obligations do not apply where claims arise from:
-1. Materials not created by RunLLM, including Customer Data
+### 11.3 Herald Exclusions
+Herald's indemnification obligations do not apply where claims arise from:
+1. Materials not created by Herald, including Customer Data
 2. Services built to Customer's specifications
 3. Customer's modification of the Services after delivery
-4. Customer combining the Services with non-RunLLM products where the injury arises from the combination
+4. Customer combining the Services with non-Herald products where the injury arises from the combination
 5. Customer continuing allegedly infringing activity after receiving notice
 6. Customer using the Services outside the scope of this Agreement
 
@@ -179,7 +181,7 @@ RunLLM's indemnification obligations do not apply where claims arise from:
 
 ## 12. Warranty Disclaimer
 
-THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE. RUNLLM DOES NOT WARRANT THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS.
+THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE. HERALD DOES NOT WARRANT THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS.
 
 ---
 
@@ -194,7 +196,7 @@ Neither party shall be liable for:
 - Bugs, viruses, trojans, or similar malicious code transmitted through the Services, regardless of source
 
 ### 13.3 Direct Damages Cap
-Each party's aggregate liability arising out of or related to this Agreement is capped at the total fees paid or payable by Customer to RunLLM in the twelve (12) months preceding the event giving rise to the claim.
+Each party's aggregate liability arising out of or related to this Agreement is capped at the total fees paid or payable by Customer to Herald in the twelve (12) months preceding the event giving rise to the claim.
 
 ---
 
@@ -216,7 +218,7 @@ This Agreement may only be amended by a written instrument executed by authorize
 Neither party is liable for performance failures caused by circumstances beyond reasonable control, including natural disasters, power failures, cyberattacks, acts of war or terrorism, labor disruptions, or governmental acts.
 
 ### 14.6 Assignment
-Neither party may assign this Agreement without the other's prior written consent, except that: (i) either party may assign to a successor-in-interest in connection with a merger, acquisition, or sale of all or substantially all of its assets; and (ii) RunLLM may use subcontractors in connection with delivering the Services.
+Neither party may assign this Agreement without the other's prior written consent, except that: (i) either party may assign to a successor-in-interest in connection with a merger, acquisition, or sale of all or substantially all of its assets; and (ii) Herald may use subcontractors in connection with delivering the Services.
 
 ### 14.7 Relationship of the Parties
 No agency, partnership, joint venture, or employment relationship is created by this Agreement. Neither party has authority to bind the other.

@@ -2,13 +2,15 @@
 title: Data Processing Addendum
 effectiveDate: 2026-03-03
 lastUpdated: 2026-03-03
-description: RunLLM Data Processing Addendum governing how we process personal data on behalf of customers.
+description: Herald Data Processing Addendum governing how we process personal data on behalf of customers.
 ---
 
-This Data Processing Addendum ("DPA") establishes terms for processing personal data on behalf of customers and is incorporated into the Agreement between RunLLM, Inc. ("Company") and the Customer.
+**RunLLM Inc. (d/b/a Herald)**
+
+This Data Processing Addendum ("DPA") establishes terms for processing personal data on behalf of customers and is incorporated into the Agreement between RunLLM Inc. (d/b/a Herald) ("Company") and the Customer.
 
 **Parties:**
-- **Company:** RunLLM, Inc., 16 N San Mateo Drive, San Mateo, CA 94401
+- **Company:** RunLLM Inc. (d/b/a Herald), 16 N San Mateo Drive, San Mateo, CA 94401
 - **Customer:** As defined in the executed Agreement
 
 ## 1. Definitions
@@ -272,7 +274,7 @@ For EU C-to-P and EU P-to-P Transfer Clauses purposes, Customer is the data expo
 
 **Data Exporter:** Customer, as defined in the order form
 
-**Data Importer:** RunLLM, Inc.
+**Data Importer:** RunLLM Inc. (d/b/a Herald)
 
 | Field | Details |
 |---|---|
