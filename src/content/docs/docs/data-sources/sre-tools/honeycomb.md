@@ -2,7 +2,7 @@
 title: "Honeycomb"
 ---
 
-Connect Honeycomb to give RunLLM's SRE agent access to your distributed tracing and observability data.
+Connect Honeycomb to give Herald's SRE agent access to your distributed tracing and observability data.
 
 | Parameter | Description |
 |-----------|-------------|

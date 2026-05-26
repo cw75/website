@@ -2,7 +2,7 @@
 title: "GCP Logging"
 ---
 
-Connect Google Cloud Logging to give RunLLM's SRE agent real-time access to your GCP logs. During incident investigations, the agent can query logs using GCP filter syntax and discover the structure of your logging environment.
+Connect Google Cloud Logging to give Herald's SRE agent real-time access to your GCP logs. During incident investigations, the agent can query logs using GCP filter syntax and discover the structure of your logging environment.
 
 **The agent can:**
 - Query logs using GCP filter syntax

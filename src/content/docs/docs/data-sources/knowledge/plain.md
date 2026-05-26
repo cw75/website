@@ -2,7 +2,7 @@
 title: "Plain"
 ---
 
-Ingest customer support threads from Plain to help RunLLM learn from your support conversations.
+Ingest customer support threads from Plain to help Herald learn from your support conversations.
 
 | Parameter | Description |
 |-----------|-------------|

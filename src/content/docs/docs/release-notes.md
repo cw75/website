@@ -132,7 +132,7 @@ For release notes prior to Feb 10th, 2026, contact [vikram@runllm.com](mailto:vi
 
 ### New Features
 
-- Buildkite integration — Connect your Buildkite pipelines for CI/CD visibility directly within RunLLM.
+- Buildkite integration — Connect your Buildkite pipelines for CI/CD visibility directly within Herald.
 - Hypothesis-driven investigations in Slack — The triage agent now systematically generates and tests hypotheses to root-cause issues faster.
 - QA mode for Slack triage agent — Test and validate triage agent behavior before deploying changes to production.
 - External tool settings modal — Configure external tool integrations from a dedicated settings UI.
@@ -254,7 +254,7 @@ For release notes prior to Feb 10th, 2026, contact [vikram@runllm.com](mailto:vi
 
 ### New Features
 
-- Self-hosted JIRA Support — The ability to ingest data from self-hosted JIRA instances is now enabled in RunLLM.
+- Self-hosted JIRA Support — The ability to ingest data from self-hosted JIRA instances is now enabled in Herald.
 
 ### Misc
 

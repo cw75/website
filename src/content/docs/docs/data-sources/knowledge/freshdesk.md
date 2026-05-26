@@ -2,7 +2,7 @@
 title: "Freshdesk"
 ---
 
-Ingest support tickets from Freshdesk to help RunLLM learn from your customer conversations and resolutions.
+Ingest support tickets from Freshdesk to help Herald learn from your customer conversations and resolutions.
 
 | Parameter | Description |
 |-----------|-------------|

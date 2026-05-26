@@ -2,7 +2,7 @@
 title: "Sentry"
 ---
 
-Connect your Sentry account to give RunLLM's SRE agent direct access to your error tracking data. During incident investigations, the agent can pull up full issue details and stack traces from Sentry URLs without you having to copy-paste anything manually.
+Connect your Sentry account to give Herald's SRE agent direct access to your error tracking data. During incident investigations, the agent can pull up full issue details and stack traces from Sentry URLs without you having to copy-paste anything manually.
 
 **The agent can:**
 - Fetch issue details and error messages from a Sentry issue URL
@@ -22,6 +22,6 @@ Connect your Sentry account to give RunLLM's SRE agent direct access to your err
 
 :::tip[Create an internal integration, not a personal auth token]
 
-Sentry has two types of tokens: personal auth tokens and internal integration tokens. Use an **internal integration** token — it's scoped to your organization and lets you grant only the permissions RunLLM needs. Navigate to **Settings > Developer Settings > Internal Integrations**, create a new integration, and add the `Issue & Event: Read` permission scope.
+Sentry has two types of tokens: personal auth tokens and internal integration tokens. Use an **internal integration** token — it's scoped to your organization and lets you grant only the permissions Herald needs. Navigate to **Settings > Developer Settings > Internal Integrations**, create a new integration, and add the `Issue & Event: Read` permission scope.
 
 :::

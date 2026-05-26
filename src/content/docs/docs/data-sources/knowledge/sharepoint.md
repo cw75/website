@@ -2,7 +2,7 @@
 title: "SharePoint"
 ---
 
-Ingest documents from SharePoint to give RunLLM access to your organization's shared files and wikis. Requires an Azure app registration with the appropriate Microsoft Graph permissions.
+Ingest documents from SharePoint to give Herald access to your organization's shared files and wikis. Requires an Azure app registration with the appropriate Microsoft Graph permissions.
 
 | Parameter | Description |
 |-----------|-------------|

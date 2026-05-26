@@ -2,7 +2,7 @@
 title: "Jira"
 ---
 
-Ingest issues from Jira to provide RunLLM with context on bugs, tasks, and engineering work. Supports both Atlassian Cloud and on-premises instances.
+Ingest issues from Jira to provide Herald with context on bugs, tasks, and engineering work. Supports both Atlassian Cloud and on-premises instances.
 
 **For Atlassian Cloud:**
 
@@ -23,4 +23,4 @@ Ingest issues from Jira to provide RunLLM with context on bugs, tasks, and engin
 |-----------|-------------|
 | **Projects** | A list of Jira project keys to ingest issues from. If left empty, all accessible projects are ingested. |
 
-For Atlassian Cloud, once you hit `Save`, you will be redirected to the Jira app installation page. Select the right Jira site and install the RunLLM app; this requires admin permissions.
+For Atlassian Cloud, once you hit `Save`, you will be redirected to the Jira app installation page. Select the right Jira site and install the Herald app; this requires admin permissions.

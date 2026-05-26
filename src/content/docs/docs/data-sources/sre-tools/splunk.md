@@ -2,7 +2,7 @@
 title: "Splunk"
 ---
 
-Connect Splunk to give RunLLM's SRE agent access to your log data and saved searches.
+Connect Splunk to give Herald's SRE agent access to your log data and saved searches.
 
 | Parameter | Description |
 |-----------|-------------|

@@ -2,7 +2,7 @@
 title: "incident.io"
 ---
 
-Connect incident.io to give RunLLM's SRE agent access to your incident management data.
+Connect incident.io to give Herald's SRE agent access to your incident management data.
 
 | Parameter | Description |
 |-----------|-------------|

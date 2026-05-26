@@ -2,7 +2,7 @@
 title: "Grafana"
 ---
 
-Connect your Grafana instance to give RunLLM's SRE agent real-time access to your observability data. During incident investigations, the agent can query metrics, logs, and database data across all datasources configured in your Grafana environment.
+Connect your Grafana instance to give Herald's SRE agent real-time access to your observability data. During incident investigations, the agent can query metrics, logs, and database data across all datasources configured in your Grafana environment.
 
 **The agent can:**
 - Query Prometheus metrics using PromQL

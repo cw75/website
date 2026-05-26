@@ -2,7 +2,7 @@
 title: "Confluence"
 ---
 
-Ingest pages and spaces from Confluence to give RunLLM access to your team's internal documentation and wikis.
+Ingest pages and spaces from Confluence to give Herald access to your team's internal documentation and wikis.
 
 | Parameter | Description |
 |-----------|-------------|
@@ -16,4 +16,4 @@ Ingest pages and spaces from Confluence to give RunLLM access to your team's int
 |-----------|-------------|
 | **Ingest Child Pages** | If checked, nested child pages under the specified pages will also be crawled. |
 
-Once you hit `Save`, you will be redirected to the Confluence app installation page. Select the right Confluence site and install the RunLLM app; this requires admin permissions.
+Once you hit `Save`, you will be redirected to the Confluence app installation page. Select the right Confluence site and install the Herald app; this requires admin permissions.

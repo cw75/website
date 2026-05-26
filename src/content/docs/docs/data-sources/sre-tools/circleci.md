@@ -4,7 +4,7 @@ title: "CircleCI"
 
 ### CircleCI
 
-Connect CircleCI to give RunLLM's SRE agent access to your CI pipeline data. The integration is scoped to a single CircleCI **project slug** you configure. During incident investigations, the agent can inspect pipelines, workflows, jobs, artifacts, and test metadata via the CircleCI API.
+Connect CircleCI to give Herald's SRE agent access to your CI pipeline data. The integration is scoped to a single CircleCI **project slug** you configure. During incident investigations, the agent can inspect pipelines, workflows, jobs, artifacts, and test metadata via the CircleCI API.
 
 **The agent can:**
 - List recent pipelines (optionally filtered by branch) and fetch pipeline details by ID or pipeline number

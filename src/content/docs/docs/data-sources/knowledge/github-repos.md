@@ -7,7 +7,7 @@ Ingest code and documentation files from a GitHub repository, or all public repo
 | Parameter | Description |
 |-----------|-------------|
 | **Repo URL or Organization** | For a single repo, enter the full path including branch (e.g., `my-org/my-repo/tree/main`). To ingest all public repos in an org, enter just the org name (e.g., `my-org`). |
-| **Public repo** | Check this if the repository is public. Private repositories require the RunLLM GitHub app to be installed. |
+| **Public repo** | Check this if the repository is public. Private repositories require the Herald GitHub app to be installed. |
 | **Include images** | If checked, images in the repository are ingested and can be cited in responses. |
 | **Include only docs** | If checked, only `.md`, `.mdx`, and `.rst` files are ingested; all other file types are ignored. |
 

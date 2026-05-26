@@ -2,7 +2,7 @@
 title: "Salesforce"
 ---
 
-Ingest knowledge base articles and support cases from Salesforce Service Cloud to enrich RunLLM's understanding of your customer-facing content.
+Ingest knowledge base articles and support cases from Salesforce Service Cloud to enrich Herald's understanding of your customer-facing content.
 
 | Parameter | Description |
 |-----------|-------------|
@@ -10,4 +10,4 @@ Ingest knowledge base articles and support cases from Salesforce Service Cloud t
 | **Ingest Service Cloud Cases** | If checked, support cases are ingested. |
 | **Case history** | Number of days of case history to fetch. Enter `0` to skip case history. |
 
-Once you hit `Save`, you will be redirected to the Salesforce app installation page. Grant RunLLM the necessary permissions; this requires admin access.
+Once you hit `Save`, you will be redirected to the Salesforce app installation page. Grant Herald the necessary permissions; this requires admin access.

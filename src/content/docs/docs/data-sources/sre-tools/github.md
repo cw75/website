@@ -2,7 +2,7 @@
 title: "GitHub"
 ---
 
-Connect your GitHub repositories to give RunLLM's SRE agent direct access to your code. The agent clones the repositories at setup and keeps them up to date during investigations, enabling it to read code, trace history, and correlate recent changes with incidents.
+Connect your GitHub repositories to give Herald's SRE agent direct access to your code. The agent clones the repositories at setup and keeps them up to date during investigations, enabling it to read code, trace history, and correlate recent changes with incidents.
 
 GitHub is configured once from the unified `Add Integration` list. The same setup connects repository access for investigations and ingests issue and pull request context for your agent.
 
@@ -13,10 +13,10 @@ GitHub is configured once from the unified `Add Integration` list. The same setu
 
 | Parameter | Description |
 |-----------|-------------|
-| **Data source name** | A label for this GitHub connection in RunLLM. |
+| **Data source name** | A label for this GitHub connection in Herald. |
 | **Repository URLs** | One or more GitHub repository URLs from the same organization (e.g., `https://github.com/owner/repo`). |
 
-After submitting the form, authorize the RunLLM GitHub App for the repositories you selected. A personal access token is not required for the unified GitHub setup.
+After submitting the form, authorize the Herald GitHub App for the repositories you selected. A personal access token is not required for the unified GitHub setup.
 
 ::::note[Repository scope]
 

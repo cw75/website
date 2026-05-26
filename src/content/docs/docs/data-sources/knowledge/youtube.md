@@ -2,7 +2,7 @@
 title: "YouTube"
 ---
 
-Ingest content from a YouTube channel to give RunLLM access to your video library. RunLLM currently ingests video descriptions, titles, and transcripts.
+Ingest content from a YouTube channel to give Herald access to your video library. Herald currently ingests video descriptions, titles, and transcripts.
 
 | Parameter | Description |
 |-----------|-------------|

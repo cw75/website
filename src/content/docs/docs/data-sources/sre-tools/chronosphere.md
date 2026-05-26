@@ -2,7 +2,7 @@
 title: "Chronosphere"
 ---
 
-Connect Chronosphere to give RunLLM's SRE agent real-time access to your observability data. During incident investigations, the agent can query logs and metrics directly from your Chronosphere environment.
+Connect Chronosphere to give Herald's SRE agent real-time access to your observability data. During incident investigations, the agent can query logs and metrics directly from your Chronosphere environment.
 
 **The agent can:**
 - Fetch logs using Chronosphere log query syntax

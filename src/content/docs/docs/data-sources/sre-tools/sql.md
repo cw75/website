@@ -4,7 +4,7 @@ title: "SQL Database"
 
 ### SQL Database
 
-Connect a SQL database so RunLLM's SRE agent can run read-oriented queries during investigations. **Use a read-only database user** with the minimum permissions needed for troubleshooting.
+Connect a SQL database so Herald's SRE agent can run read-oriented queries during investigations. **Use a read-only database user** with the minimum permissions needed for troubleshooting.
 
 **The agent can:**
 - List tables in the connected database

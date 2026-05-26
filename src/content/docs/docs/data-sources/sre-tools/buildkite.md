@@ -2,7 +2,7 @@
 title: "Buildkite"
 ---
 
-Connect Buildkite to give RunLLM's SRE agent access to your CI/CD pipeline data. During incident investigations, the agent can surface build failures and pipeline status to help diagnose deployment-related issues.
+Connect Buildkite to give Herald's SRE agent access to your CI/CD pipeline data. During incident investigations, the agent can surface build failures and pipeline status to help diagnose deployment-related issues.
 
 **The agent can:**
 - List pipelines in your Buildkite organization

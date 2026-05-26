@@ -2,7 +2,7 @@
 title: "New Relic"
 ---
 
-Connect New Relic to give RunLLM's SRE agent real-time access to your observability data. During incident investigations, the agent can query your telemetry using NRQL to surface relevant metrics, traces, and alerts.
+Connect New Relic to give Herald's SRE agent real-time access to your observability data. During incident investigations, the agent can query your telemetry using NRQL to surface relevant metrics, traces, and alerts.
 
 **The agent can:**
 - Run NRQL queries against your New Relic account

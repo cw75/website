@@ -2,7 +2,7 @@
 title: "Zendesk"
 ---
 
-Ingest tickets and help center articles from Zendesk to give RunLLM context from your support history.
+Ingest tickets and help center articles from Zendesk to give Herald context from your support history.
 
 | Parameter | Description |
 |-----------|-------------|
@@ -16,4 +16,4 @@ Ingest tickets and help center articles from Zendesk to give RunLLM context from
 | **Tickets** | If checked, support tickets are ingested. |
 | **Articles** | If checked, Zendesk help center articles are ingested. |
 
-Once you hit `Save`, you will be redirected to the Zendesk app installation page. Select the right workspace and install the RunLLM app; this requires admin permissions.
+Once you hit `Save`, you will be redirected to the Zendesk app installation page. Select the right workspace and install the Herald app; this requires admin permissions.

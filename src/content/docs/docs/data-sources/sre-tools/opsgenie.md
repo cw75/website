@@ -2,7 +2,7 @@
 title: "Opsgenie"
 ---
 
-Connect Opsgenie to give RunLLM's SRE agent access to your alert data. During incident investigations, the agent can pull up full alert details to assist with triage and routing.
+Connect Opsgenie to give Herald's SRE agent access to your alert data. During incident investigations, the agent can pull up full alert details to assist with triage and routing.
 
 **The agent can:**
 - Fetch detailed alert information by alert ID

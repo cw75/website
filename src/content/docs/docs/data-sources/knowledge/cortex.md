@@ -2,7 +2,7 @@
 title: "Cortex"
 ---
 
-Connect Cortex to ingest your service catalog and engineering knowledge base into RunLLM.
+Connect Cortex to ingest your service catalog and engineering knowledge base into Herald.
 
 | Parameter | Description |
 |-----------|-------------|

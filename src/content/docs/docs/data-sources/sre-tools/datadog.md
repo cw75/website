@@ -2,7 +2,7 @@
 title: "Datadog"
 ---
 
-Connect your Datadog account to give RunLLM's SRE agent real-time access to your observability data. During incident investigations, the agent can search logs, query timeseries metrics, and explore metric metadata — all directly from your Datadog environment — without you having to copy-paste data manually.
+Connect your Datadog account to give Herald's SRE agent real-time access to your observability data. During incident investigations, the agent can search logs, query timeseries metrics, and explore metric metadata — all directly from your Datadog environment — without you having to copy-paste data manually.
 
 **The agent can:**
 - Search and filter logs using Datadog query syntax

@@ -2,7 +2,7 @@
 title: "Notion"
 ---
 
-Connect Notion to give RunLLM's SRE agent access to your workspace. During investigations, the agent can retrieve pages by URL to surface relevant runbooks, postmortems, and documentation.
+Connect Notion to give Herald's SRE agent access to your workspace. During investigations, the agent can retrieve pages by URL to surface relevant runbooks, postmortems, and documentation.
 
 **The agent can:**
 - Fetch the full content of Notion pages by URL

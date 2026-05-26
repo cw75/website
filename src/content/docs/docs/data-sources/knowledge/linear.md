@@ -2,7 +2,7 @@
 title: "Linear"
 ---
 
-Ingest issues from Linear to give RunLLM context on ongoing engineering work, bugs, and project status.
+Ingest issues from Linear to give Herald context on ongoing engineering work, bugs, and project status.
 
 | Parameter | Description |
 |-----------|-------------|

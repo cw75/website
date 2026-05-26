@@ -2,7 +2,7 @@
 title: "MotherDuck"
 ---
 
-Connect MotherDuck to give RunLLM's SRE agent the ability to query your cloud DuckDB databases. During investigations, the agent can run SQL to analyze data and surface relevant insights.
+Connect MotherDuck to give Herald's SRE agent the ability to query your cloud DuckDB databases. During investigations, the agent can run SQL to analyze data and surface relevant insights.
 
 **The agent can:**
 - Execute DuckDB SQL queries against your MotherDuck databases and return results as a table

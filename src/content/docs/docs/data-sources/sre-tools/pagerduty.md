@@ -2,7 +2,7 @@
 title: "PagerDuty"
 ---
 
-Connect your PagerDuty account to give RunLLM's SRE agent direct access to your incident data. During investigations, the agent can pull up full incident details — including title, status, priority, and notes — directly from a PagerDuty incident ID or URL.
+Connect your PagerDuty account to give Herald's SRE agent direct access to your incident data. During investigations, the agent can pull up full incident details — including title, status, priority, and notes — directly from a PagerDuty incident ID or URL.
 
 **The agent can:**
 - Fetch incident details (title, description, status, priority, and body notes) by incident ID

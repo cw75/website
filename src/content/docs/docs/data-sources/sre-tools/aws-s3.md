@@ -2,7 +2,7 @@
 title: "AWS S3"
 ---
 
-Connect your S3 buckets to give RunLLM's SRE agent access to stored files. During investigations, the agent can browse bucket contents and retrieve files — including extracting contents from zip archives.
+Connect your S3 buckets to give Herald's SRE agent access to stored files. During investigations, the agent can browse bucket contents and retrieve files — including extracting contents from zip archives.
 
 **The agent can:**
 - List files in an S3 bucket or path prefix
@@ -13,7 +13,7 @@ Connect your S3 buckets to give RunLLM's SRE agent access to stored files. Durin
 |-----------|-------------|
 | **AWS Access Key ID** | The access key ID for an IAM user with read access to the relevant S3 buckets. |
 | **AWS Secret Access Key** | The secret access key associated with the access key ID above. |
-| **Region** | The AWS region of your S3 bucket. Select **Auto-detect** to let RunLLM determine the region automatically — recommended for single-region setups. |
+| **Region** | The AWS region of your S3 bucket. Select **Auto-detect** to let Herald determine the region automatically — recommended for single-region setups. |
 
 **Optional parameters**
 

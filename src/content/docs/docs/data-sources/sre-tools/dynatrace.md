@@ -2,7 +2,7 @@
 title: "Dynatrace"
 ---
 
-Connect your Dynatrace environment to give RunLLM's SRE agent access to your application performance data.
+Connect your Dynatrace environment to give Herald's SRE agent access to your application performance data.
 
 | Parameter | Description |
 |-----------|-------------|

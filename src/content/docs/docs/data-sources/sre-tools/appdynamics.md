@@ -2,7 +2,7 @@
 title: "AppDynamics"
 ---
 
-Connect your AppDynamics controller to give RunLLM's SRE agent access to your application performance monitoring data.
+Connect your AppDynamics controller to give Herald's SRE agent access to your application performance monitoring data.
 
 | Parameter | Description |
 |-----------|-------------|
