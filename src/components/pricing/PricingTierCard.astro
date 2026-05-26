@@ -36,10 +36,6 @@ const { tier, fullWidthCta = true } = Astro.props;
         </>
       )}
     </div>
-    <p class="pricing-tier-credits">
-      <span class="pricing-tier-credits-value">{tier.creditLimit}</span>
-      {tier.creditLimit !== 'Custom' ? ' credits / user' : ' credits'}
-    </p>
   </header>
 
   <div class="pricing-tier-features">
@@ -137,18 +133,6 @@ const { tier, fullWidthCta = true } = Astro.props;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--text-tertiary);
-  }
-
-  .pricing-tier-credits {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-
-  .pricing-tier-credits-value {
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
   }
 
   .pricing-tier-features {

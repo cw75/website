@@ -13,7 +13,6 @@ export type PricingTier = {
   monthlyPrice: number | null;
   /** Per-user per-month price when billed annually; null if annual billing N/A. */
   annualPricePerMonth: number | null;
-  creditLimit: string;
   includesLabel?: string;
   features: string[];
   cta: { label: string; href: string; variant: 'primary' | 'ghost' };
@@ -27,12 +26,11 @@ export const pricingTiers: PricingTier[] = [
     name: 'Hobby',
     monthlyPrice: 0,
     annualPricePerMonth: null,
-    creditLimit: '50',
     features: [
+      'Limited Agent use',
       'No credit card required',
       'Herald CLI Agent',
       'Local integrations',
-      'Limited agent requests',
     ],
     cta: { label: 'Get started', href: '/contact', variant: 'ghost' },
   },
@@ -41,7 +39,6 @@ export const pricingTiers: PricingTier[] = [
     name: 'Individual',
     monthlyPrice: 20,
     annualPricePerMonth: 16,
-    creditLimit: '100',
     includesLabel: 'Everything in Hobby, plus:',
     features: [
       'Extended limits on Agent',
@@ -57,7 +54,6 @@ export const pricingTiers: PricingTier[] = [
     name: 'Teams',
     monthlyPrice: 40,
     annualPricePerMonth: 32,
-    creditLimit: '250',
     includesLabel: 'Everything in Individual, plus:',
     features: [
       'Herald Slack / Teams Agent',
@@ -77,7 +73,6 @@ export const pricingTiers: PricingTier[] = [
     priceLabel: 'Custom',
     monthlyPrice: null,
     annualPricePerMonth: null,
-    creditLimit: 'Custom',
     includesLabel: 'Everything in Teams, plus:',
     features: [
       'Pooled usage',
