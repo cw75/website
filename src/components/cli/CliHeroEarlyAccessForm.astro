@@ -88,7 +88,8 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
   </div>
   <p class="cli-hero-error" id={emailErrorId} role="alert" aria-live="polite"></p>
   <p class="cli-hero-success" id={successId} aria-live="polite" hidden>
-    Application received — we'll be in touch.
+    <span class="cli-hero-success-icon" aria-hidden="true">✓</span>
+    Thanks! We'll be in touch shortly.
   </p>
 </form>
 
@@ -292,10 +293,23 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
   }
 
   .cli-hero-success {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     margin: var(--sp-3) 0 0;
-    font-size: var(--text-sm);
-    line-height: var(--lh-sm);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
     color: var(--signal-green-fg);
+    background: var(--signal-green-bg);
+    border-radius: var(--radius-sm);
+  }
+
+  .cli-hero-success-icon {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    line-height: 1;
   }
 
   .visually-hidden {

@@ -37,6 +37,10 @@ export default defineConfig({
       status: 301,
       destination: '/lp/linkedin',
     },
+    '/CLI': {
+      status: 301,
+      destination: '/cli',
+    },
   },
   integrations: [
     sanity({

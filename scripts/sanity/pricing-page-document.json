@@ -15,24 +15,32 @@
   },
   "faqs": [
     {
-      "question": "What counts as a credit?",
-      "answer": "Credits cover agent work—requests, investigations, RCA runs, and similar operations. Each plan includes a per-user monthly credit allowance; usage beyond that depends on your tier and billing setup."
+      "question": "What is the right plan for me?",
+      "answer": "For daily users, the Individual plan is recommended. The Teams plan is ideal for small teams and organizations, while the Enterprise plan serves larger organizations requiring invoicing, enhanced security, and enterprise terms."
     },
     {
-      "question": "Can I stay on Hobby without a credit card?",
-      "answer": "Yes. Hobby is free, requires no payment method, and includes the Herald CLI agent with local integrations and a limited number of agent requests per month."
+      "question": "How does RunLLM use my data?",
+      "answer": "RunLLM holds a SOC 2 Type II certification. We ensure your data remains safe and secure, guaranteeing it is never stored by our model providers or utilized for training purposes. For additional details, please visit our Trust Center."
     },
     {
-      "question": "What's the difference between Individual and Teams?",
-      "answer": "Individual adds higher credit limits and production features like predictive issue detection, on-demand RCA, and developer questions. Teams adds Slack and Teams agents, Herald Cloud Agent, SAML SSO, usage analytics, centralized billing, and OAuth/API cloud integrations."
+      "question": "What are my payment options?",
+      "answer": "All major debit and credit cards are accepted for Individual and Teams plans. If your organization requires invoicing, please get in touch with us to discuss our Enterprise options."
     },
     {
-      "question": "How does annual billing work?",
-      "answer": "Individual and Teams are 20% less per user per month when billed yearly. Toggle Yearly on the pricing table to see annual rates; your subscription is charged once per year at that discounted rate."
+      "question": "How do the credits included in my plan work?",
+      "answer": "Credits are used whenever the agent performs a task for you. This includes answering development or system health queries, providing on-demand RCAs for alerts or issues, or proactively identifying potential issues in your production system. You only use credits when the agent provides direct value."
     },
     {
-      "question": "When should we talk to sales?",
-      "answer": "Choose Enterprise when you need pooled usage, custom credit limits, invoice or PO billing, BYOK/BYOC, custom integrations, or a designated customer success contact. Reach out and we'll scope terms to your environment."
+      "question": "What happens if I exceed my credit limits in a month?",
+      "answer": "You can choose to pay-as-you-go at a slightly higher rate per credit, or you can upgrade your plan at any point to increase your monthly credit limit."
+    },
+    {
+      "question": "How can I see and manage RunLLM's usage in my organization?",
+      "answer": "For Teams and Enterprise plans, administrators can monitor credit usage through the Usage Dashboard."
+    },
+    {
+      "question": "How do I ask more questions or explore Enterprise pricing?",
+      "answer": "Please contact our team at sales@runllm.com for further inquiries."
     }
   ]
 }
