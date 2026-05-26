@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
+import AnnouncementBanner from '@/components/AnnouncementBanner.astro';
 import Hero from '@/components/Hero.astro';
 import Customers from '@/components/Customers.astro';
 import WhyOthers from '@/components/WhyOthers.astro';
@@ -71,6 +72,13 @@ const team = {
 const ctaBanner = await getGlobalCtaBanner();
 const blogSection = cms?.blog ?? null;
 
+const announcementText = cms?.announcementBanner?.text?.trim();
+const announcementLink = cms?.announcementBanner?.link?.trim();
+const announcementBanner =
+  announcementText && announcementLink
+    ? { text: announcementText, link: announcementLink }
+    : null;
+
 /** Left side of `… | ${brand.name}`; strip legacy brand prefixes from CMS meta titles. */
 function homeDocumentTitle(raw: string | undefined): string {
   const fallback = 'The AI SRE That Plays Offense';
@@ -90,7 +98,10 @@ const canonical      = canonicalUrl(Astro.url);
 ---
 
 <Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
-  <Nav />
+  <header class="site-chrome">
+    {announcementBanner && <AnnouncementBanner {...announcementBanner} />}
+    <Nav />
+  </header>
   <main>
     <Hero {...hero} />
     <Customers {...customers} />
@@ -103,3 +114,15 @@ const canonical      = canonicalUrl(Astro.url);
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .site-chrome {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .site-chrome :global(.nav) {
+    position: static;
+  }
+</style>

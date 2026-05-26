@@ -1,0 +1,51 @@
+---
+import TerminalGraphicFrame from '@/components/cli/TerminalGraphicFrame.astro';
+
+interface Props {
+  installCommand?: string;
+  caption?: string;
+}
+
+const { installCommand = 'npm install herald', caption } = Astro.props;
+---
+
+<TerminalGraphicFrame ariaLabel="Herald CLI quickstart">
+  <div class="terminal-input-block terminal-input-block--stacked">
+    <div class="terminal-input-row">
+      <span class="terminal-input-prompt" aria-hidden="true">$</span>
+      <span class="terminal-input-text">{installCommand}</span>
+    </div>
+
+    <div class="terminal-input-row">
+      <span class="terminal-input-prompt" aria-hidden="true">$</span>
+      <span class="terminal-input-text">herald</span>
+    </div>
+  </div>
+
+  <div class="terminal-status" role="status">
+    <span class="terminal-status-marker" aria-hidden="true">◆</span>
+    Connecting to Grafana…
+  </div>
+
+  <div class="terminal-response">
+    <div class="terminal-success">
+      <span class="terminal-success-marker" aria-hidden="true">✓</span>
+      <span>Grafana connected</span>
+    </div>
+
+    <div class="terminal-success">
+      <span class="terminal-success-marker" aria-hidden="true">✓</span>
+      <span>Free usage available — no card required</span>
+    </div>
+  </div>
+
+  <div class="terminal-input-block terminal-input-block--idle">
+    <div class="terminal-input-row">
+      <span class="terminal-input-prompt" aria-hidden="true">&gt;</span>
+    </div>
+  </div>
+
+  {caption && (
+    <p slot="footer" class="hero-terminal-caption">{caption}</p>
+  )}
+</TerminalGraphicFrame>

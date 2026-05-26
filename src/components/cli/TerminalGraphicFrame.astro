@@ -1,0 +1,28 @@
+---
+interface Props {
+  ariaLabel: string;
+}
+
+const { ariaLabel } = Astro.props;
+---
+
+<div class="hero-terminal" aria-label={ariaLabel}>
+  <div class="hero-terminal-frame">
+    <div class="hero-terminal-chrome">
+      <span class="hero-terminal-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="hero-terminal-title">herald — zsh</span>
+    </div>
+
+    <div class="hero-terminal-body">
+      <slot />
+    </div>
+  </div>
+
+  <slot name="footer" />
+</div>
+
+<style is:global>
+  @import '../../styles/terminal-graphic.css';
+</style>

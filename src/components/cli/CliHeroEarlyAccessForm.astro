@@ -1,0 +1,328 @@
+---
+import { HUBSPOT_PORTAL_ID, HUBSPOT_FORM_ID } from '@/lib/hubspotTracking.mjs';
+import { brand } from '@/config/brand';
+
+interface Props {
+  submitLabel?: string;
+  location?: 'hero' | 'early_access';
+  hubspotPortalId?: string;
+  hubspotFormId?: string;
+  formsApiRegion?: '' | 'us' | 'eu';
+  hubspotSubmissionUrlOverride?: string;
+}
+
+const {
+  submitLabel = 'Get early access',
+  location = 'hero',
+  hubspotPortalId: portalProp,
+  hubspotFormId: formProp,
+  formsApiRegion: regionProp,
+  hubspotSubmissionUrlOverride: urlOverrideProp,
+} = Astro.props;
+
+const envPortal = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID as string | undefined;
+const envForm = import.meta.env.PUBLIC_HUBSPOT_FORM_ID as string | undefined;
+const envRegion = import.meta.env.PUBLIC_HUBSPOT_FORMS_API_REGION as 'us' | 'eu' | undefined;
+
+const hubspotPortalId = portalProp ?? envPortal ?? HUBSPOT_PORTAL_ID;
+const hubspotFormId = formProp ?? envForm ?? HUBSPOT_FORM_ID;
+const formsApiRegion =
+  regionProp !== undefined && regionProp !== ''
+    ? regionProp
+    : (envRegion ?? 'us');
+const hubspotSubmissionUrlOverride = urlOverrideProp;
+
+const BLOCKED_DOMAINS = [
+  'gmail.com', 'googlemail.com',
+  'yahoo.com', 'yahoo.co.uk', 'yahoo.fr', 'yahoo.de',
+  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr',
+  'outlook.com', 'live.com', 'msn.com',
+  'aol.com',
+  'icloud.com', 'me.com', 'mac.com',
+  'protonmail.com', 'proton.me',
+  'mail.com',
+  'yandex.com', 'yandex.ru',
+  'inbox.com', 'zoho.com',
+];
+
+const formId = `cli-${location}-early-access-form`;
+const fieldId = `cli-${location}-field`;
+const emailId = `cli-${location}-email`;
+const emailErrorId = `cli-${location}-email-error`;
+const successId = `cli-${location}-success`;
+const submitId = `cli-${location}-submit`;
+const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
+---
+
+<form
+  class="cli-hero-form"
+  id={formId}
+  novalidate
+  aria-label={`${brand.name} CLI early access — ${location === 'hero' ? 'hero' : 'early access section'}`}
+>
+  <div class="cli-hero-form-row">
+    <div class="cli-hero-field" id={fieldId}>
+      <label class="visually-hidden" for={emailId}>Work email</label>
+      <input
+        class="cli-hero-input"
+        id={emailId}
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="jane@company.com"
+        required
+      />
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg cli-hero-submit" id={submitId}>
+      <span class="cli-hero-submit-label">{submitLabel}</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3 8h10M9 4l4 4-4 4"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+  <p class="cli-hero-error" id={emailErrorId} role="alert" aria-live="polite"></p>
+  <p class="cli-hero-success" id={successId} aria-live="polite" hidden>
+    Application received — we'll be in touch.
+  </p>
+</form>
+
+<script
+  define:vars={{
+    formId,
+    fieldId,
+    emailId,
+    emailErrorId,
+    successId,
+    submitId,
+    formLocation,
+    hubspotPortalId,
+    hubspotFormId,
+    formsApiRegion,
+    hubspotSubmissionUrlOverride,
+    submitLabel,
+    BLOCKED_DOMAINS,
+  }}
+>
+  const form = document.getElementById(formId);
+  const emailInput = document.getElementById(emailId);
+  const fieldWrap = document.getElementById(fieldId);
+  const emailError = document.getElementById(emailErrorId);
+  const success = document.getElementById(successId);
+  const submit = document.getElementById(submitId);
+  const submitLabelEl = submit?.querySelector('.cli-hero-submit-label');
+
+  const EMAIL_RE = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+
+  function setEmailError(message) {
+    if (!emailError || !emailInput) return;
+    emailError.textContent = message;
+    emailInput.setAttribute('aria-invalid', message ? 'true' : 'false');
+    fieldWrap?.classList.toggle('cli-hero-field--error', !!message);
+  }
+
+  function validateEmail(raw) {
+    const email = (raw || '').trim().toLowerCase();
+    if (!email) {
+      setEmailError('required');
+      return null;
+    }
+    if (!EMAIL_RE.test(email)) {
+      setEmailError('invalid email address');
+      return null;
+    }
+    const domain = email.split('@')[1];
+    if (BLOCKED_DOMAINS.includes(domain)) {
+      setEmailError('work email required');
+      return null;
+    }
+    setEmailError('');
+    return email;
+  }
+
+  function hubspotSubmitUrl() {
+    if (hubspotSubmissionUrlOverride) return hubspotSubmissionUrlOverride;
+    const base =
+      formsApiRegion === 'eu'
+        ? 'https://api-eu1.hsforms.com'
+        : 'https://api.hsforms.com';
+    return `${base}/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
+  }
+
+  function trackFormSubmit() {
+    if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
+    window.pushSiteAnalyticsEvent('contact_form_submit', {
+      form_name: 'cli_early_access',
+      form_location: formLocation,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+      ...(hubspotFormId ? { hubspot_form_id: hubspotFormId } : {}),
+    });
+  }
+
+  async function submitToHubspot(email) {
+    const url = hubspotSubmitUrl();
+    const CONTACT_OBJECT_TYPE = '0-1';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: [
+          { objectTypeId: CONTACT_OBJECT_TYPE, name: 'email', value: email },
+        ],
+        context: { pageUri: window.location.href, pageName: document.title },
+      }),
+    });
+    if (!res.ok) throw new Error(`HubSpot error ${res.status}`);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = validateEmail(emailInput.value);
+    if (!email) return;
+
+    submit.disabled = true;
+    if (submitLabelEl) submitLabelEl.textContent = 'Sending…';
+
+    try {
+      if (hubspotSubmissionUrlOverride || (hubspotPortalId && hubspotFormId)) {
+        await submitToHubspot(email);
+      }
+
+      trackFormSubmit();
+
+      form.querySelector('.cli-hero-form-row').style.display = 'none';
+      success.hidden = false;
+    } catch (err) {
+      console.error('Hero form submission failed:', err);
+      submit.disabled = false;
+      if (submitLabelEl) submitLabelEl.textContent = submitLabel;
+      setEmailError('please retry or email us directly');
+    }
+  });
+
+  emailInput.addEventListener('input', () => setEmailError(''));
+</script>
+
+<style>
+  .cli-hero-form {
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .cli-hero-form-row {
+    display: flex;
+    align-items: stretch;
+    gap: var(--sp-6);
+    width: 100%;
+  }
+
+  .cli-hero-field {
+    flex: 0 1 18rem;
+    width: 18rem;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    min-height: 3.125rem;
+  }
+
+  .cli-hero-field--error .cli-hero-input {
+    border-color: var(--signal-red-fg);
+  }
+
+  /* Matches .field-input from ContactForm */
+  .cli-hero-input {
+    width: 100%;
+    padding: var(--sp-2) 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-default);
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .cli-hero-input::placeholder {
+    color: var(--text-tertiary);
+    font-style: italic;
+  }
+
+  .cli-hero-input:hover {
+    border-color: var(--border-hover);
+  }
+
+  .cli-hero-input:focus {
+    border-color: var(--brand-cta);
+  }
+
+  .cli-hero-submit {
+    flex-shrink: 0;
+    align-self: stretch;
+    height: auto;
+  }
+
+  .cli-hero-error {
+    margin: var(--sp-2) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--signal-red-fg);
+    min-height: 1em;
+  }
+
+  .cli-hero-error:not(:empty)::before {
+    content: '! ';
+  }
+
+  .cli-hero-success[hidden] {
+    display: none;
+  }
+
+  .cli-hero-success {
+    margin: var(--sp-3) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--signal-green-fg);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 768px) {
+    .cli-hero-form-row {
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .cli-hero-field {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+
+    .cli-hero-submit {
+      justify-content: center;
+    }
+  }
+</style>

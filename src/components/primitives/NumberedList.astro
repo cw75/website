@@ -10,6 +10,7 @@
 interface Item {
   title: string;
   description: string;
+  statusLabel?: string;
 }
 
 interface Props {
@@ -25,7 +26,12 @@ const { items } = Astro.props;
       <span class="row-number" aria-hidden="true">
         {String(i + 1).padStart(2, '0')}
       </span>
-      <span class="row-title">{item.title}</span>
+      <span class="row-title">
+        {item.title}
+        {item.statusLabel && (
+          <span class="row-status">{item.statusLabel}</span>
+        )}
+      </span>
       <span class="row-desc">{item.description}</span>
     </li>
   ))}
@@ -69,6 +75,16 @@ const { items } = Astro.props;
     line-height: var(--lh-base);
     font-weight: 600;
     color: var(--text-primary);
+  }
+
+  .row-status {
+    margin-left: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--text-tertiary);
   }
 
   .row-desc {

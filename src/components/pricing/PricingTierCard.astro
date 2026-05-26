@@ -1,0 +1,204 @@
+---
+import type { PricingTier } from '@/config/pricing';
+
+interface Props {
+  tier: PricingTier;
+  /** When true, CTA button stretches full width of the card (pricing page grid). */
+  fullWidthCta?: boolean;
+}
+
+const { tier, fullWidthCta = true } = Astro.props;
+---
+
+<article
+  class:list={['pricing-tier', tier.highlighted && 'pricing-tier--highlighted']}
+  data-tier={tier.id}
+  data-monthly={tier.monthlyPrice ?? ''}
+  data-annual={tier.annualPricePerMonth ?? ''}
+  data-custom={tier.priceLabel ? 'true' : 'false'}
+>
+  <header class="pricing-tier-header">
+    <h3 class="pricing-tier-name">{tier.name}</h3>
+    <div class="pricing-tier-price-wrap">
+      {tier.priceLabel ? (
+        <p class="pricing-tier-price pricing-tier-price--custom">{tier.priceLabel}</p>
+      ) : (
+        <>
+          <p class="pricing-tier-price">
+            <span class="pricing-tier-amount" data-price-display>
+              ${tier.monthlyPrice}
+            </span>
+            <span class="pricing-tier-period">/mo</span>
+          </p>
+          <p class="pricing-tier-billed" data-billed-note hidden>
+            billed annually
+          </p>
+        </>
+      )}
+    </div>
+    <p class="pricing-tier-credits">
+      <span class="pricing-tier-credits-value">{tier.creditLimit}</span>
+      {tier.creditLimit !== 'Custom' ? ' credits / user' : ' credits'}
+    </p>
+  </header>
+
+  <div class="pricing-tier-features">
+    {tier.includesLabel && (
+      <p class="pricing-tier-includes">{tier.includesLabel}</p>
+    )}
+    <ul class="pricing-tier-feature-list">
+      {tier.features.map((feature) => (
+        <li class="pricing-tier-feature">
+          <span class="pricing-tier-check" aria-hidden="true">✓</span>
+          {feature}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="pricing-tier-cta">
+    <a
+      href={tier.cta.href}
+      class:list={['btn', 'btn-lg', tier.cta.variant === 'primary' ? 'btn-primary' : 'btn-ghost', { 'pricing-tier-cta--full': fullWidthCta }]}
+      data-cta-location="pricing_tier"
+      data-pricing-tier={tier.id}
+    >
+      {tier.cta.label}
+    </a>
+  </div>
+</article>
+
+<style>
+  .pricing-tier {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--sp-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .pricing-tier--highlighted {
+    border-color: var(--border-default);
+  }
+
+  .pricing-tier-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .pricing-tier-name {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .pricing-tier-price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .pricing-tier-price {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.125rem;
+    line-height: 1;
+  }
+
+  .pricing-tier-amount {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .pricing-tier-price--custom {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .pricing-tier-period {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .pricing-tier-billed {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .pricing-tier-credits {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .pricing-tier-credits-value {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .pricing-tier-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-top: var(--sp-6);
+    flex: 1;
+  }
+
+  .pricing-tier-cta {
+    margin-top: var(--sp-6);
+  }
+
+  .pricing-tier-cta--full {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pricing-tier-includes {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+  }
+
+  .pricing-tier-feature-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .pricing-tier-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .pricing-tier-check {
+    flex-shrink: 0;
+    margin-top: 0.1em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+</style>

@@ -7,6 +7,28 @@ export default defineType({
   __experimental_actions: ['update', 'publish'],
   fields: [
     defineField({
+      name: 'announcementBanner',
+      title: 'Announcement Banner',
+      type: 'object',
+      description:
+        'Optional pinned banner at the top of the home page. Leave both fields empty to hide.',
+      fields: [
+        defineField({
+          name: 'text',
+          title: 'Text',
+          type: 'string',
+          description: 'Announcement copy shown before “See more”.',
+        }),
+        defineField({
+          name: 'link',
+          title: 'Link URL',
+          type: 'string',
+          description: 'Destination for the “See more →” link.',
+        }),
+      ],
+    }),
+
+    defineField({
       name: 'seo',
       title: 'SEO',
       type: 'object',

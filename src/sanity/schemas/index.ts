@@ -7,6 +7,7 @@ import aboutTeamMember from './aboutTeamMember';
 import aboutPage from './aboutPage';
 import pricingPage from './pricingPage';
 import productPage from './productPage';
+import cliPage from './cliPage';
 import landingPage from './landingPage';
 import resourcePage from './resourcePage';
 import hubspotFormSubmission from './hubspotFormSubmission';
@@ -18,6 +19,7 @@ export const schemaTypes = [
   aboutPage,
   pricingPage,
   productPage,
+  cliPage,
   landingPage,
   resourcePage,
   post,

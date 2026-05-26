@@ -1,0 +1,149 @@
+---
+/**
+ * CLI benefits — 2×2 grid with shared borders (same pattern as PricingHowGrid).
+ * Static layout; no hover animations.
+ */
+import CliBenefitIcon from '@/components/cli/CliBenefitIcon.astro';
+
+export interface CliBenefitItem {
+  title: string;
+  description?: string;
+  statusLabel?: string;
+}
+
+interface Props {
+  items: CliBenefitItem[];
+}
+
+const { items } = Astro.props;
+
+const ICON_KINDS = ['secure', 'runbooks', 'setup', 'byok'] as const;
+
+function iconKind(index: number): (typeof ICON_KINDS)[number] {
+  return ICON_KINDS[index] ?? 'secure';
+}
+---
+
+<div class="cli-benefits-grid">
+  {items.map((item, index) => (
+    <article class="cli-benefits-cell">
+      <div class="cli-benefits-cell-inner">
+        <span class="cli-benefits-icon-slot">
+          <CliBenefitIcon kind={iconKind(index)} />
+        </span>
+        <div class="cli-benefits-text">
+          <p class="cli-benefits-title">
+            {item.title}
+            {item.statusLabel && (
+              <span class="cli-benefits-status">{item.statusLabel}</span>
+            )}
+          </p>
+          {item.description && <p class="cli-benefits-desc">{item.description}</p>}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .cli-benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cli-benefits-cell {
+    box-sizing: border-box;
+    min-height: 3.5rem;
+    padding: clamp(var(--sp-5), 3vw, var(--sp-8));
+    border-color: var(--border-subtle);
+    border-style: solid;
+    border-width: 0;
+    border-bottom-width: 1px;
+  }
+
+  .cli-benefits-cell-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+
+  .cli-benefits-icon-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--surface-base);
+  }
+
+  .cli-benefits-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    min-width: 0;
+  }
+
+  .cli-benefits-title {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+  }
+
+  .cli-benefits-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem var(--sp-2);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--signal-amber-fg);
+    background: var(--signal-amber-bg);
+  }
+
+  .cli-benefits-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+    max-width: 42ch;
+  }
+
+  @media (min-width: 768px) {
+    .cli-benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .cli-benefits-cell:nth-child(2n + 1) {
+      border-right-width: 1px;
+    }
+
+    .cli-benefits-cell:nth-last-child(-n + 2) {
+      border-bottom-width: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cli-benefits-cell:last-child {
+      border-bottom-width: 0;
+    }
+  }
+</style>

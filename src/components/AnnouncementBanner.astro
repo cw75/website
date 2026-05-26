@@ -1,0 +1,72 @@
+---
+interface Props {
+  text: string;
+  link: string;
+}
+
+const { text, link } = Astro.props;
+---
+
+<div class="announcement-banner" role="region" aria-label="Announcement">
+  <div class="announcement-banner-inner container">
+    <p class="announcement-banner-text">
+      {text}.
+      <a href={link} class="announcement-banner-link">See more →</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .announcement-banner {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .announcement-banner-inner {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--sp-3);
+  }
+
+  .announcement-banner-text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .announcement-banner-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    white-space: nowrap;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .announcement-banner-link:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .announcement-banner-inner {
+      padding-block: var(--sp-2);
+    }
+
+    .announcement-banner-text {
+      font-size: 0.6875rem;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .announcement-banner-link {
+      white-space: normal;
+    }
+  }
+</style>
