@@ -230,11 +230,37 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     max-width: 100%;
     display: flex;
     align-items: center;
-    padding: 0;
+    padding: 0 var(--sp-3);
     min-height: 3.125rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    transition:
+      border-color var(--duration-fast) var(--ease-default),
+      background var(--duration-fast) var(--ease-default);
   }
 
-  .cli-hero-field--error .cli-hero-input {
+  @supports (background: color-mix(in srgb, white, black)) {
+    .cli-hero-field {
+      background: color-mix(in srgb, var(--border-subtle) 18%, var(--surface-raised));
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cli-hero-field {
+      background: var(--surface-overlay);
+    }
+  }
+
+  .cli-hero-field:hover {
+    border-color: var(--border-hover);
+  }
+
+  .cli-hero-field:focus-within {
+    border-color: var(--brand-cta);
+  }
+
+  .cli-hero-field--error {
     border-color: var(--signal-red-fg);
   }
 
@@ -244,7 +270,6 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     padding: var(--sp-2) 0;
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--border-default);
     border-radius: 0;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
@@ -253,20 +278,11 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     outline: none;
     -webkit-appearance: none;
     appearance: none;
-    transition: border-color var(--duration-fast) var(--ease-default);
   }
 
   .cli-hero-input::placeholder {
     color: var(--text-tertiary);
     font-style: italic;
-  }
-
-  .cli-hero-input:hover {
-    border-color: var(--border-hover);
-  }
-
-  .cli-hero-input:focus {
-    border-color: var(--brand-cta);
   }
 
   .cli-hero-submit {
