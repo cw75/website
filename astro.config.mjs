@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
 import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from './src/lib/googleConsentMode.mjs';
+import { DISABLE_HUBSPOT_BANNER_INLINE } from './src/lib/siteConsent.mjs';
 import { HUBSPOT_TRACKING_SCRIPT_SRC } from './src/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript } from './src/lib/gtmSnippet.mjs';
 import { buildAnalyticsListenersInline } from './src/lib/analyticsEvents.mjs';
@@ -16,6 +17,7 @@ const consentGtmHubspotStarlightHead = [
   { tag: /** @type {'script'} */ ('script'), attrs: {}, content: GOOGLE_CONSENT_MODE_HEAD_INLINE },
   { tag: /** @type {'script'} */ ('script'), attrs: {}, content: buildGtmHeadInlineScript() },
   { tag: /** @type {'script'} */ ('script'), attrs: {}, content: buildAnalyticsListenersInline(brand.email) },
+  { tag: /** @type {'script'} */ ('script'), attrs: {}, content: DISABLE_HUBSPOT_BANNER_INLINE },
   {
     tag: /** @type {'script'} */ ('script'),
     attrs: {

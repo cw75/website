@@ -8,10 +8,13 @@
 import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
+import ConsentBanner from '@/components/ConsentBanner.astro';
 import { brand } from '@/config/brand';
 
 const year = new Date().getFullYear();
 ---
+
+<ConsentBanner />
 
 <footer class="docs-footer-inner sl-flex">
   <div class="docs-meta sl-flex">
@@ -64,6 +67,11 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/legal/privacy">Privacy Policy</a></li>
           <li><a href="/legal/terms">Terms of Service</a></li>
+          <li>
+            <button type="button" class="docs-site-footer-consent" data-open-consent>
+              Cookie preferences
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -155,13 +163,23 @@ const year = new Date().getFullYear();
     text-transform: uppercase;
     color: var(--sl-color-gray-3);
   }
-  .docs-site-footer-col a {
+  .docs-site-footer-col a,
+  .docs-site-footer-consent {
     font-size: 0.875rem;
     color: var(--sl-color-gray-3);
     text-decoration: none;
     transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .docs-site-footer-col a:hover {
+  .docs-site-footer-consent {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+  .docs-site-footer-col a:hover,
+  .docs-site-footer-consent:hover {
     color: var(--sl-color-text-accent);
   }
   .docs-site-footer-cta {

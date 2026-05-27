@@ -54,6 +54,11 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/legal/privacy" class="footer-link">Privacy Policy</a></li>
           <li><a href="/legal/terms" class="footer-link">Terms of Service</a></li>
+          <li>
+            <button type="button" class="footer-link footer-consent-link" data-open-consent>
+              Cookie preferences
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -116,13 +121,23 @@ const year = new Date().getFullYear();
     color: var(--text-muted);
   }
 
-  .footer-link {
+  .footer-link,
+  .footer-consent-link {
     font-size: var(--text-sm);
     color: var(--text-muted);
     transition: color var(--duration) var(--ease);
   }
 
-  .footer-link:hover {
+  .footer-consent-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .footer-link:hover,
+  .footer-consent-link:hover {
     color: var(--text);
   }
 

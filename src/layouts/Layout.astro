@@ -4,6 +4,8 @@ import { GOOGLE_CONSENT_MODE_HEAD_INLINE } from '@/lib/googleConsentMode.mjs';
 import { HUBSPOT_TRACKING_SCRIPT_SRC } from '@/lib/hubspotTracking.mjs';
 import { buildGtmHeadInlineScript, GTM_CONTAINER_ID } from '@/lib/gtmSnippet.mjs';
 import AnalyticsListeners from '@/components/AnalyticsListeners.astro';
+import ConsentBanner from '@/components/ConsentBanner.astro';
+import { DISABLE_HUBSPOT_BANNER_INLINE } from '@/lib/siteConsent.mjs';
 
 /** How `<title>` is assembled from `title`. */
 type TitleMode = 'brand' | 'brand-blog' | 'plain';
@@ -104,6 +106,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline set:html={GOOGLE_CONSENT_MODE_HEAD_INLINE} />
     <script is:inline set:html={gtmHeadInline} />
+    <script is:inline set:html={DISABLE_HUBSPOT_BANNER_INLINE} />
     <!-- If you POST via Forms API, disable HubSpot “Collect data from website forms” (Settings → Marketing → Forms → Non-HubSpot Forms) or you’ll get duplicate submissions from tracking. -->
     <script
       type="text/javascript"
@@ -146,6 +149,7 @@ const gtmHeadInline = buildGtmHeadInlineScript();
       />
     </noscript>
     <slot />
+    <ConsentBanner />
     <AnalyticsListeners />
   </body>
 </html>

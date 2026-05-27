@@ -1,0 +1,172 @@
+---
+import { brand } from '@/config/brand';
+import { buildSiteConsentRuntimeInline } from '@/lib/siteConsent.mjs';
+---
+
+<div
+  id="herald-consent-banner"
+  class="consent-banner"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="consent-banner-title"
+  aria-describedby="consent-banner-desc"
+  aria-hidden="true"
+  inert
+  data-visible="false"
+>
+  <div class="consent-banner-panel">
+    <p class="consent-banner-eyebrow">Privacy</p>
+    <p id="consent-banner-title" class="consent-banner-title">Cookie preferences</p>
+    <p id="consent-banner-desc" class="consent-banner-desc">
+      {brand.name} uses cookies for analytics and marketing. You can accept or decline non-essential
+      cookies. See our <a href="/legal/privacy" class="consent-banner-inline-link">Privacy Policy</a> for
+      details.
+    </p>
+    <div class="consent-banner-actions">
+      <button type="button" class="btn btn-primary consent-banner-btn" data-consent-action="accept">
+        Accept
+      </button>
+      <button type="button" class="btn btn-ghost consent-banner-btn" data-consent-action="decline">
+        Decline
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline set:html={buildSiteConsentRuntimeInline()} />
+
+<script is:inline>
+  (function () {
+    var banner = document.getElementById('herald-consent-banner');
+    if (!banner) return;
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-consent-action]') : null;
+      if (!btn) return;
+
+      var action = btn.getAttribute('data-consent-action');
+      if (action === 'accept') {
+        window.applySiteConsent({ analytics: true, advertisement: true });
+      } else if (action === 'decline') {
+        window.applySiteConsent({ analytics: false, advertisement: false });
+      } else {
+        return;
+      }
+
+      window.closeSiteConsentBanner();
+    });
+  })();
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    z-index: 3000;
+    bottom: var(--sp-6);
+    right: var(--sp-6);
+    width: min(100% - var(--sp-8), 22rem);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(var(--sp-4));
+    transition:
+      opacity var(--duration-mid) var(--ease-default),
+      transform var(--duration-mid) var(--ease-default);
+  }
+
+  .consent-banner[data-visible='true'] {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .consent-banner-panel {
+    background: var(--surface-overlay);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .consent-banner-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .consent-banner-title {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .consent-banner-desc {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  .consent-banner-inline-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border-default);
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .consent-banner-inline-link:hover {
+    color: var(--text-primary);
+  }
+
+  .consent-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-1);
+  }
+
+  .consent-banner-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 6.5rem;
+  }
+
+  .consent-banner-btn:focus-visible {
+    outline: 3px solid var(--brand-cta-ring);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .consent-banner {
+      bottom: 0;
+      right: 0;
+      left: 0;
+      width: auto;
+      transform: translateY(100%);
+    }
+
+    .consent-banner[data-visible='true'] {
+      transform: translateY(0);
+    }
+
+    .consent-banner-panel {
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      border-bottom: none;
+      padding: var(--sp-4) var(--sp-5) var(--sp-5);
+    }
+
+    .consent-banner-actions {
+      flex-direction: column;
+    }
+
+    .consent-banner-btn {
+      width: 100%;
+    }
+  }
+</style>
