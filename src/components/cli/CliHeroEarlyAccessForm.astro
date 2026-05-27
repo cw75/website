@@ -89,7 +89,9 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
   <p class="cli-hero-error" id={emailErrorId} role="alert" aria-live="polite"></p>
   <p class="cli-hero-success" id={successId} aria-live="polite" hidden>
     <span class="cli-hero-success-icon" aria-hidden="true">✓</span>
-    Thanks! We'll be in touch shortly.
+    <span class="cli-hero-success-text" id={`${successId}-text`}>
+      Thanks! We'll be in touch shortly.
+    </span>
   </p>
 </form>
 
@@ -100,6 +102,7 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     emailId,
     emailErrorId,
     successId,
+    successTextId: `${successId}-text`,
     submitId,
     formLocation,
     hubspotPortalId,
@@ -115,6 +118,7 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
   const fieldWrap = document.getElementById(fieldId);
   const emailError = document.getElementById(emailErrorId);
   const success = document.getElementById(successId);
+  const successText = document.getElementById(successTextId);
   const submit = document.getElementById(submitId);
   const submitLabelEl = submit?.querySelector('.cli-hero-submit-label');
 
@@ -146,16 +150,7 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     return email;
   }
 
-  function hubspotSubmitUrl() {
-    if (hubspotSubmissionUrlOverride) return hubspotSubmissionUrlOverride;
-    const base =
-      formsApiRegion === 'eu'
-        ? 'https://api-eu1.hsforms.com'
-        : 'https://api.hsforms.com';
-    return `${base}/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
-  }
-
-  function trackFormSubmit() {
+  function trackFormSubmit(waitlistNumber) {
     if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
     window.pushSiteAnalyticsEvent('contact_form_submit', {
       form_name: 'cli_early_access',
@@ -163,23 +158,39 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
       page_location: window.location.href,
       page_path: window.location.pathname,
       ...(hubspotFormId ? { hubspot_form_id: hubspotFormId } : {}),
+      ...(waitlistNumber != null ? { waitlist_number: waitlistNumber } : {}),
     });
   }
 
-  async function submitToHubspot(email) {
-    const url = hubspotSubmitUrl();
-    const CONTACT_OBJECT_TYPE = '0-1';
-    const res = await fetch(url, {
+  async function submitToWaitlist(email) {
+    const res = await fetch('/api/cli-waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        fields: [
-          { objectTypeId: CONTACT_OBJECT_TYPE, name: 'email', value: email },
-        ],
-        context: { pageUri: window.location.href, pageName: document.title },
+        email,
+        formLocation,
+        pageUri: window.location.href,
+        pageName: document.title,
+        hubspotPortalId,
+        hubspotFormId,
+        formsApiRegion,
+        hubspotSubmissionUrlOverride,
       }),
     });
-    if (!res.ok) throw new Error(`HubSpot error ${res.status}`);
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data.waitlistNumber;
+  }
+
+  function showSuccess(waitlistNumber) {
+    if (successText && waitlistNumber != null) {
+      successText.textContent = `You're #${waitlistNumber} on the waitlist. We'll be in touch shortly.`;
+    }
+    form.querySelector('.cli-hero-form-row').style.display = 'none';
+    success.hidden = false;
   }
 
   form.addEventListener('submit', async (e) => {
@@ -192,14 +203,9 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     if (submitLabelEl) submitLabelEl.textContent = 'Sending…';
 
     try {
-      if (hubspotSubmissionUrlOverride || (hubspotPortalId && hubspotFormId)) {
-        await submitToHubspot(email);
-      }
-
-      trackFormSubmit();
-
-      form.querySelector('.cli-hero-form-row').style.display = 'none';
-      success.hidden = false;
+      const waitlistNumber = await submitToWaitlist(email);
+      trackFormSubmit(waitlistNumber);
+      showSuccess(waitlistNumber);
     } catch (err) {
       console.error('Hero form submission failed:', err);
       submit.disabled = false;

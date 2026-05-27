@@ -186,8 +186,8 @@ const formId = 'cli-early-access-form';
         <span class="success-exit" aria-hidden="true">exit 0</span>
         <span class="success-check" aria-hidden="true">✓</span>
       </p>
-      <p class="success-heading">Application received.</p>
-      <p class="success-sub">
+      <p class="success-heading" id="ea-success-heading">Application received.</p>
+      <p class="success-sub" id="ea-success-sub">
         Thanks for applying — we'll review your request and reach out directly if you're a fit for the beta.
       </p>
     </div>
@@ -292,16 +292,7 @@ const formId = 'cli-early-access-form';
     return { firstname, lastname, email, company, jobtitle: role, stack };
   }
 
-  function hubspotSubmitUrl() {
-    if (hubspotSubmissionUrlOverride) return hubspotSubmissionUrlOverride;
-    const base =
-      formsApiRegion === 'eu'
-        ? 'https://api-eu1.hsforms.com'
-        : 'https://api.hsforms.com';
-    return `${base}/submissions/v3/integration/submit/${hubspotPortalId}/${hubspotFormId}`;
-  }
-
-  function trackFormSubmit() {
+  function trackFormSubmit(waitlistNumber) {
     if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
     window.pushSiteAnalyticsEvent('contact_form_submit', {
       form_name: 'cli_early_access',
@@ -309,30 +300,47 @@ const formId = 'cli-early-access-form';
       page_location: window.location.href,
       page_path: window.location.pathname,
       ...(hubspotFormId ? { hubspot_form_id: hubspotFormId } : {}),
+      ...(waitlistNumber != null ? { waitlist_number: waitlistNumber } : {}),
     });
   }
 
-  async function submitToHubspot(data) {
-    const url = hubspotSubmitUrl();
-    const CONTACT_OBJECT_TYPE = '0-1';
-    const fields = Object.entries(data)
-      .filter(([, v]) => v !== '' && v != null)
-      .map(([name, value]) => ({
-        objectTypeId: CONTACT_OBJECT_TYPE,
-        name,
-        value: String(value),
-      }));
-
-    const res = await fetch(url, {
+  async function submitToWaitlist(payload) {
+    const res = await fetch('/api/cli-waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        fields,
-        context: { pageUri: window.location.href, pageName: document.title },
+        ...payload,
+        pageUri: window.location.href,
+        pageName: document.title,
+        hubspotPortalId,
+        hubspotFormId,
+        formsApiRegion,
+        hubspotSubmissionUrlOverride,
       }),
     });
 
-    if (!res.ok) throw new Error(`HubSpot error ${res.status}`);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data.waitlistNumber;
+  }
+
+  function showSuccess(waitlistNumber) {
+    const heading = document.getElementById('ea-success-heading');
+    const sub = document.getElementById('ea-success-sub');
+    if (heading && waitlistNumber != null) {
+      heading.textContent = `You're #${waitlistNumber} on the waitlist.`;
+    }
+    if (sub && waitlistNumber != null) {
+      sub.textContent = "Thanks for applying — we'll review your request and reach out directly if you're a fit for the beta.";
+    }
+
+    form.querySelector('.form-fields').style.display = 'none';
+    form.querySelector('.form-runbar').style.display = 'none';
+    const noteEl = form.querySelector('.form-note');
+    if (noteEl) noteEl.style.display = 'none';
+    success.hidden = false;
   }
 
   form.addEventListener('submit', async (e) => {
@@ -350,17 +358,9 @@ const formId = 'cli-early-access-form';
     const payload = submissionPayload(data);
 
     try {
-      if (hubspotSubmissionUrlOverride || (hubspotPortalId && hubspotFormId)) {
-        await submitToHubspot(payload);
-      }
-
-      trackFormSubmit();
-
-      form.querySelector('.form-fields').style.display = 'none';
-      form.querySelector('.form-runbar').style.display = 'none';
-      const noteEl = form.querySelector('.form-note');
-      if (noteEl) noteEl.style.display = 'none';
-      success.hidden = false;
+      const waitlistNumber = await submitToWaitlist(payload);
+      trackFormSubmit(waitlistNumber);
+      showSuccess(waitlistNumber);
     } catch (err) {
       console.error('Form submission failed:', err);
       submit.disabled = false;
