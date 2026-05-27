@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
-import { Redis } from '@upstash/redis';
 import {
   CLI_WAITLIST_REDIS_KEY,
+  createWaitlistRedis,
+  getWaitlistOffset,
   resolveHubspotConfig,
+  resolveUpstashCredentials,
   submitCliWaitlistToHubspot,
   validateWorkEmail,
 } from '@/lib/cliWaitlist.mjs';
@@ -11,23 +13,10 @@ export const prerender = false;
 
 const CONTACT_FIELDS = ['firstname', 'lastname', 'company', 'jobtitle', 'stack'] as const;
 
-function parseOffset() {
-  const raw = import.meta.env.CLI_WAITLIST_OFFSET;
-  if (raw == null || raw === '') return 0;
-  const n = Number.parseInt(String(raw), 10);
-  return Number.isFinite(n) ? n : 0;
-}
-
 async function nextWaitlistNumber() {
-  const url = import.meta.env.UPSTASH_REDIS_REST_URL;
-  const token = import.meta.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) {
-    throw new Error('Waitlist storage is not configured.');
-  }
-
-  const redis = Redis.fromEnv();
+  const redis = createWaitlistRedis();
   const counter = await redis.incr(CLI_WAITLIST_REDIS_KEY);
-  return counter + parseOffset();
+  return counter + getWaitlistOffset();
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -54,7 +43,11 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     waitlistNumber = await nextWaitlistNumber();
   } catch (error) {
-    console.error('[cli-waitlist] Failed to assign waitlist number:', error);
+    const hasUpstash = resolveUpstashCredentials() != null;
+    console.error('[cli-waitlist] Failed to assign waitlist number:', {
+      hasUpstash,
+      message: error instanceof Error ? error.message : String(error),
+    });
     return new Response(JSON.stringify({ error: 'Unable to assign a waitlist number. Please try again.' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json' },

@@ -1,32 +1,56 @@
+import { Redis } from '@upstash/redis';
 import { HUBSPOT_PORTAL_ID, HUBSPOT_FORM_ID } from '@/lib/hubspotTracking.mjs';
 
 export const CLI_WAITLIST_REDIS_KEY = 'cli-waitlist';
 
-export const BLOCKED_EMAIL_DOMAINS = [
-  'gmail.com',
-  'googlemail.com',
-  'yahoo.com',
-  'yahoo.co.uk',
-  'yahoo.fr',
-  'yahoo.de',
-  'hotmail.com',
-  'hotmail.co.uk',
-  'hotmail.fr',
-  'outlook.com',
-  'live.com',
-  'msn.com',
-  'aol.com',
-  'icloud.com',
-  'me.com',
-  'mac.com',
-  'protonmail.com',
-  'proton.me',
-  'mail.com',
-  'yandex.com',
-  'yandex.ru',
-  'inbox.com',
-  'zoho.com',
-];
+const UPSTASH_URL_KEYS = ['UPSTASH_REDIS_REST_URL', 'KV_REST_API_URL'];
+const UPSTASH_TOKEN_KEYS = ['UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_TOKEN'];
+
+function readEnv(name) {
+  return process.env[name] ?? import.meta.env[name];
+}
+
+/** @returns {{ url: string, token: string } | null} */
+export function resolveUpstashCredentials() {
+  for (let i = 0; i < UPSTASH_URL_KEYS.length; i += 1) {
+    const url = readEnv(UPSTASH_URL_KEYS[i]);
+    const token = readEnv(UPSTASH_TOKEN_KEYS[i]);
+    if (url && token) return { url, token };
+  }
+
+  // Vercel Storage can prefix vars with the resource name, e.g.
+  // UPSTASH_KV_CLI_WAITLIST_KV_REST_API_URL
+  for (const [key, value] of Object.entries(process.env)) {
+    if (!value) continue;
+    if (key.endsWith('_UPSTASH_REDIS_REST_URL')) {
+      const prefix = key.slice(0, -'_UPSTASH_REDIS_REST_URL'.length);
+      const token = process.env[`${prefix}_UPSTASH_REDIS_REST_TOKEN`];
+      if (token) return { url: value, token };
+    }
+    if (key.endsWith('_KV_REST_API_URL')) {
+      const prefix = key.slice(0, -'_KV_REST_API_URL'.length);
+      const token = process.env[`${prefix}_KV_REST_API_TOKEN`];
+      if (token) return { url: value, token };
+    }
+  }
+
+  return null;
+}
+
+export function createWaitlistRedis() {
+  const credentials = resolveUpstashCredentials();
+  if (!credentials) {
+    throw new Error('Waitlist storage is not configured.');
+  }
+  return new Redis(credentials);
+}
+
+export function getWaitlistOffset() {
+  const raw = readEnv('CLI_WAITLIST_OFFSET');
+  if (raw == null || raw === '') return 0;
+  const n = Number.parseInt(String(raw), 10);
+  return Number.isFinite(n) ? n : 0;
+}
 
 const EMAIL_RE = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
 
@@ -34,10 +58,6 @@ export function validateWorkEmail(raw) {
   const email = (raw || '').trim().toLowerCase();
   if (!email) return { ok: false, error: 'Email is required.' };
   if (!EMAIL_RE.test(email)) return { ok: false, error: 'Invalid email address.' };
-  const domain = email.split('@')[1];
-  if (BLOCKED_EMAIL_DOMAINS.includes(domain)) {
-    return { ok: false, error: 'Work email required.' };
-  }
   return { ok: true, email };
 }
 

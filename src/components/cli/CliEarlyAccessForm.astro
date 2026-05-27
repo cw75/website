@@ -32,19 +32,6 @@ const formsApiRegion =
     : (envRegion ?? 'us');
 const hubspotSubmissionUrlOverride = urlOverrideProp;
 
-const BLOCKED_DOMAINS = [
-  'gmail.com', 'googlemail.com',
-  'yahoo.com', 'yahoo.co.uk', 'yahoo.fr', 'yahoo.de',
-  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr',
-  'outlook.com', 'live.com', 'msn.com',
-  'aol.com',
-  'icloud.com', 'me.com', 'mac.com',
-  'protonmail.com', 'proton.me',
-  'mail.com',
-  'yandex.com', 'yandex.ru',
-  'inbox.com', 'zoho.com',
-];
-
 const formId = 'cli-early-access-form';
 ---
 
@@ -203,7 +190,6 @@ const formId = 'cli-early-access-form';
     formsApiRegion,
     hubspotSubmissionUrlOverride,
     submitLabel,
-    BLOCKED_DOMAINS,
   }}
 >
   const form    = document.getElementById(formId);
@@ -240,13 +226,7 @@ const formId = 'cli-early-access-form';
       fieldError('ea-email', 'invalid email address');
       ok = false;
     } else {
-      const domain = email.split('@')[1];
-      if (BLOCKED_DOMAINS.includes(domain)) {
-        fieldError('ea-email', 'work email required');
-        ok = false;
-      } else {
-        fieldError('ea-email', '');
-      }
+      fieldError('ea-email', '');
     }
 
     if (!(data.company || '').trim()) {

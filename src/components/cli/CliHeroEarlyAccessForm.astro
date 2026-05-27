@@ -32,19 +32,6 @@ const formsApiRegion =
     : (envRegion ?? 'us');
 const hubspotSubmissionUrlOverride = urlOverrideProp;
 
-const BLOCKED_DOMAINS = [
-  'gmail.com', 'googlemail.com',
-  'yahoo.com', 'yahoo.co.uk', 'yahoo.fr', 'yahoo.de',
-  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr',
-  'outlook.com', 'live.com', 'msn.com',
-  'aol.com',
-  'icloud.com', 'me.com', 'mac.com',
-  'protonmail.com', 'proton.me',
-  'mail.com',
-  'yandex.com', 'yandex.ru',
-  'inbox.com', 'zoho.com',
-];
-
 const formId = `cli-${location}-early-access-form`;
 const fieldId = `cli-${location}-field`;
 const emailId = `cli-${location}-email`;
@@ -110,7 +97,6 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     formsApiRegion,
     hubspotSubmissionUrlOverride,
     submitLabel,
-    BLOCKED_DOMAINS,
   }}
 >
   const form = document.getElementById(formId);
@@ -139,11 +125,6 @@ const formLocation = location === 'hero' ? 'cli_hero' : 'cli_early_access';
     }
     if (!EMAIL_RE.test(email)) {
       setEmailError('invalid email address');
-      return null;
-    }
-    const domain = email.split('@')[1];
-    if (BLOCKED_DOMAINS.includes(domain)) {
-      setEmailError('work email required');
       return null;
     }
     setEmailError('');
