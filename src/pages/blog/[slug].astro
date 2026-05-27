@@ -131,13 +131,30 @@ const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
           )}
 
           <div class="post-meta">
-            <div class="meta-line">
+            <div class="meta-line meta-line--authors">
               {allAuthors.map((author: any, i: number) => (
-                <span>
-                  {i > 0 && <span class="meta-sep"> · </span>}
-                  <span class="author-name">{author.name}</span>
-                  {author.role && <><span class="meta-sep"> · </span><span class="author-role">{author.role}</span></>}
-                </span>
+                <>
+                  {i > 0 && <span class="meta-sep meta-sep--authors" aria-hidden="true">·</span>}
+                  <span class="meta-author">
+                    {author.photo?.asset?.url && (
+                      <img
+                        src={urlFor(author.photo).width(56).height(56).fit('crop').url()}
+                        alt={author.name}
+                        class="author-avatar"
+                        loading="lazy"
+                      />
+                    )}
+                    <span class="meta-author-text">
+                      <span class="author-name">{author.name}</span>
+                      {author.role && (
+                        <>
+                          <span class="meta-sep">·</span>
+                          <span class="author-role">{author.role}</span>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                </>
               ))}
             </div>
             <div class="meta-line">
@@ -293,15 +310,34 @@ const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
     align-items: center;
   }
 
+  .meta-line--authors {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--sp-3);
+  }
+
   .meta-sep {
     margin-inline: var(--sp-1);
     color: var(--border-default);
   }
 
+  .meta-sep--authors {
+    margin-inline: var(--sp-2);
+  }
+
   .meta-author {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: var(--sp-3);
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .meta-author-text {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 0;
   }
 
   .author-avatar {
