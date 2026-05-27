@@ -174,8 +174,15 @@ const formId = 'cli-early-access-form';
         <span class="success-check" aria-hidden="true">✓</span>
       </p>
       <p class="success-heading" id="ea-success-heading">Application received.</p>
+      <div class="success-field" id="ea-success-position-wrap" hidden>
+        <div class="success-field-meta">
+          <span class="success-field-key">waitlist_position</span>
+          <span class="success-field-type">number</span>
+        </div>
+        <p class="success-value" id="ea-success-position"></p>
+      </div>
       <p class="success-sub" id="ea-success-sub">
-        Thanks for applying — we'll review your request and reach out directly if you're a fit for the beta.
+        follow-up queued — we'll reach out if you're a fit for the beta.
       </p>
     </div>
   </div>
@@ -307,13 +314,11 @@ const formId = 'cli-early-access-form';
   }
 
   function showSuccess(waitlistNumber) {
-    const heading = document.getElementById('ea-success-heading');
-    const sub = document.getElementById('ea-success-sub');
-    if (heading && waitlistNumber != null) {
-      heading.textContent = `You're #${waitlistNumber} on the waitlist.`;
-    }
-    if (sub && waitlistNumber != null) {
-      sub.textContent = "Thanks for applying — we'll review your request and reach out directly if you're a fit for the beta.";
+    const positionWrap = document.getElementById('ea-success-position-wrap');
+    const position = document.getElementById('ea-success-position');
+    if (positionWrap && position && waitlistNumber != null) {
+      position.textContent = String(waitlistNumber);
+      positionWrap.hidden = false;
     }
 
     form.querySelector('.form-fields').style.display = 'none';
@@ -593,17 +598,65 @@ const formId = 'cli-early-access-form';
   }
 
   .success-heading {
-    font-size: var(--text-xl);
-    line-height: var(--lh-xl);
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 500;
     color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+
+  .success-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .success-field[hidden] {
+    display: none;
+  }
+
+  .success-field-meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+  }
+
+  .success-field-key {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
+
+  .success-field-type {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+  }
+
+  .success-value {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    line-height: var(--lh-2xl);
+    font-weight: 500;
+    color: var(--signal-green-fg);
     letter-spacing: -0.02em;
   }
 
+  .success-value::before {
+    content: '#';
+    color: var(--text-tertiary);
+    font-weight: 400;
+  }
+
   .success-sub {
-    font-size: var(--text-sm);
-    line-height: var(--lh-sm);
-    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
   }
 
   .form-submit-error {
