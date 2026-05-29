@@ -62,7 +62,7 @@ The CLI can connect to the following local tools during setup or from `/config`.
 - Honeycomb
 
 :::note[Need another connection?]
-If there are other tools you want Herald to connect to, please reach out to kaveh@runllm.com and let us know.
+If there are other tools you want Herald to connect to, please reach out to kaveh@herald.dev and let us know.
 :::
 
 Available slash commands:
@@ -90,4 +90,4 @@ Bring your own LLM key support is coming soon. It will be handled as a model con
 
 The CLI runs on your local machine and uses your local repository, shell environment, and configured developer tools to gather context. Your existing credentials stay managed by those local tools.
 
-If you run into any issues, please reach out to us at support@runllm.com.
+If you run into any issues, please reach out to us at kaveh@herald.dev.
