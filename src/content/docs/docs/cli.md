@@ -6,13 +6,7 @@ The Herald CLI lets developers use Herald directly from a local terminal. Once i
 
 ## Install the CLI
 
-To try it out, first install `uv`:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Then install the npm package and start the CLI:
+Install the npm package and start the CLI:
 
 ```bash
 npm install -g @herald-ai/herald
