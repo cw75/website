@@ -39,6 +39,10 @@ export default defineConfig({
       status: 301,
       destination: '/lp/linkedin',
     },
+    '/enterprise-terms': {
+      status: 301,
+      destination: '/legal/msa',
+    },
   },
   integrations: [
     sanity({
