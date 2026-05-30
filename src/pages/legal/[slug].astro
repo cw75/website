@@ -18,7 +18,12 @@ const { doc } = Astro.props;
 const { Content } = await render(doc);
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
 <Layout seo={{ title: doc.data.title, description: doc.data.description, canonical: canonicalUrl(Astro.url) }}>

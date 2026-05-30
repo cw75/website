@@ -58,6 +58,16 @@ import { buildSiteConsentRuntimeInline } from '@/lib/siteConsent.mjs';
   })();
 </script>
 
+<style is:global>
+  /* HubSpot cookie UI is replaced by herald-consent-banner (also injected via GTM tag GTM-TX44QHS2). */
+  #hs_show_banner_button,
+  #hs-hud-cookie-settings,
+  #hs-cookie-settings-link,
+  #hs-banner-parent {
+    display: none !important;
+  }
+</style>
+
 <style>
   .consent-banner {
     position: fixed;

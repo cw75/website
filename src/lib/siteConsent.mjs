@@ -5,13 +5,38 @@ export const CONSENT_STORAGE_KEY = 'herald-consent-v1';
 /** Must run before HubSpot tracking / banner scripts load. */
 export const DISABLE_HUBSPOT_BANNER_INLINE = 'window.disableHubSpotCookieBanner=true;';
 
+/** HubSpot/GTM-injected cookie UI we replace with {@link ../components/ConsentBanner.astro}. */
+export const HUBSPOT_COOKIE_UI_SELECTORS = [
+  '#hs_show_banner_button',
+  '#hs-hud-cookie-settings',
+  '#hs-cookie-settings-link',
+  '#hs-banner-parent',
+];
+
 /**
  * Client-side consent runtime: persistence, Google Consent Mode, HubSpot bridge.
  * Loaded from {@link ../components/ConsentBanner.astro}.
  */
 export function buildSiteConsentRuntimeInline() {
+  const selectorsJson = JSON.stringify(HUBSPOT_COOKIE_UI_SELECTORS);
   return `(function(){
   var STORAGE_KEY=${JSON.stringify(CONSENT_STORAGE_KEY)};
+  var HUBSPOT_COOKIE_UI_SELECTORS=${selectorsJson};
+
+  function removeHubSpotCookieUi() {
+    HUBSPOT_COOKIE_UI_SELECTORS.forEach(function(sel) {
+      document.querySelectorAll(sel).forEach(function(el) {
+        el.remove();
+      });
+    });
+  }
+
+  function watchHubSpotCookieUi() {
+    removeHubSpotCookieUi();
+    if (!window.MutationObserver || !document.body) return;
+    var observer = new MutationObserver(removeHubSpotCookieUi);
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 
   function updateGoogleConsent(analytics, advertisement) {
     if (typeof gtag !== 'function') return;
@@ -91,8 +116,12 @@ export function buildSiteConsentRuntimeInline() {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initConsent);
+    document.addEventListener('DOMContentLoaded', function() {
+      watchHubSpotCookieUi();
+      initConsent();
+    });
   } else {
+    watchHubSpotCookieUi();
     initConsent();
   }
 

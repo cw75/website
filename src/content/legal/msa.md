@@ -1,233 +1,71 @@
 ---
-title: Master Subscription Agreement
-effectiveDate: 2024-03-29
-lastUpdated: 2024-03-29
-description: Herald Master Subscription Agreement (Enterprise Terms) governing access to and use of our services.
+title: Enterprise Terms
+lastUpdated: 2026-04-20
+description: Herald Enterprise Terms governing access to and use of our services.
 ---
 
-**RunLLM Inc. (d/b/a Herald)**
+PLEASE READ THESE ENTERPRISE TERMS (“TERMS”) CAREFULLY BEFORE USING THE SERVICES OFFERED BY RUNLLM, INC. (“HERALD”). BY MUTUALLY EXECUTING ONE OR MORE ORDER FORMS WITH HERALD WHICH REFERENCE THESE TERMS (EACH, AN “ORDER FORM”), YOU (“CUSTOMER”) AGREE TO BE BOUND BY THESE TERMS (TOGETHER WITH ALL ORDER FORMS, THE “AGREEMENT”) TO THE EXCLUSION OF ALL OTHER TERMS. IN ADDITION, ANY ONLINE ORDER FORM WHICH YOU SUBMIT VIA HERALD’S STANDARD ONLINE PROCESS AND WHICH IS ACCEPTED BY HERALD SHALL BE DEEMED TO BE MUTUALLY EXECUTED. IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF AN ENTITY, THEN YOU REPRESENT AND WARRANT THAT YOU ARE AUTHORIZED TO BIND SUCH ENTITY TO THE TERMS OF THIS AGREEMENT. IF THE TERMS OF THIS AGREEMENT ARE CONSIDERED AN OFFER, ACCEPTANCE IS EXPRESSLY LIMITED TO SUCH TERMS.
 
-These Enterprise Terms ("Agreement") establish binding conditions when Customer executes Order Forms referencing these terms. By signing an Order Form, authorized representatives confirm their authority to bind their respective organizations.
+## 1. Order Forms; Access to the Service.
 
-**Company:** RunLLM Inc. (d/b/a Herald) ("Herald")
+Upon mutual execution, each Order Form shall be incorporated into and form a part of the Agreement. For each Order Form, subject to Customer’s compliance with the terms and conditions of this Agreement (including any limitations and restrictions set forth on the applicable Order Form) Herald grants Customer a nonexclusive, limited, personal, nonsublicensable, nontransferable right and license to internally access and use the Herald product(s) and/or service(s) specified in such Order Form (collectively, the “Service,” or “Services”) during the applicable Order Form Term (as defined below) for the internal business purposes of Customer, only as provided herein and only in accordance with Herald’s applicable official user documentation for such Service (the “Documentation”).
 
----
+## 3. Implementation.
 
-## 1. Order Forms and Service Access
+Upon payment of any applicable fees set forth in each Order Form, Herald agrees to use reasonable commercial efforts to provide standard implementation assistance for the Service only if and to the extent such assistance is set forth on such Order Form (“Implementation Assistance”). If Herald provides Implementation Assistance in excess of any agreed-upon hours estimate, or if Herald otherwise provides additional services beyond those agreed in an Order Form, Customer will pay Herald at its then-current hourly rates for consultation.
 
-Herald grants Customer a nonexclusive, limited, personal, nonsublicensable, nontransferable right to internally access the Services during the applicable Order Form term. Usage must comply with official Documentation and is restricted to internal business purposes only.
+## 3. Support; Service Levels.
 
-Key restrictions:
-- Nonexclusive license
-- Internal use only
-- Limited to documented purposes
-- Nontransferable rights
+Subject to Customer’s payment of all applicable fees, Herald shall make commercially reasonable effort to provide support, maintenance, and uptime for each Service in accordance with industry standards.
 
----
+## 4. Service Updates.
 
-## 2. Implementation
+From time to time, Herald may provide upgrades, patches, enhancements, or fixes for the Services to its customers generally without additional charge (“Updates”), and such Updates will become part of the Services and subject to this Agreement; provided that Herald shall have no obligation under this Agreement or otherwise to provide any such Updates. Customer understands that Herald may make improvements and modifications to the Services at any time in its sole discretion; provided that Herald shall use commercially reasonable efforts to give Customer reasonable prior notice of any major changes.
 
-Herald provides standard implementation assistance only if specified in the Order Form. Additional services beyond agreed-upon hours are billed at Herald's then-current hourly rates for consultation.
+## 5. Ownership; Feedback.
 
----
+As between the parties, Herald retains all right, title, and interest in and to the Services, and all software, products, works, and other intellectual property and moral rights related thereto or created, used, or provided by Herald for the purposes of this Agreement, including any copies and derivative works of the foregoing. Any software which is distributed or otherwise provided to Customer hereunder (including without limitation any software identified on an Order Form) shall be deemed a part of the “Services” and subject to all of the terms and conditions of this Agreement. No rights or licenses are granted except as expressly and unambiguously set forth in this Agreement. Customer may (but is not obligated to) provide suggestions, comments or other feedback to Herald with respect to the Service (“Feedback”). Herald acknowledges and agrees that all Feedback is provided “AS IS” and without warranty of any kind. Notwithstanding anything else, Customer shall, and hereby does, grant to Herald a nonexclusive, worldwide, perpetual, irrevocable, transferable, sublicensable, royalty-free, fully paid up license to use and exploit the Feedback for any purpose. Nothing in this Agreement will impair Herald’s right to develop, acquire, license, market, promote or distribute products, software or technologies that perform the same or similar functions as, or otherwise compete with any products, software or technologies that Customer may develop, produce, market, or distribute.
 
-## 3. Support and Service Levels
+## 6. AI Features.
 
-Herald commits to commercially reasonable efforts to provide support, maintenance, and uptime consistent with industry standards, contingent on Customer's timely payment of fees.
+As between the parties, Customer retains all right, title, and interest in and to all Customer Data, queries, prompts, instructions, or other content submitted by Customer or its Authorized Users to any AI Feature of the Service  (“AI Input”) and, subject to the following sentence, any text, data, analysis, recommendations, predictions, generated content, or other results produced by the Service's AI Features in response to or in connection with AI Input (“AI Output”). To the extent any AI Output incorporates or is derived from any report templates, prompt frameworks, output structures, model configurations, evaluation logic, scoring methodologies, workflow templates, and similar tools, formats, or frameworks developed or owned by Herald that are used to generate, structure, or present AI Output, whether or not such materials are visible to Customer (“Herald AI Materials”), Herald hereby grants Customer a perpetual, non-exclusive, royalty-free license to use such AI Output for Customer's business purposes, provided that such license does not extend to the underlying Herald AI Materials themselves. Herald's use of AI Input is limited solely to providing and maintaining the Service as permitted under this Agreement. Herald retains all right, title, and interest in and to all Herald AI Materials. Nothing in this Agreement shall be construed to transfer to Customer any ownership interest in Herald AI Materials by virtue of their use in generating AI Output. Customer shall have no right to reverse engineer, extract, or reproduce Herald AI Materials from any AI Output. Customer acknowledges that AI Output is generated by probabilistic models and may be incomplete or inaccurate. Customer is solely responsible for evaluating the accuracy and appropriateness of AI Output before relying on it. Herald makes no warranty regarding the accuracy, completeness, or fitness for purpose of AI Output. Herald shall not use Customer Data or AI Input to train, fine-tune, or otherwise improve any large language model, foundation model, or other artificial intelligence or machine learning model, whether operated by Herald or any third-party AI provider. Herald shall impose equivalent restrictions on any third-party AI provider that processes Customer Data on Herald’s behalf and shall remain liable for any breach of such restrictions. Upon Customer's written request, Herald shall provide reasonable written confirmation of the measures in place to enforce this restriction.
 
----
+## 7. Fees; Payment.
 
-## 4. Service Updates
+Customer shall pay Herald fees as set forth in each Order Form (“Fees”). Unless otherwise specified in an Order Form, all Fees shall be invoiced annually in advance and all invoices issued under this Agreement are payable in U.S. dollars within thirty (30) days from date of invoice. Past due invoices are subject to interest on any outstanding balance of the lesser of 1.5% per month or the maximum amount permitted by law. Customer shall be responsible for all taxes associated with Service (excluding taxes based on Herald’s net income). All Fees paid are non-refundable and are not subject to set-off. If Customer exceeds any user or usage limitations set forth on an Order Form, then (i) Herald shall invoice Customer for such additional users or usage at the overage rates set forth on the Order Form (or if no overage rates are set forth on the Order Form, at Herald’s then-current standard overage rates for such usage), in each case on a pro-rata basis from the first date of such excess usage through the end of the Order Form Initial Term or then-current Order Form Renewal Term (as applicable), and (ii) if such Order Form Term renews (in accordance with the section entitled “Term; Termination”, below, such renewal shall include the additional fees for such excess users and usage.
 
-Updates, enhancements, and fixes are provided without additional charge and automatically incorporated into the Services. Herald reserves discretion to modify the Services and will use commercially reasonable efforts to provide advance notice of material changes.
+## 7. Restrictions.
 
----
+Except as expressly set forth in this Agreement, Customer shall not (and shall not permit any third party to), directly or indirectly: (i) reverse engineer, decompile, disassemble, or otherwise attempt to discover the source code, object code, or underlying structure, ideas, or algorithms of the Service (except to the extent applicable laws specifically prohibit such restriction); (ii) modify, translate, or create derivative works based on the Service; (iii) copy, rent, lease, distribute, pledge, assign, or otherwise transfer or encumber rights to the Service; (iv) use the Service for the benefit of a third party; (v) remove or otherwise alter any proprietary notices or labels from the Service or any portion thereof; (vi) use the Service to build an application or product that is competitive with any Herald product or service; (vii) interfere or attempt to interfere with the proper working of the Service or any activities conducted on the Service; or (viii) bypass any measures Herald may use to prevent or restrict access to the Service (or other accounts, computer systems or networks connected to the Service). Customer is responsible for all of Customer’s activity in connection with the Service, including but not limited to uploading Customer Data (as defined below) onto the Service. Customer (a) shall use the Service in compliance with all applicable local, state, national and foreign laws, treaties and regulations in connection with Customer’s use of the Service (including those related to data privacy, international communications, export laws and the transmission of technical or personal data laws), and (b) shall not use the Service in a manner that violates any third party intellectual property, contractual or other proprietary rights.
 
-## 5. Ownership and Feedback
+## 8. Customer Data.
 
-### 5.1 Herald Ownership
-Herald retains all right, title, and interest in the Services, including all software, intellectual property, and derivative works. Herald maintains the right to develop competing products.
+For purposes of this Agreement, “Customer Data” shall mean any data, information or other material provided, uploaded, or submitted by Customer to the Service in the course of using the Service. Customer shall retain all right, title and interest in and to the Customer Data, including all intellectual property rights therein. Customer, not Herald, shall have sole responsibility for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership or right to use of all Customer Data. Customer represents and warrants that it has all rights necessary to provide the Customer Data to Herald as contemplated hereunder, in each case without any infringement, violation or misappropriation of any third party rights (including, without limitation, intellectual property rights and rights of privacy). Customer shall not submit, upload, or otherwise provide any Personally Identifiable Information ("PII"), including without limitation names, email addresses, government-issued identification numbers, financial account information, health or medical information, or any other information that identifies or could reasonably be used to identify a natural person, to the Service or any AI Features. Customer represents and warrants that all data submitted to the Service has been stripped, anonymized, or de-identified in accordance with applicable law prior to submission. Customer shall be solely responsible for any losses, liabilities, claims, or expenses arising from Customer's breach of this restriction, and Herald shall have no obligation or liability with respect to any PII inadvertently submitted to the Service in violation of this Section. Herald shall use commercially reasonable efforts to maintain the security and integrity of the Service and the Customer Data. Herald is not responsible to Customer for unauthorized access to Customer Data or the unauthorized use of the Service unless such access is due to Herald’s gross negligence or willful misconduct. Customer is responsible for the use of the Service by any person to whom Customer has given access to the Service, even if Customer did not authorize such use. To the extent that the Customer Data includes any personal information, (i) Herald will process, retain, use, and disclose such personal information only as necessary to provide the Services hereunder and as otherwise permitted under this Agreement, which constitutes a business purpose, (ii) Herald agrees not to sell such personal data, to retain, use, or disclose such personal data for any commercial purpose other than the foregoing purposes, or to retain, use, or disclose such personal data outside of the scope of this Agreement. Herald understands its obligations under applicable data protection laws and will comply with them. Customer agrees and acknowledges that Customer Data may be irretrievably deleted if Customer’s account is ninety (90) days or more delinquent. Notwithstanding anything to the contrary, Customer acknowledges and agrees that Herald may (i) internally use and modify (but not disclose) Customer Data for the purposes of (A) providing the Service to Customer and (B) generating Aggregated De-Identified Data (as defined below), and (ii) freely use, retain and make available Aggregated De-Identified Data for Herald’s business purposes (including without limitation, for purposes of improving, testing, operating, promoting and marketing Herald’s products and services). “Aggregated De-Identified Data” means data submitted to, collected by, or generated by Herald in connection with Customer’s use of the Service, but only in aggregate, de-identified form which can in no way be linked specifically to Customer.
 
-### 5.2 Customer Feedback
-Customer grants Herald a nonexclusive, worldwide, perpetual, irrevocable, transferable, sublicensable, royalty-free license to use any feedback provided for any purpose.
+## 9. Third Party Integrations.
 
----
+Customer acknowledges and agrees that (i) the Service may operate on, with or using application programming interfaces (APIs) and/or other services operated or provided by third parties (e.g., other vendors of Customer) (“Third Party Integrations”), (ii) the availability and operation of the Service or certain portions thereof may be dependent on Herald’s ability to access such Third Party Integrations, and (iii) Customer’s failure to provide adequate access or any retraction of permissions relating to such Third Party Integrations may result in a suspension or interruption of the Service. Customer hereby represents and warrants that it has all rights, licenses, permissions and consents necessary to connect, use and access any Third Party Integrations that it integrates with the Service, and Customer shall indemnify, defend and hold harmless the Herald for all claims, damages and liabilities arising out of Customer’s use of any Third Party Integrations in connection with or through the Service. Herald cannot and does not guarantee that the Service shall incorporate (or continue to incorporate) any particular Third Party Integrations and does not make any representations or warranties with respect to Third Party Integrations. Customer is solely responsible for procuring any and all rights necessary for it to access Third Party Integrations (including any Customer Data or other information relating thereto) and for complying with any applicable terms or conditions thereof. Any exchange of data or other interaction between Customer and a third party provider is solely between Customer and such third party provider and is governed by such third party’s terms and conditions.
 
-## 6. Fees and Payment
+## 10. Term; Termination.
 
-### 6.1 Payment Terms
-- Invoiced annually in advance unless otherwise specified in the Order Form
-- Due within 30 days of invoice in U.S. dollars
-- Past-due invoices accrue interest at 1.5% per month or the maximum rate permitted by law, whichever is lower
-- Customer is responsible for all applicable taxes, excluding Herald income taxes
-- Fees are non-refundable and not subject to set-off
+This Agreement shall commence upon the date of the first Order Form, and, unless earlier terminated in accordance herewith, shall last until the expiration of all Order Form Terms. For each Order Form, unless otherwise specified therein, the “Order Form Term” shall begin as of the effective date set forth on such Order Form, and unless earlier terminated as set forth herein, (x) shall continue for the initial term specified on such Order Form (the “Order Form Initial Term”), and (y) following the Order Form Initial Term, shall automatically renew for additional successive periods of equal duration to the Order Form Initial Term (each, a “Order Form Renewal Term”) unless either party notifies the other party of such party’s intention not to renew no later than thirty (30) days prior to the expiration of the Order Form Initial Term or then-current Order Form Renewal Term, as applicable. In the event of a material breach of this Agreement by either party, the non-breaching party may terminate this Agreement by providing written notice to the breaching party, provided that the breaching party does not materially cure such breach within thirty (30) days of receipt of such notice. Without limiting the foregoing, Herald may suspend or limit Customer’s access to or use of the Service if (i) Customer’s account is more than sixty (60) days past due, or (ii) Customer’s use of the Service results in (or is reasonably likely to result in) damage to or material degradation of the Service which interferes with Herald’s ability to provide access to the Service to other customers; provided that in the case of subsection (ii): (a) Herald shall use reasonable good faith efforts to work with Customer to resolve or mitigate the damage or degradation in order to resolve the issue without resorting to suspension or limitation; (b) prior to any such suspension or limitation, Herald shall use commercially reasonable efforts to provide notice to Customer describing the nature of the damage or degradation; and (c) Herald shall reinstate Customer’s use of or access to the Service, as applicable, if Customer remediates the issue within thirty (30) days of receipt of such notice. All provisions of this Agreement which by their nature should survive termination shall survive termination, including, without limitation, accrued payment obligations, ownership provisions, warranty disclaimers, indemnity and limitations of liability. For clarity, any services provided by Herald to Customer, including any assistance in exporting the Customer Data, shall be billable at Herald’s standard rates then in effect.
 
-### 6.2 Overages
-Exceeding usage limits triggers pro-rata billing at Order Form rates or Herald's then-current standard overage rates. Renewal terms include additional fees for excess usage.
+## 11. Indemnification.
 
----
+Each party (“Indemnitor”) shall defend, indemnify, and hold harmless the other party, its affiliates and each of its and its affiliates’ employees, contractors, directors, suppliers and representatives (collectively, the “Indemnitee”) from all liabilities, claims, and expenses paid or payable to an unaffiliated third party (including reasonable attorneys’ fees) (“Losses”), that arise from or relate to any claim that (i) the Customer Data or Customer’s use of the Service (in the case of Customer as Indemnitor), or , or (ii) the Service (in the case of Herald as Indemnitor), infringes, violates, or misappropriates any third party intellectual property or proprietary right. Each Indemnitor’s indemnification obligations hereunder shall be conditioned upon the Indemnitee providing the Indemnitor with: (x) prompt written notice of any claim (provided that a failure to provide such notice shall only relieve the Indemnitor of its indemnity obligations if the Indemnitor is materially prejudiced by such failure); (y) the option to assume sole control over the defense and settlement of any claim (provided that the Indemnitee may participate in such defense and settlement at its own expense); and (z) reasonable information and assistance in connection with such defense and settlement (at the Indemnitor’s expense). The foregoing obligations of Herald do not apply with respect to the Service or any information, technology, materials or data (or any portions or components of the foregoing) to the extent (i) not created or provided by Herald (including without limitation any Customer Data), (ii) made in whole or in part in accordance to Customer specifications, (iii) modified after delivery by Herald, (iv) combined with other products, processes or materials not provided by Herald (where the alleged Losses arise from or relate to such combination), (v) where Customer continues allegedly infringing activity after being notified thereof or after being informed of modifications that would have avoided the alleged infringement, or (vi) Customer’s use of the Service is not strictly in accordance herewith.
 
-## 7. Restrictions
+## 12. Disclaimer.
 
-Customer shall not, directly or indirectly:
+EXCEPT AS EXPRESSLY SET FORTH HEREIN, THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE” AND ARE WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, AND ANY WARRANTIES IMPLIED BY ANY COURSE OF PERFORMANCE, USAGE OF TRADE, OR COURSE OF DEALING, ALL OF WHICH ARE EXPRESSLY DISCLAIMED.
 
-1. Reverse engineer, decompile, disassemble, or attempt to discover the source code of the Services
-2. Modify or create derivative works based on the Services
-3. Copy, rent, lease, distribute, pledge, assign, or otherwise transfer or encumber rights to the Services
-4. Use the Services for the benefit of any third party
-5. Remove or obscure any proprietary notices on the Services
-6. Build competitive applications using or based on the Services
-7. Interfere with or disrupt the operation of the Services
-8. Bypass or circumvent any access prevention or security measures
+## 13. Limitation of Liability.
 
-**Additional Obligations:** Customer is responsible for all activity on its account and all Customer Data uploads. Customer must comply with all applicable laws, including data privacy, export control, and communications regulations, and must not violate third-party intellectual property or contractual rights.
+EXCEPT FOR THE PARTIES’ INDEMNIFICATION OBLIGATIONS AND FOR CUSTOMER’S BREACH OF SECTION 7, IN NO EVENT SHALL EITHER PARTY, NOR ITS DIRECTORS, EMPLOYEES, AGENTS, PARTNERS, SUPPLIERS OR CONTENT PROVIDERS, BE LIABLE UNDER CONTRACT, TORT, STRICT LIABILITY, NEGLIGENCE OR ANY OTHER LEGAL OR EQUITABLE THEORY WITH RESPECT TO THE SUBJECT MATTER OF THIS AGREEMENT (I) FOR ANY LOST PROFITS, DATA LOSS, COST OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, OR SPECIAL, INDIRECT, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES OF ANY KIND WHATSOEVER, SUBSTITUTE GOODS OR SERVICES (HOWEVER ARISING), (II) FOR ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE (REGARDLESS OF THE SOURCE OF ORIGINATION), OR (III) FOR ANY DIRECT DAMAGES IN EXCESS OF (IN THE AGGREGATE) THE FEES PAID (OR PAYABLE) BY CUSTOMER TO HERALD HEREUNDER IN THE TWELVE (12) MONTHS PRIOR TO THE EVENT GIVING RISE TO A CLAIM HEREUNDER.
 
----
+## 14. Case Study; Reference; Marketing.
 
-## 8. Customer Data
+Herald may identify Customer as a customer and use Customer's name, logo, and branding in its marketing materials, website, press releases, sales and investor presentations, and social media channels. Customer agrees to participate in at least one (1) case study and three (3) reference calls per year.
 
-### 8.1 Ownership and Responsibility
-Customer retains all right, title, and interest in Customer Data. Customer bears sole responsibility for the accuracy, quality, integrity, legality, reliability, appropriateness, and intellectual property ownership of all Customer Data.
+## 15. Miscellaneous.
 
-### 8.2 Representations
-Customer warrants that it possesses all rights necessary to provide Customer Data to Herald without infringement, violation, or misappropriation of any third-party rights.
-
-### 8.3 Herald's Obligations
-- Maintains commercially reasonable efforts to protect the security and integrity of Customer Data
-- Not responsible for unauthorized access unless caused by Herald's gross negligence or willful misconduct
-- Complies with applicable data protection laws
-- Shall not sell personal data or use it for any commercial purpose beyond providing the Services
-
-### 8.4 Data Deletion
-Customer Data may be irretrievably deleted if an account is 90 or more days delinquent.
-
-### 8.5 Permitted Uses
-Herald may:
-- Internally use and modify (but not disclose) Customer Data for the purpose of providing the Services
-- Generate and freely use Aggregated De-Identified Data, defined as aggregate, de-identified data that cannot in any way be linked specifically to Customer
-
----
-
-## 9. Third-Party Integrations
-
-### 9.1 Acknowledgments
-- The Services may depend on third-party APIs and services
-- Availability of certain features is contingent on access to Third-Party Integrations
-- Revoked permissions may suspend affected Service functionality
-
-### 9.2 Customer Responsibilities
-- Customer warrants possession of all rights, licenses, permissions, and consents necessary to connect Third-Party Integrations
-- Customer indemnifies Herald for claims arising from use of Third-Party Integrations
-- Customer is solely responsible for procuring all necessary integration rights
-- All data exchanges with third-party services are governed by the applicable third-party terms
-
-### 9.3 Herald Disclaimers
-Herald cannot and does not guarantee continued incorporation of any specific integrations and makes no representations or warranties regarding Third-Party Integrations.
-
----
-
-## 10. Term and Termination
-
-### 10.1 Agreement Duration
-This Agreement commences on the date of the first Order Form and continues until all Order Form terms have expired or been terminated.
-
-### 10.2 Order Form Terms
-- Begins on the effective date specified in the Order Form
-- Continues for the initial term specified ("Order Form Initial Term")
-- Auto-renews for successive equal periods ("Order Form Renewal Term") unless either party provides written notice of non-renewal at least 30 days before the end of the then-current term
-
-### 10.3 Termination for Breach
-Either party may terminate upon written notice if the breaching party fails to materially cure such breach within thirty (30) days of receiving written notice.
-
-### 10.4 Suspension Rights
-Herald may suspend or limit access if:
-- Customer's account is 60 or more days past due, or
-- Customer's usage causes or is likely to cause damage or degradation that interferes with other customers' access to the Services
-
-### 10.5 Suspension Procedures
-- Herald will use reasonable good-faith efforts to resolve issues before suspending access
-- Herald will use commercially reasonable efforts to notify Customer of the nature of any degradation
-- Access will be reinstated if Customer remediates the issue within 30 days of notice
-
-### 10.6 Post-Termination
-Provisions that survive termination include accrued payment obligations, ownership, warranty disclaimers, indemnification, and limitation of liability. Customer Data export services following termination are billable at standard rates then in effect.
-
----
-
-## 11. Indemnification
-
-### 11.1 Mutual Obligation
-Each party ("Indemnitor") shall defend, indemnify, and hold harmless the other party and its affiliates and each of their respective employees, contractors, directors, suppliers, and representatives from third-party liabilities and claims arising from:
-
-- (i) Customer Data or use of the Services (where Customer is Indemnitor)
-- (ii) Claims that the Services infringe a third party's intellectual property rights (where Herald is Indemnitor)
-
-### 11.2 Conditions
-To receive indemnification, the Indemnitee must:
-- (x) Provide prompt written notice of the claim
-- (y) Grant the Indemnitor the option to assume sole control of the defense
-- (z) Provide reasonable information and assistance at the Indemnitor's expense
-
-### 11.3 Herald Exclusions
-Herald's indemnification obligations do not apply where claims arise from:
-1. Materials not created by Herald, including Customer Data
-2. Services built to Customer's specifications
-3. Customer's modification of the Services after delivery
-4. Customer combining the Services with non-Herald products where the injury arises from the combination
-5. Customer continuing allegedly infringing activity after receiving notice
-6. Customer using the Services outside the scope of this Agreement
-
----
-
-## 12. Warranty Disclaimer
-
-THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE. HERALD DOES NOT WARRANT THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS.
-
----
-
-## 13. Limitation of Liability
-
-### 13.1 Exclusions from Cap
-The liability cap in Section 13.3 does not apply to indemnification obligations or Customer's breach of Section 7.
-
-### 13.2 Excluded Damages
-Neither party shall be liable for:
-- Lost profits, loss of data, cost of procurement of substitute goods or services, or any special, indirect, incidental, punitive, or consequential damages
-- Bugs, viruses, trojans, or similar malicious code transmitted through the Services, regardless of source
-
-### 13.3 Direct Damages Cap
-Each party's aggregate liability arising out of or related to this Agreement is capped at the total fees paid or payable by Customer to Herald in the twelve (12) months preceding the event giving rise to the claim.
-
----
-
-## 14. Miscellaneous
-
-### 14.1 Entire Agreement
-This Agreement represents the entire agreement between the parties and supersedes all prior or contemporaneous communications, representations, and agreements. In the event of a conflict, the Order Form controls.
-
-### 14.2 Governing Law
-This Agreement is governed by the laws of the State of California, excluding its conflict-of-law rules. The parties consent to exclusive jurisdiction in state and federal courts located in San Francisco, California.
-
-### 14.3 Notices
-Written notices are effective when: personally delivered, received by certified mail, confirmed by email, or delivered by overnight courier on the next business day. Notices shall be sent to the contact addresses specified in the Order Form.
-
-### 14.4 Amendment
-This Agreement may only be amended by a written instrument executed by authorized representatives of both parties. Payment obligations are not subject to force majeure exemptions.
-
-### 14.5 Force Majeure
-Neither party is liable for performance failures caused by circumstances beyond reasonable control, including natural disasters, power failures, cyberattacks, acts of war or terrorism, labor disruptions, or governmental acts.
-
-### 14.6 Assignment
-Neither party may assign this Agreement without the other's prior written consent, except that: (i) either party may assign to a successor-in-interest in connection with a merger, acquisition, or sale of all or substantially all of its assets; and (ii) Herald may use subcontractors in connection with delivering the Services.
-
-### 14.7 Relationship of the Parties
-No agency, partnership, joint venture, or employment relationship is created by this Agreement. Neither party has authority to bind the other.
-
-### 14.8 Attorneys' Fees
-The prevailing party in any action to enforce this Agreement is entitled to recover its reasonable costs and attorneys' fees.
-
-### 14.9 Severability
-If any provision is found unenforceable, it shall be reformed only to the minimum extent necessary to make it enforceable. All other provisions remain in full force and effect.
-
-### 14.10 Waiver
-Failure to enforce any breach of this Agreement shall not constitute a waiver of that breach or limit the non-breaching party's right to enforce the same provision in the future.
+This Agreement (including all Order Forms) represents the entire agreement between Customer and Herald with respect to the subject matter hereof, and supersedes all prior or contemporaneous communications and proposals (whether oral, written or electronic) between Customer and Herald with respect thereto. In the event of any conflict between these Terms and an Order Form, the Order Form shall control. The Agreement shall be governed by and construed in accordance with the laws of the State of California, excluding its conflicts of law rules, and the parties consent to exclusive jurisdiction and venue in the state and federal courts located in San Francisco, California. All notices under this Agreement shall be in writing and shall be deemed to have been duly given when received, if personally delivered or sent by certified or registered mail, return receipt requested; when receipt is electronically confirmed, if transmitted by facsimile or e-mail; or the day after it is sent, if sent for next day delivery by recognized overnight delivery service. Notices must be sent to the contacts for each party set forth on the Order Form. Either party may update its address set forth above by giving notice in accordance with this section. Except as otherwise provided herein, any provision of this Agreement may be amended or waived only by a writing executed by both parties. Except for payment obligations, neither party shall be liable for any failure to perform its obligations hereunder where such failure results from any cause beyond such party’s reasonable control, including, without limitation, the elements; fire; flood; severe weather; earthquake; vandalism; accidents; sabotage; power failure; denial of service attacks or similar attacks; Internet failure; acts of God and the public enemy; acts of war; acts of terrorism; riots; civil or public disturbances; strikes lock-outs or labor disruptions; any laws, orders, rules, regulations, acts or restraints of any government or governmental body or authority, civil or military, including the orders and judgments of courts. Neither party may assign any of its rights or obligations hereunder without the other party’s consent; provided that (i) either party may assign all of its rights and obligations hereunder without such consent to a successor-in-interest in connection with a sale of substantially all of such party’s business relating to this Agreement, and (ii) Herald may utilize subcontractors in the performance of its obligations hereunder. No agency, partnership, joint venture, or employment relationship is created as a result of this Agreement and neither party has any authority of any kind to bind the other in any respect. In any action or proceeding to enforce rights under this Agreement, the prevailing party shall be entitled to recover costs and attorneys’ fees. If any provision of this Agreement is held to be unenforceable for any reason, such provision shall be reformed only to the extent necessary to make it enforceable. The failure of either party to act with respect to a breach of this Agreement by the other party shall not constitute a waiver and shall not limit such party’s rights with respect to such breach or any subsequent breaches.
