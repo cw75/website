@@ -1,173 +1,199 @@
 ---
 title: Terms of Service
 effectiveDate: 2024-06-21
-lastUpdated: 2024-06-21
-description: Herald Terms of Service governing use of our AI-powered services.
+lastUpdated: 2026-05-31
+description: Herald Terms of Use governing use of our website, products, services and applications.
 ---
 
-**RunLLM Inc. (d/b/a Herald)**
+Welcome to RunLLM, Inc. (d/b/a Herald). Please read on to learn the rules and restrictions that govern your use of our website(s), products, services and applications (the "Services"). If you have any questions, comments, or concerns regarding these terms or the Services, please contact us at:
 
-These Terms of Service ("Terms") govern your access to and use of the services provided by Herald ("we," "us," or "our"). By using our services, you agree to be bound by these Terms.
+**Email:** info@herald.dev<br>
+**Address:** 16 N San Mateo Drive, San Mateo, California 94401
 
-**ARBITRATION NOTICE AND CLASS ACTION WAIVER:** EXCEPT FOR CERTAIN TYPES OF DISPUTES DESCRIBED BELOW, YOU AGREE THAT DISPUTES BETWEEN YOU AND US WILL BE RESOLVED BY BINDING, INDIVIDUAL ARBITRATION AND YOU WAIVE YOUR RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.
+These Terms of Use (the "Terms") are a binding contract between you and HERALD ("Herald," "we" and "us"). Your use of the Services in any way means that you agree to all of these Terms, and these Terms will remain in effect while you use the Services. These Terms include the provisions in this document as well as those in the Privacy Policy or conditions ("Additional Terms"), which are incorporated herein by reference, and you understand and agree that by using or participating in any such Services, you agree to also comply with these Additional Terms.
 
-## 1. Acceptance of Terms
+Please read these Terms carefully. They cover important information about Services provided to you and any charges, taxes, and fees we bill you. These Terms include information about future changes to these Terms, automatic renewals, limitations of liability, a class action waiver and resolution of disputes by arbitration instead of in court. PLEASE NOTE THAT YOUR USE OF AND ACCESS TO OUR SERVICES ARE SUBJECT TO THE FOLLOWING TERMS; IF YOU DO NOT AGREE TO ALL OF THE FOLLOWING, YOU MAY NOT USE OR ACCESS THE SERVICES IN ANY MANNER.
 
-By accessing or using Herald's services, you agree to be bound by these Terms. If you do not agree, do not use our services.
-
-We may modify these Terms at any time by providing notice via our website, email, or other means. Continued use of our services after changes constitutes acceptance of the updated Terms.
-
-## 2. Privacy Policy
-
-Our Privacy Policy, available at [runllm.com/privacy](https://www.runllm.com/privacy), is incorporated into these Terms. We do not knowingly collect personal information from children under 13.
-
-## 3. Account Registration
-
-You must provide accurate, complete registration information and maintain a secure username and password. You may not transfer your account without our prior written permission. You may connect third-party authentication services (such as Google or GitHub).
-
-By registering, you represent that you have the legal capacity to enter into a binding contract, or that you have obtained parental or guardian consent. You may not use the services commercially on behalf of third parties without our written consent.
-
-## 4. Prohibited Activities
-
-You agree not to:
-
-1. Violate any intellectual property rights or the rights of others
-2. Violate applicable laws or export controls
-3. Engage in dangerous, harmful, fraudulent, or deceptive conduct
-4. Compromise the security of your account or others' accounts or credentials
-5. Attempt unauthorized access to other accounts
-6. Attack network security or attempt to crack passwords
-7. Deploy spam, auto-responders, or unauthorized automated processes
-8. Scrape, spider, or systematically extract data from our services
-9. Store significant portions of our content beyond personal use
-10. Reverse engineer or attempt to access our underlying source code
-
-Violations may result in immediate termination of your account.
-
-## 5. Content and Intellectual Property
-
-Our content is copyright-protected. You receive a limited, non-exclusive license to download and display content locally for your personal use of the services only. Reproduction, modification, distribution, or storage of our content beyond this scope requires our prior written permission.
-
-You retain ownership of content you contribute and warrant that you have all necessary rights to such content.
-
-## 6. Liability for Content
-
-Herald disclaims liability for information you or others post publicly or transmit privately through our services. You access all content at your own risk. We are not responsible for third-party links or services. You release us from liability arising from your interactions with third parties through our services.
-
-Disputes between users remain between those users; we have no obligation to intervene.
-
-## 7. Service Modifications
-
-We may suspend, discontinue, or modify our services, restrict features, or remove content at any time, for any reason, in our sole discretion, and without notice.
-
-## 8. Payment and Billing
-
-### 8.1 General
-
-Some services are offered free of charge; others require payment. You are responsible for all charges associated with the paid services you select.
-
-### 8.2 Payment Processing
-
-Payments are processed by Stripe. By using paid services, you agree to Stripe's terms of service and privacy policy. You authorize us to charge your payment method for all fees at the then-current pricing.
-
-### 8.3 Billing Account
-
-You must maintain current, complete, and accurate billing information and promptly update any changes. Changes may be made via your Account Settings.
-
-### 8.4 Recurring Billing
-
-For recurring services, **WE MAY SUBMIT PERIODIC CHARGES (E.G., MONTHLY) WITHOUT FURTHER AUTHORIZATION FROM YOU, UNTIL YOU PROVIDE PRIOR NOTICE (RECEIPT OF WHICH IS CONFIRMED BY US) THAT YOU HAVE TERMINATED THIS AUTHORIZATION OR WISH TO CHANGE YOUR PAYMENT METHOD.** To terminate authorization or change your payment method, contact us at vikram@runllm.com.
-
-### 8.5 Price Changes
-
-If the amount to be charged varies from the pre-authorized amount (excluding tax changes), we will provide you with notice of the new amount before processing the charge.
-
-### 8.6 Auto-Renewal
-
-Paid services automatically renew unless you opt out through your account settings or by contacting us before the end of the current term. You will continue to have access through the end of the paid period; no prorated refunds will be issued. Herald will not refund fees already paid except as expressly provided in these Terms.
-
-### 8.7 Free Trials and Promotions
-
-Free trials must be used within the specified timeframe. Cancel before the trial ends to avoid charges. If you are inadvertently charged, contact us at info@runllm.com.
-
-## 9. Account Termination
-
-You may terminate your account at any time by contacting info@runllm.com. We may terminate your account for any reason or for a breach of these Terms. Account deletion will result in destruction of associated content. We will attempt to recover accidentally deleted accounts on request but make no guarantees.
-
-The following provisions survive termination: payment obligations, limitation of liability, intellectual property terms, and dispute resolution.
-
-## 10. Warranty Disclaimer
-
-HERALD AND ALL AFFILIATED PARTIES PROVIDE THE SERVICES AND ALL CONTENT ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE.
-
-## 11. Limitation of Liability
-
-TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, HERALD AND ITS AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, BUSINESS INTERRUPTION, OR DATA LOSS. OUR AGGREGATE LIABILITY SHALL NOT EXCEED THE GREATER OF $100 OR THE AMOUNTS YOU HAVE PAID TO US IN THE PRECEDING 12 MONTHS.
-
-## 12. Indemnification
-
-You agree to indemnify and hold harmless Herald and its affiliates, officers, agents, and employees from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising out of your use of our services or your violation of these Terms.
-
-## 13. Assignment
-
-You may not assign your rights or your account without our prior written consent. We may freely transfer or assign these Terms or our rights under them.
-
-## 14. Governing Law
-
-These Terms are governed by the laws of the State of California and the Federal Arbitration Act, without regard to conflict-of-law principles.
-
-## 15. Dispute Resolution and Arbitration
-
-### 15.1 Mandatory Arbitration
-
-Except as set forth below, all disputes arising out of or related to these Terms or our services shall be resolved through binding arbitration in San Francisco County, California, administered under JAMS Streamlined Arbitration Rules, conducted in English by a single commercial arbitrator with experience in intellectual property and contract disputes.
-
-### 15.2 Arbitration Costs
-
-We will pay JAMS filing and arbitration fees for claims under $75,000. We waive our right to recover attorneys' fees unless the arbitrator finds your claim frivolous.
-
-### 15.3 Small Claims and IP Exceptions
-
-You may bring qualifying claims in small claims court in San Francisco County or your county of residence or employment. Either party may seek injunctive relief for intellectual property infringement in any court of competent jurisdiction.
-
-### 15.4 Jury Trial Waiver
-
-**YOU AND HERALD WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY.**
-
-### 15.5 Class Action Waiver
-
-**ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED OR LITIGATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS BASIS.** CLAIMS OF MORE THAN ONE USER CANNOT BE ARBITRATED OR LITIGATED JOINTLY OR CONSOLIDATED WITH THOSE OF ANY OTHER USER.
-
-### 15.6 Opt-Out
-
-You may opt out of this arbitration agreement by sending written notice within 30 days of first accepting these Terms to:
-
-Herald  
-282 2nd St, Suite 450  
-San Francisco, California 94105
-
-Your notice must include your name, address, contact information, and a clear statement that you wish to opt out of arbitration.
-
-### 15.7 Exclusive Venue
-
-If you opt out, or for disputes not subject to arbitration, you agree to exclusive jurisdiction and venue in the state or federal courts located in San Francisco County, California.
-
-### 15.8 Severability
-
-If the class action waiver is found unenforceable, the entire arbitration section will be void.
-
-## 16. Miscellaneous
-
-You are responsible for all applicable taxes. Our failure to exercise any right is not a waiver of that right. If any provision is found unenforceable, it will be limited to the minimum extent necessary and the remaining Terms will remain in effect. These Terms represent the complete agreement between you and Herald and supersede all prior understandings.
-
-You are not our employee, agent, partner, or joint venturer, and you have no authority to bind us.
-
-There are no third-party beneficiaries to these Terms except as specified in the arbitration section with respect to Herald personnel.
+**ARBITRATION NOTICE AND CLASS ACTION WAIVER:** EXCEPT FOR CERTAIN TYPES OF DISPUTES DESCRIBED IN THE ARBITRATION AGREEMENT SECTION BELOW, YOU AGREE THAT DISPUTES BETWEEN YOU AND US WILL BE RESOLVED BY BINDING, INDIVIDUAL ARBITRATION AND YOU WAIVE YOUR RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.
 
 ---
 
-**Contact us:**  
-Herald  
-16 N San Mateo Drive  
-San Mateo, California 94401  
-info@runllm.com
+## Terms of Use Table of Contents
+
+- [Will these Terms ever change?](#will-these-terms-ever-change)
+- [What about my privacy?](#what-about-my-privacy)
+- [Children's Online Privacy Protection Act](#childrens-online-privacy-protection-act)
+- [What are the basics of using Herald?](#what-are-the-basics-of-using-herald)
+- [What about messaging?](#what-about-messaging)
+- [Are there restrictions in how I can use the Services?](#are-there-restrictions-in-how-i-can-use-the-services)
+- [What are my rights in the Services?](#what-are-my-rights-in-the-services)
+- [Who is responsible for what I see and do on the Services?](#who-is-responsible-for-what-i-see-and-do-on-the-services)
+- [Will Herald ever change the Services?](#will-herald-ever-change-the-services)
+- [Do the Services cost anything?](#do-the-services-cost-anything)
+- [What if I want to stop using the Services?](#what-if-i-want-to-stop-using-the-services)
+- [What else do I need to know?](#what-else-do-i-need-to-know)
+
+---
+
+## Will these Terms ever change?
+
+We are constantly trying to improve our Services, so these Terms may need to change along with our Services. We reserve the right to change the Terms at any time, but if we do, we will place a notice on our site located at https://herald.dev, send you an email, and/or notify you by some other means.
+
+If you don't agree with the new Terms, you are free to reject them; unfortunately, that means you will no longer be able to use the Services. If you use the Services in any way after a change to the Terms is effective, that means you agree to all of the changes.
+
+Except for changes by us as described here, no other amendment or modification of these Terms will be effective unless in writing and signed by both you and us.
+
+---
+
+## What about my privacy?
+
+Herald takes the privacy of its users very seriously. For the current Herald Privacy Policy, please [click here](/legal/privacy).
+
+---
+
+## Children's Online Privacy Protection Act
+
+The Children's Online Privacy Protection Act ("COPPA") requires that online service providers obtain parental consent before they knowingly collect personally identifiable information online from children who are under 13 years of age. We do not knowingly collect or solicit personally identifiable information from children under 13 years of age; if you are a child under 13 years of age, please do not attempt to register for or otherwise use the Services or send us any personal information. If we learn we have collected personal information from a child under 13 years of age, we will delete that information as quickly as possible. If you believe that a child under 13 years of age may have provided us personal information, please contact us at info@herald.dev.
+
+---
+
+## What are the basics of using Herald?
+
+You may be required to sign up for an account, select a password and user name ("Herald User ID"), and provide us with certain information or data, such as your contact information. You promise to provide us with accurate, complete, and updated registration information about yourself. You may not select as your Herald User ID a name that you do not have the right to use, or another person's name with the intent to impersonate that person. You may not transfer your account to anyone else without our prior written permission.
+
+Additionally, you may be able to access certain parts or features of the Services by using your account credentials from other services (each, a "Third Party Account"), such as those offered by Google and GitHub. By using the Services through a Third Party Account, you permit us to access certain information from such account for use by the Services. You are ultimately in control of how much information is accessible to us and may exercise such control by adjusting your privacy settings on your Third Party Account.
+
+You represent and warrant that you are an individual of legal age to form a binding contract (or if not, you've received your parent's or guardian's permission to use the Services and have gotten your parent or guardian to agree to these Terms on your behalf). If you're agreeing to these Terms on behalf of an organization or entity, you represent and warrant that you are authorized to agree to these Terms on that organization's or entity's behalf and bind them to these Terms (in which case, the references to "you" and "your" in these Terms, except for in this sentence, refer to that organization or entity).
+
+You will only use the Services for your own internal, personal, non-commercial use, and not on behalf of or for the benefit of any third party, and only in a manner that complies with all laws that apply to you. If your use of the Services is prohibited by applicable laws, then you aren't authorized to use the Services. We can't and won't be responsible for your using the Services in a way that breaks the law.
+
+You will not share your Herald User ID, account or password with anyone, and you must protect the security of your Herald User ID, account, password and any other access tools or credentials. You're responsible for any activity associated with your Herald User ID and account.
+
+---
+
+## What about messaging?
+
+As part of the Services, you may receive communications through the Services, including messages that Herald sends you (for example, via email). When signing up for the Services, you will receive a welcome message and instructions on how to stop receiving messages.
+
+---
+
+## Are there restrictions in how I can use the Services?
+
+You represent, warrant, and agree that you will not provide or contribute anything, including any Content (as that term is defined below), to the Services, or otherwise use or interact with the Services, in a manner that:
+
+- or violates the intellectual property rights or any other rights of anyone else (including Herald);
+- any law or regulation, including, without limitation, any applicable export control laws, privacy laws or any other purpose not reasonably intended by Herald;
+- dangerous, harmful, fraudulent, deceptive, threatening, harassing, defamatory, obscene, or otherwise objectionable;
+- the security of your Herald User ID, account or anyone else's (such as allowing someone else to log in to the Services as you);
+- in any manner, to obtain the password, account, or other security information from any other user;
+- the security of any computer network, or cracks any passwords or security encryption codes;
+- Maillist, Listserv, any form of auto-responder or "spam" on the Services, or any processes that run or are activated while you are not logged into the Services, or that otherwise interfere with the proper working of the Services (including by placing an unreasonable load on the Services' infrastructure);
+- "scrapes," or "spiders" any page, data, or portion of or relating to the Services or Content (through use of manual or automated means);
+- or stores any significant portion of the Content; or
+- reverse engineers, or otherwise attempts to obtain the source code or underlying ideas or information of or relating to the Services.
+
+A violation of any of the foregoing is grounds for termination of your right to use or access the Services.
+
+---
+
+## What are my rights in the Services?
+
+The materials displayed or performed or available on or through the Services, including, but not limited to, text, graphics, data, articles, photos, images, illustrations and so forth (all of the foregoing, the "Content") are protected by copyright and/or other intellectual property laws. You promise to abide by all copyright notices, trademark rules, information, and restrictions contained in any Content you access through the Services, and you won't use, copy, reproduce, modify, translate, publish, broadcast, transmit, distribute, perform, upload, display, license, sell, commercialize or otherwise exploit for any purpose any Content not owned by you, (i) without the prior consent of the owner of that Content or (ii) in a way that violates someone else's (including Herald's) rights.
+
+Subject to these Terms, we grant each user of the Services a worldwide, non-exclusive, non-sublicensable and non-transferable license to use (i.e., to download and display locally) Content solely for purposes of using the Services. Use, reproduction, modification, distribution or storage of any Content for any purpose other than using the Services is expressly prohibited without prior written permission from us. You understand that Herald owns the Services. You won't modify, publish, transmit, participate in the transfer or sale of, reproduce (except as expressly provided in this Section), create derivative works based on, or otherwise exploit any of the Services. The Services may allow you to copy or download certain Content, but please remember that even where these functionalities exist, all the restrictions in this section still apply.
+
+---
+
+## Who is responsible for what I see and do on the Services?
+
+Any information or Content publicly posted or privately transmitted through the Services is the sole responsibility of the person from whom such Content originated, and you access all such information and Content at your own risk, and we aren't liable for any errors or omissions in that information or Content or for any damages or loss you might suffer in connection with it. We cannot control and have no duty to take any action regarding how you may interpret and use the Content or what actions you may take as a result of having been exposed to the Content, and you hereby release us from all liability for you having acquired or not acquired Content through the Services. We can't guarantee the identity of any users with whom you interact in using the Services and are not responsible for which users gain access to the Services.
+
+You are responsible for all Content you contribute, in any manner, to the Services, and you represent and warrant you have all rights necessary to do so, in the manner in which you contribute it.
+
+The Services may contain links or connections to third-party websites or services that are not owned or controlled by Herald. When you access third-party websites or use third-party services, you accept that there are risks in doing so, and that Herald is not responsible for such risks.
+
+Herald has no control over, and assumes no responsibility for, the content, accuracy, privacy policies, or practices of or opinions expressed in any third-party websites or by any third party that you interact with through the Services. In addition, Herald will not and cannot monitor, verify, censor or edit the content of any third-party site or service. We encourage you to be aware when you leave the Services and to read the terms and conditions and privacy policy of each third-party website or service that you visit or utilize. By using the Services, you release and hold us harmless from any and all liability arising from your use of any third-party website or service.
+
+Your interactions with organizations and/or individuals found on or through the Services, including payment and delivery of goods or services, and any other terms, conditions, warranties or representations associated with such dealings, are solely between you and such organizations and/or individuals. You should make whatever investigation you feel necessary or appropriate before proceeding with any online or offline transaction with any of these third parties. You agree that Herald shall not be responsible or liable for any loss or damage of any sort incurred as the result of any such dealings.
+
+If there is a dispute between participants on this site or Services, or between users and any third party, you agree that Herald is under no obligation to become involved. In the event that you have a dispute with one or more other users, you release Herald, its directors, officers, employees, agents, and successors from claims, demands, and damages of every kind or nature, known or unknown, suspected or unsuspected, disclosed or undisclosed, arising out of or in any way related to such disputes and/or our Services. You shall and hereby do waive California Civil Code Section 1542 or any similar law of any jurisdiction, which says in substance: "A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist in his or her favor at the time of executing the release and that, if known by him or her, would have materially affected his or her settlement with the debtor or released party."
+
+---
+
+## Will Herald ever change the Services?
+
+We're always trying to improve our Services, so they may change over time. We may suspend or discontinue any part of the Services, or we may introduce new features or impose limits on certain features or restrict access to parts or all of the Services. We'll try to give you notice when we make a material change to the Services that would adversely affect you, but this isn't always practical. We reserve the right to remove any Content from the Services at any time, for any reason (including, but not limited to, if someone alleges you contributed that Content in violation of these Terms), in our sole discretion, and without notice.
+
+---
+
+## Do the Services cost anything?
+
+The Services may be free or we may charge a fee for using the Services. If you are using a free version of the Services, we will notify you before any Services you are then using begin carrying a fee, and if you wish to continue using such Services, you must pay all applicable fees for such Services. Note that if you elect to receive text messages through the Services, data and message rates may apply. Any and all such charges, fees or costs are your sole responsibility. You should consult with your wireless carrier to determine what rates, charges, fees or costs may apply to your use of the Services.
+
+**Paid Services.** Certain of our Services may be subject to payments now or in the future (the "Paid Services"). Please note that any payment terms presented to you in the process of using or signing up for a Paid Service are deemed part of these Terms.
+
+**Billing.** We use a third-party payment processor (the "Payment Processor") to bill you through a payment account linked to your account on the Services (your "Billing Account") for use of the Paid Services. The processing of payments will be subject to the terms, conditions and privacy policies of the Payment Processor in addition to these Terms. Currently, we use Stripe, Inc. as our Payment Processor. You can access Stripe's Terms of Service at https://stripe.com/us/checkout/legal and their Privacy Policy at https://stripe.com/us/privacy. We are not responsible for any error by, or other acts or omissions of, the Payment Processor. By choosing to use Paid Services, you agree to pay us, through the Payment Processor, all charges at the prices then in effect for any use of such Paid Services in accordance with the applicable payment terms, and you authorize us, through the Payment Processor, to charge your chosen payment provider (your "Payment Method"). You agree to make payment using that selected Payment Method. We reserve the right to correct any errors or mistakes that the Payment Processor makes even if it has already requested or received payment.
+
+**Payment Method.** The terms of your payment will be based on your Payment Method and may be determined by agreements between you and the financial institution, credit card issuer or other provider of your chosen Payment Method. If we, through the Payment Processor, do not receive payment from you, you agree to pay all amounts due on your Billing Account upon demand.
+
+**Recurring Billing.** Some of the Paid Services may consist of an initial period, for which there is a one-time charge, followed by recurring period charges as agreed to by you. By choosing a recurring payment plan, you acknowledge that such Services have an initial and recurring payment feature and you accept responsibility for all recurring charges prior to cancellation. WE MAY SUBMIT PERIODIC CHARGES (E.G., MONTHLY) WITHOUT FURTHER AUTHORIZATION FROM YOU, UNTIL YOU PROVIDE PRIOR NOTICE (RECEIPT OF WHICH IS CONFIRMED BY US) THAT YOU HAVE TERMINATED THIS AUTHORIZATION OR WISH TO CHANGE YOUR PAYMENT METHOD. SUCH NOTICE WILL NOT AFFECT CHARGES SUBMITTED BEFORE WE REASONABLY COULD ACT. TO TERMINATE YOUR AUTHORIZATION OR CHANGE YOUR PAYMENT METHOD, PLEASE CONTACT US.
+
+**Current Information Required.** YOU MUST PROVIDE CURRENT, COMPLETE AND ACCURATE INFORMATION FOR YOUR BILLING ACCOUNT. YOU MUST PROMPTLY UPDATE ALL INFORMATION TO KEEP YOUR BILLING ACCOUNT CURRENT, COMPLETE AND ACCURATE (SUCH AS A CHANGE IN BILLING ADDRESS, CREDIT CARD NUMBER, OR CREDIT CARD EXPIRATION DATE), AND YOU MUST PROMPTLY NOTIFY US OR OUR PAYMENT PROCESSOR IF YOUR PAYMENT METHOD IS CANCELED (E.G., FOR LOSS OR THEFT) OR IF YOU BECOME AWARE OF A POTENTIAL BREACH OF SECURITY, SUCH AS THE UNAUTHORIZED DISCLOSURE OR USE OF YOUR USER NAME OR PASSWORD. CHANGES TO SUCH INFORMATION CAN BE MADE AT ACCOUNT SETTINGS. IF YOU FAIL TO PROVIDE ANY OF THE FOREGOING INFORMATION, YOU AGREE THAT WE MAY CONTINUE CHARGING YOU FOR ANY USE OF PAID SERVICES UNDER YOUR BILLING ACCOUNT UNLESS YOU HAVE TERMINATED YOUR PAID SERVICES AS SET FORTH ABOVE.
+
+**Change in Amount Authorized.** If the amount to be charged to your Billing Account varies from the amount you preauthorized (other than due to the imposition or change in the amount of state sales taxes), you have the right to receive, and we shall provide, notice of the amount to be charged and the date of the charge before the scheduled date of the transaction. Any agreement you have with your payment provider will govern your use of your Payment Method. You agree that we may accumulate charges incurred and submit them as one or more aggregate charges during or at the end of each billing cycle.
+
+**Auto-Renewal for Paid Services.** Unless you opt out of auto-renewal, which can be done through your account settings, any Paid Services you have signed up for will be automatically extended for successive renewal periods of the same duration as the subscription term originally selected, at the then-current non-promotional rate. To change or resign your Paid Services at any time, please contact us. If you terminate a Paid Service, you may use your subscription until the end of your then-current term, and your subscription will not be renewed after your then-current term expires. However, you will not be eligible for a prorated refund of any portion of the subscription fee paid for the then-current subscription period. IF YOU DO NOT WANT TO CONTINUE TO BE CHARGED ON A RECURRING MONTHLY BASIS, YOU MUST CANCEL THE APPLICABLE PAID SERVICE BY CONTACTING US OR TERMINATE YOUR HERALD ACCOUNT BEFORE THE END OF THE RECURRING TERM. PAID SERVICES CANNOT BE TERMINATED BEFORE THE END OF THE PERIOD FOR WHICH YOU HAVE ALREADY PAID, AND EXCEPT AS EXPRESSLY PROVIDED IN THESE TERMS, HERALD WILL NOT REFUND ANY FEES THAT YOU HAVE ALREADY PAID.
+
+**Reaffirmation of Authorization.** Your non-termination or continued use of a Paid Service reaffirms that we are authorized to charge your Payment Method for that Paid Service. We may submit those charges for payment and you will be responsible for such charges. This does not waive our right to seek payment directly from you. Your charges may be payable in advance, in arrears, per usage, or as otherwise described when you initially selected to use the Paid Service.
+
+**Free Trials and Other Promotions.** Any free trial or other promotion that provides access to a Paid Service must be used within the specified time of the trial. You must stop using a Paid Service before the end of the trial period in order to avoid being charged for that Paid Service. If you cancel prior to the end of the trial period and are inadvertently charged for a Paid Service, please contact us at info@herald.dev.
+
+---
+
+## What if I want to stop using the Services?
+
+You're free to do that at any time by contacting us at info@herald.dev ; please refer to our Privacy Policy, as well as the licenses above, to understand how we treat information you provide to us after you have stopped using our Services.
+
+Herald is also free to terminate (or suspend access to) your use of the Services or your account for any reason in our discretion, including your breach of these Terms. Herald has the sole right to decide whether you are in violation of any of the restrictions set forth in these Terms.
+
+Account termination may result in destruction of any Content associated with your account, so keep that in mind before you decide to terminate your account.
+
+If you have deleted your account by mistake, contact us immediately at info@herald.dev – we will try to help, but unfortunately, we can't promise that we can recover or restore anything.
+
+Provisions that, by their nature, should survive termination of these Terms shall survive termination. By way of example, all of the following will survive termination: any obligation you have to pay us or indemnify us, any limitations on our liability, any terms regarding ownership or intellectual property rights, and terms regarding disputes between us, including without limitation the arbitration agreement.
+
+---
+
+## What else do I need to know?
+
+**Warranty Disclaimer.** Herald and its licensors, suppliers, partners, parent, subsidiaries or affiliated entities, and each of their respective officers, directors, members, employees, consultants, contract employees, representatives and agents, and each of their respective successors and assigns (Herald and all such parties together, the "Herald Parties") make no representations or warranties concerning the Services, including without limitation regarding any Content contained in or accessed through the Services, and the Herald Parties will not be responsible or liable for the accuracy, copyright compliance, legality, or decency of material contained in or accessed through the Services or any claims, actions, suits procedures, costs, expenses, damages or liabilities arising out of use of, or in any way related to your participation in, the Services. The Herald Parties make no representations or warranties regarding suggestions or recommendations of services or products offered or purchased through or in connection with the Services. THE SERVICES AND CONTENT ARE PROVIDED BY HERALD (AND ITS LICENSORS AND SUPPLIERS) ON AN "AS-IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE. SOME STATES DO NOT ALLOW LIMITATIONS ON HOW LONG AN IMPLIED WARRANTY LASTS, SO THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU.
+
+**Limitation of Liability.** TO THE FULLEST EXTENT ALLOWED BY APPLICABLE LAW, UNDER NO CIRCUMSTANCES AND UNDER NO LEGAL THEORY (INCLUDING, WITHOUT LIMITATION, TORT, CONTRACT, STRICT LIABILITY, OR OTHERWISE) SHALL ANY OF THE HERALD PARTIES BE LIABLE TO YOU OR TO ANY OTHER PERSON FOR (A) ANY INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES OF ANY KIND, INCLUDING DAMAGES FOR LOST PROFITS, BUSINESS INTERRUPTION, LOSS OF DATA, LOSS OF GOODWILL, WORK STOPPAGE, ACCURACY OF RESULTS, OR COMPUTER FAILURE OR MALFUNCTION, (B) ANY SUBSTITUTE GOODS, SERVICES OR TECHNOLOGY, (C) ANY AMOUNT, IN THE AGGREGATE, IN EXCESS OF THE GREATER OF (I) ONE-HUNDRED ($100) DOLLARS OR (II) THE AMOUNTS PAID AND/OR PAYABLE BY YOU TO HERALD IN CONNECTION WITH THE SERVICES IN THE TWELVE (12) MONTH PERIOD PRECEDING THIS APPLICABLE CLAIM OR (D) ANY MATTER BEYOND OUR REASONABLE CONTROL. SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL OR CERTAIN OTHER DAMAGES, SO THE ABOVE LIMITATION AND EXCLUSIONS MAY NOT APPLY TO YOU.
+
+**Indemnity.** You agree to indemnify and hold the Herald Parties harmless from and against any and all claims, liabilities, damages (actual and consequential), losses and expenses (including attorneys' fees) arising from or in any way related to any claims relating to (a) your use of the Services (including any actions taken by a third party using your account), and (b) your violation of these Terms. In the event of such a claim, suit, or action ("Claim"), we will attempt to provide notice of the Claim to the contact information we have for your account (provided that failure to deliver such notice shall not eliminate or reduce your indemnification obligations hereunder).
+
+**Assignment.** You may not assign, delegate or transfer these Terms or your rights or obligations hereunder, or your Services account, in any way (by operation of law or otherwise) without Herald's prior written consent. We may transfer, assign, or delegate these Terms and our rights and obligations without consent.
+
+**Choice of Law.** These Terms are governed by and will be construed under the Federal Arbitration Act, applicable federal law, and the laws of the State of California, without regard to the conflicts of laws provisions thereof.
+
+**Arbitration Agreement.** Please read the following ARBITRATION AGREEMENT carefully because it requires you to arbitrate certain disputes and claims with Herald and limits the manner in which you can seek relief from Herald. Both you and Herald acknowledge and agree that for the purposes of any dispute arising out of or relating to the subject matter of these Terms, Herald's officers, directors, employees and independent contractors ("Personnel") are third-party beneficiaries of these Terms, and that upon your acceptance of these Terms, Personnel will have the right (and will be deemed to have accepted the right) to enforce these Terms against you as the third-party beneficiary hereof.
+
+**Arbitration Rules; Applicability of Arbitration Agreement.** The parties shall use their best efforts to settle any dispute, claim, question, or disagreement arising out of or relating to the subject matter of these Terms directly through good-faith negotiations, which shall be a precondition to either party initiating arbitration. If such negotiations do not resolve the dispute, it shall be finally settled by binding arbitration in San Francisco County, California . The arbitration will proceed in the English language, in accordance with the JAMS Streamlined Arbitration Rules and Procedures (the "Rules") then in effect, by one commercial arbitrator with substantial experience in resolving intellectual property and commercial contract disputes. The arbitrator shall be selected from the appropriate list of JAMS arbitrators in accordance with such Rules. Judgment upon the award rendered by such arbitrator may be entered in any court of competent jurisdiction.
+
+**Costs of Arbitration.** The Rules will govern payment of all arbitration fees. Herald will pay all arbitration fees for claims less than seventy-five thousand ($75,000) dollars. Herald will not seek its attorneys' fees and costs in arbitration unless the arbitrator determines that your claim is frivolous.
+
+**Small Claims Court; Infringement.** Either you or Herald may assert claims, if they qualify, in small claims court in San Francisco County, California or any United States county where you live or work. Furthermore, notwithstanding the foregoing obligation to arbitrate disputes, each party shall have the right to pursue injunctive or other equitable relief at any time, from any court of competent jurisdiction, to prevent the actual or threatened infringement, misappropriation or violation of a party's copyrights, trademarks, trade secrets, patents or other intellectual property rights.
+
+**Waiver of Jury Trial.** YOU AND HERALD WAIVE ANY CONSTITUTIONAL AND STATUTORY RIGHTS TO GO TO COURT AND HAVE A TRIAL IN FRONT OF A JUDGE OR JURY. You and Herald are instead choosing to have claims and disputes resolved by arbitration. Arbitration procedures are typically more limited, more efficient, and less costly than rules applicable in court and are subject to very limited review by a court. In any litigation between you and Herald over whether to vacate or enforce an arbitration award, YOU AND HERALD WAIVE ALL RIGHTS TO A JURY TRIAL, and elect instead to have the dispute be resolved by a judge.
+
+**Waiver of Class or Consolidated Actions.** ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED OR LITIGATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS BASIS. CLAIMS OF MORE THAN ONE CUSTOMER OR USER CANNOT BE ARBITRATED OR LITIGATED JOINTLY OR CONSOLIDATED WITH THOSE OF ANY OTHER CUSTOMER OR USER. If however, this waiver of class or consolidated actions is deemed invalid or unenforceable, neither you nor Herald is entitled to arbitration; instead all claims and disputes will be resolved in a court as set forth in (g) below.
+
+**Opt-out.** You have the right to opt out of the provisions of this Section by sending written notice of your decision to opt out to the following address: 282, 2nd St, Suite 450, San Francisco, California 94105 postmarked within thirty (30) days of first accepting these Terms. You must include (i) your name and residence address, (ii) the email address and/or telephone number associated with your account, and (iii) a clear statement that you want to opt out of these Terms' arbitration agreement.
+
+**Exclusive Venue.** If you send the opt-out notice in (f), and/or in any circumstances where the foregoing arbitration agreement permits either you or Herald to litigate any dispute arising out of or relating to the subject matter of these Terms in court, then the foregoing arbitration agreement will not apply to either party, and both you and Herald agree that any judicial proceeding (other than small claims actions) will be brought in the state or federal courts located in, respectively, San Francisco County, California , or the federal district in which that county falls.
+
+**Severability.** If the prohibition against class actions and other claims brought on behalf of third parties contained above is found to be unenforceable, then all of the preceding language in this Arbitration Agreement section will be null and void. This arbitration agreement will survive the termination of your relationship with Herald.
+
+**Miscellaneous.** You will be responsible for paying, withholding, filing, and reporting all taxes, duties, and other governmental assessments associated with your activity in connection with the Services, provided that the Herald may, in its sole discretion, do any of the foregoing on your behalf or for itself as it sees fit. The failure of either you or us to exercise, in any way, any right herein shall not be deemed a waiver of any further rights hereunder. If any provision of these Terms are found to be unenforceable or invalid, that provision will be limited or eliminated, to the minimum extent necessary, so that these Terms shall otherwise remain in full force and effect and enforceable. You and Herald agree that these Terms are the complete and exclusive statement of the mutual understanding between you and Herald, and that these Terms supersede and cancel all previous written and oral agreements, communications and other understandings relating to the subject matter of these Terms. You hereby acknowledge and agree that you are not an employee, agent, partner, or joint venture of Herald, and you do not have any authority of any kind to bind Herald in any respect whatsoever.
+
+Except as expressly set forth in the section above regarding the arbitration agreement, you and Herald agree there are no third-party beneficiaries intended under these Terms.
