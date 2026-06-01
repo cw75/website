@@ -47,34 +47,24 @@ The CLI can connect to the following local tools during setup or from `/config`.
 - Kubernetes `kubectl`/`kubeconfig`
 - Google Cloud `gcloud`
 - AWS CLI
+- Azure CLI
 - Grafana
 - ClickHouse
 - MotherDuck
 - Datadog
+- Splunk
+- New Relic
+- Elastic
+- Honeycomb
 
 **Coming soon**
 
-- GitHub CLI
-- Azure CLI
-- Splunk
-- Elastic
-- NewRelic
-- Honeycomb
+- CircleCI
+- Buildkite
 
 :::note[Need another connection?]
 If there are other tools you want Herald to connect to, please reach out to kaveh@herald.dev and let us know.
 :::
-
-Available slash commands:
-
-- `/help` shows keyboard shortcuts and available commands.
-- `/history` shows questions asked in the current session.
-- `/calls` lets you browse tool calls and their full output.
-- `/tools` shows configured tool status.
-- `/share` exports the session to a Markdown file.
-- `/config` lets you edit your API key, repo path, and tools.
-- `/clear` clears the conversation.
-- `/exit` exits Herald.
 
 ## Security FAQ
 
