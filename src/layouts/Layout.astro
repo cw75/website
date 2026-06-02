@@ -246,4 +246,24 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     color: var(--text);
     border-color: var(--border-hover);
   }
+
+  /* ── Secondary text CTA (hero, nav) ─────────────────────────────── */
+  .hero-text-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    letter-spacing: 0.02em;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-text-link:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
+  }
 </style>

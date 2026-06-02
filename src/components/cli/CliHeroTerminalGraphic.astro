@@ -1,0 +1,122 @@
+---
+import TerminalGraphicFrame from '@/components/cli/TerminalGraphicFrame.astro';
+
+interface Props {
+  installCommand?: string;
+  investigationPrompt?: string;
+  hypothesisCaption?: string;
+  hypothesisCaptionMoreHref?: string;
+  hypothesisCaptionMoreLabel?: string;
+}
+
+const {
+  installCommand = 'npm install -g @herald-ai/herald',
+  investigationPrompt = 'GET /api/external-tools/{id}/config is returning null',
+  hypothesisCaption,
+  hypothesisCaptionMoreHref,
+  hypothesisCaptionMoreLabel = 'See more',
+} = Astro.props;
+---
+
+<TerminalGraphicFrame ariaLabel="herald CLI session">
+  <div class="cli-hero-terminal-content">
+    <div class="terminal-input-row">
+      <span class="terminal-input-prompt" aria-hidden="true">$</span>
+      <span class="terminal-input-text">{installCommand}</span>
+    </div>
+
+    <div class="terminal-input-row">
+      <span class="terminal-input-prompt" aria-hidden="true">$</span>
+      <span class="terminal-input-text">herald login &lt;API-KEY&gt;</span>
+    </div>
+
+    <div class="terminal-success terminal-indent">
+      <span class="terminal-success-marker" aria-hidden="true">✓</span>
+      <span>Authenticated</span>
+    </div>
+
+    <div class="terminal-input-row cli-hero-terminal-gap">
+      <span class="terminal-input-prompt" aria-hidden="true">$</span>
+      <span class="terminal-input-text">herald</span>
+    </div>
+
+    <div class="terminal-status terminal-indent" role="status">
+      <span class="terminal-status-marker" aria-hidden="true">◆</span>
+      <span>
+        Connecting to your stack: Grafana, Kubernetes, AWS
+        <span class="terminal-success-marker cli-hero-stack-check" aria-hidden="true">✓</span>
+      </span>
+    </div>
+
+    <div class="terminal-success terminal-indent">
+      <span class="terminal-success-marker" aria-hidden="true">✓</span>
+      <span>Connected in 47s</span>
+    </div>
+
+    <div class="terminal-input-row terminal-indent cli-hero-terminal-gap">
+      <span class="terminal-input-prompt" aria-hidden="true">&gt;</span>
+      <span class="terminal-input-text">{investigationPrompt}</span>
+    </div>
+
+    <div class="terminal-status terminal-indent" role="status">
+      <span class="terminal-status-marker" aria-hidden="true">◆</span>
+      Analyzing telemetry and recent deploys…
+    </div>
+
+    <p class="terminal-response-lead terminal-indent">Found 2 likely root causes…</p>
+  </div>
+
+  {hypothesisCaption && (
+    <p slot="footer" class="hero-terminal-caption">
+      {hypothesisCaption}
+      {hypothesisCaptionMoreHref && (
+        <>
+          {" "}
+          <a href={hypothesisCaptionMoreHref} class="hero-terminal-caption-link" data-cta-location="cli_hero_caption">
+            {hypothesisCaptionMoreLabel}
+          </a>
+        </>
+      )}
+    </p>
+  )}
+</TerminalGraphicFrame>
+
+<style>
+  .cli-hero-terminal-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .cli-hero-terminal-gap {
+    margin-top: var(--sp-1);
+  }
+
+  .cli-hero-stack-check {
+    margin-left: 0.35em;
+  }
+
+  .terminal-indent {
+    padding-left: 2ch;
+  }
+
+  .terminal-response-lead {
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .hero-terminal-caption-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-terminal-caption-link:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
+  }
+</style>

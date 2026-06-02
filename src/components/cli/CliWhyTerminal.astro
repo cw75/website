@@ -1,0 +1,130 @@
+---
+import TerminalGraphicFrame from '@/components/cli/TerminalGraphicFrame.astro';
+
+/**
+ * Terminal demo — edit lines here.
+ *
+ * $ herald
+ *
+ * Discovering your infrastructure...
+ * Found integrations: GitHub, Render, Grafana  ✓
+ *
+ * Ask me anything!
+ * >
+ */
+const TERMINAL_DEMO = `$ herald
+
+Discovering your infrastructure...
+Found integrations: GitHub, Render, Grafana  ✓
+
+Ask me anything!
+>`;
+
+type ParsedLine =
+  | { kind: 'command'; text: string }
+  | { kind: 'output'; text: string; check?: boolean; gap?: boolean }
+  | { kind: 'prompt' };
+
+function parseTerminalDemo(source: string): ParsedLine[] {
+  const lines = source.trimEnd().split('\n');
+  const parsed: ParsedLine[] = [];
+  let gapBeforeNext = false;
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (!line) {
+      if (parsed.length > 0) gapBeforeNext = true;
+      continue;
+    }
+
+    if (line.startsWith('$ ')) {
+      parsed.push({ kind: 'command', text: line.slice(2) });
+      gapBeforeNext = false;
+      continue;
+    }
+
+    if (line === '>') {
+      parsed.push({ kind: 'prompt' });
+      gapBeforeNext = false;
+      continue;
+    }
+
+    const checkMatch = line.match(/^(.*)\s+✓$/);
+    if (checkMatch) {
+      parsed.push({
+        kind: 'output',
+        text: checkMatch[1].trimEnd(),
+        check: true,
+        gap: gapBeforeNext,
+      });
+      gapBeforeNext = false;
+      continue;
+    }
+
+    parsed.push({ kind: 'output', text: line, gap: gapBeforeNext });
+    gapBeforeNext = false;
+  }
+
+  return parsed;
+}
+
+const terminalLines = parseTerminalDemo(TERMINAL_DEMO);
+---
+
+<TerminalGraphicFrame ariaLabel="Herald CLI setup demo">
+  {terminalLines.map((line, index) => {
+    if (line.kind === 'command') {
+      return (
+        <div class="terminal-input-row">
+          <span class="terminal-input-prompt" aria-hidden="true">$</span>
+          <span class="terminal-input-text">{line.text}</span>
+        </div>
+      );
+    }
+
+    if (line.kind === 'output') {
+      const isFirstOutput = index > 0 && terminalLines[index - 1]?.kind === 'command';
+      return (
+        <p class:list={[
+          'cli-why-output',
+          isFirstOutput && 'cli-why-output--first',
+          line.gap && 'cli-why-output--gap',
+        ]}>
+          {line.text}
+          {line.check && (
+            <span class="terminal-success-marker cli-why-check" aria-hidden="true"> ✓</span>
+          )}
+        </p>
+      );
+    }
+
+    return (
+      <div class="terminal-input-row cli-why-idle-prompt">
+        <span class="terminal-input-prompt" aria-hidden="true">&gt;</span>
+      </div>
+    );
+  })}
+</TerminalGraphicFrame>
+
+<style>
+  .cli-why-output {
+    margin: var(--sp-2) 0 0;
+    color: var(--text-tertiary);
+  }
+
+  .cli-why-output--first {
+    margin-top: var(--sp-3);
+  }
+
+  .cli-why-output--gap {
+    margin-top: var(--sp-3);
+  }
+
+  .cli-why-check {
+    color: var(--signal-green-fg);
+  }
+
+  .cli-why-idle-prompt {
+    margin-top: var(--sp-1);
+  }
+</style>

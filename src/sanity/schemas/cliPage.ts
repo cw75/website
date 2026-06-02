@@ -158,6 +158,7 @@ export default defineType({
       name: 'earlyAccess',
       title: 'Early Access Section',
       type: 'object',
+      description: 'Timeline section (same layout as the home page Approach section).',
       fields: [
         defineField({
           name: 'eyebrow',
@@ -166,27 +167,43 @@ export default defineType({
           description: 'Plain label only (no leading section numbers).',
         }),
         defineField({ name: 'heading', title: 'Heading', type: 'string' }),
-        defineField({ name: 'body', title: 'Body', type: 'text', rows: 3 }),
         defineField({
-          name: 'whatYouGet',
-          title: 'What You Get',
-          type: 'array',
-          of: [{ type: 'string' }],
+          name: 'body',
+          title: 'Intro',
+          type: 'text',
+          rows: 3,
+          description: 'Optional supporting copy below the heading.',
         }),
         defineField({
-          name: 'whatWeAsk',
-          title: 'What We Ask',
+          name: 'items',
+          title: 'Timeline Steps',
           type: 'array',
-          of: [{ type: 'string' }],
+          validation: (R) => R.length(3).error('Exactly 3 timeline steps are required.'),
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({ name: 'title', title: 'Title', type: 'string' }),
+                defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+                defineField({
+                  name: 'artifact',
+                  title: 'Artifact Line',
+                  type: 'text',
+                  rows: 2,
+                  description:
+                    'Optional mono line below the description. Supports inline HTML <code> and <strong> tags.',
+                }),
+              ],
+              preview: { select: { title: 'title', subtitle: 'description' } },
+            },
+          ],
         }),
-        defineField({ name: 'submitLabel', title: 'Submit Button Label', type: 'string' }),
-        defineField({ name: 'note', title: 'Form Note', type: 'string' }),
+        defineField({ name: 'ctaLabel', title: 'CTA Label', type: 'string' }),
         defineField({
-          name: 'form',
-          title: 'Lead Form (HubSpot)',
-          type: 'hubspotFormSubmission',
-          description:
-            'Optional HubSpot overrides for the early access form. Leave blank for site defaults.',
+          name: 'ctaHref',
+          title: 'CTA URL',
+          type: 'string',
+          description: 'e.g. /contact or an external URL.',
         }),
       ],
     }),

@@ -51,18 +51,26 @@
   },
   "earlyAccess": {
     "eyebrow": "Early access",
-    "heading": "Get early access.",
+    "heading": "How to get early access",
     "body": "Herald CLI is in private beta. We're opening it to a small group of engineers first — free, no usage caps, direct line to the team.",
-    "whatYouGet": [
-      "Free access while in beta",
-      "Direct input on the roadmap",
-      "Private Discord with the Herald team"
+    "items": [
+      {
+        "title": "Request access",
+        "description": "Tell us about your stack and how you'd use Herald on real incidents. We review applications weekly.",
+        "artifact": "waitlist: <code>herald cli</code> · private beta"
+      },
+      {
+        "title": "Get set up",
+        "description": "Install the CLI, connect your observability tools locally, and run your first investigation in minutes.",
+        "artifact": "setup: <strong>&lt; 2 min</strong> · credentials stay on your machine"
+      },
+      {
+        "title": "Shape the product",
+        "description": "Use Herald on production work, share what's broken, and get a direct line to the team while we're in beta.",
+        "artifact": "beta: Discord · roadmap input · no usage caps"
+      }
     ],
-    "whatWeAsk": [
-      "Use it on real work",
-      "Tell us what's broken"
-    ],
-    "submitLabel": "Request early access",
-    "note": "We review applications weekly and reach out directly."
+    "ctaLabel": "Request early access",
+    "ctaHref": "/contact"
   }
 }

@@ -1,0 +1,85 @@
+---
+import Section from '@/components/primitives/Section.astro';
+import CliWhyTerminal from '@/components/cli/CliWhyTerminal.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+}
+
+const { eyebrow, heading, body } = Astro.props;
+---
+
+{(heading || body) && (
+  <Section layout="split-50-50">
+    <div slot="primary" class="cli-why-copy">
+      {eyebrow && <p class="section-label">{eyebrow}</p>}
+      {heading && <h2 class="cli-why-heading">{heading}</h2>}
+      {body && <p class="cli-why-body">{body}</p>}
+    </div>
+
+    <div slot="secondary" class="cli-why-terminal">
+      <CliWhyTerminal />
+    </div>
+  </Section>
+)}
+
+<style>
+  :global(.section-body.split-50-50:has(.cli-why-copy)) {
+    align-items: center;
+  }
+
+  .cli-why-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-5);
+    min-width: 0;
+  }
+
+  .cli-why-copy .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .cli-why-heading {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 16ch;
+  }
+
+  .cli-why-body {
+    margin: 0;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+    max-width: 42ch;
+  }
+
+  .cli-why-terminal {
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 768px) {
+    .cli-why-heading,
+    .cli-why-body {
+      max-width: none;
+    }
+
+    .cli-why-terminal {
+      justify-content: stretch;
+    }
+  }
+</style>

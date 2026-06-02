@@ -2,6 +2,9 @@
 import { brand } from '@/config/brand';
 
 const headerNav = brand.nav;
+
+const navPrimaryCta = { label: 'Try for Free', href: '/cli' };
+const navSecondaryCta = { label: 'Book a Demo', href: '/contact' };
 ---
 
 <header class="nav">
@@ -23,9 +26,14 @@ const headerNav = brand.nav;
       </ul>
     </nav>
 
-    <a href={brand.cta.primary.href} class="btn btn-primary nav-cta" data-cta-location="nav">
-      {brand.cta.primary.label}
-    </a>
+    <div class="nav-ctas">
+      <a href={navSecondaryCta.href} class="hero-text-link nav-secondary-cta" data-cta-location="nav_secondary">
+        {navSecondaryCta.label}
+      </a>
+      <a href={navPrimaryCta.href} class="btn btn-primary nav-cta" data-cta-location="nav">
+        {navPrimaryCta.label}
+      </a>
+    </div>
 
     <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span>
@@ -42,8 +50,11 @@ const headerNav = brand.nav;
         </li>
       ))}
     </ul>
-    <a href={brand.cta.primary.href} class="btn btn-primary mobile-cta" data-cta-location="nav_mobile">
-      {brand.cta.primary.label}
+    <a href={navPrimaryCta.href} class="btn btn-primary mobile-cta" data-cta-location="nav_mobile">
+      {navPrimaryCta.label}
+    </a>
+    <a href={navSecondaryCta.href} class="hero-text-link mobile-secondary-cta" data-cta-location="nav_mobile_secondary">
+      {navSecondaryCta.label}
     </a>
   </div>
 </header>
@@ -108,6 +119,22 @@ const headerNav = brand.nav;
 
   .nav-link:hover {
     color: var(--text);
+  }
+
+  .nav-ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    flex-shrink: 0;
+  }
+
+  .nav-secondary-cta {
+    white-space: nowrap;
+  }
+
+  .mobile-secondary-cta {
+    align-self: center;
+    margin-top: var(--sp-2);
   }
 
   /* Hamburger button — hidden on desktop */
@@ -188,7 +215,7 @@ const headerNav = brand.nav;
 
   @media (max-width: 768px) {
     nav,
-    .nav-cta {
+    .nav-ctas {
       display: none;
     }
 

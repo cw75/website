@@ -3,10 +3,10 @@ import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import Section from '@/components/primitives/Section.astro';
+import ApproachTimelineSteps from '@/components/ApproachTimelineSteps.astro';
 import CliBenefitsGrid from '@/components/cli/CliBenefitsGrid.astro';
 import CliPricingCallout from '@/components/cli/CliPricingCallout.astro';
 import HeroTerminalGraphic from '@/components/HeroTerminalGraphic.astro';
-import CliHeroEarlyAccessForm from '@/components/cli/CliHeroEarlyAccessForm.astro';
 import { homepage } from '@/config/content';
 import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { sanityClient, urlFor } from '@/sanity/client';
@@ -53,16 +53,13 @@ type CliPage = {
     eyebrow?: string;
     heading?: string;
     body?: string;
-    whatYouGet?: string[];
-    whatWeAsk?: string[];
-    submitLabel?: string;
-    note?: string;
-    form?: {
-      hubspotPortalId?: string;
-      hubspotFormId?: string;
-      formsApiRegion?: '' | 'us' | 'eu';
-      submissionUrlOverride?: string;
-    };
+    items?: Array<{
+      title: string;
+      description: string;
+      artifact?: string;
+    }>;
+    ctaLabel?: string;
+    ctaHref?: string;
   };
 };
 
@@ -108,7 +105,8 @@ const seoOgImage = page.seo?.ogImage
   ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
   : undefined;
 
-const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
+const heroCtaLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
+const heroCtaHref = page.hero.primaryCtaHref?.trim() || '#early-access';
 ---
 
 <Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
@@ -122,13 +120,18 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
           <h1 class="cli-hero-title">{page.hero.headline}</h1>
           {page.hero.subheadline && <p class="cli-hero-sub">{page.hero.subheadline}</p>}
 
-          <CliHeroEarlyAccessForm
-            submitLabel={heroSubmitLabel}
-            hubspotPortalId={page.earlyAccess?.form?.hubspotPortalId}
-            hubspotFormId={page.earlyAccess?.form?.hubspotFormId}
-            formsApiRegion={page.earlyAccess?.form?.formsApiRegion}
-            hubspotSubmissionUrlOverride={page.earlyAccess?.form?.submissionUrlOverride}
-          />
+          <a href={heroCtaHref} class="btn btn-primary btn-lg cli-hero-cta" data-cta-location="cli_hero_primary">
+            {heroCtaLabel}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
         </div>
 
         <div class="cli-hero-visual">
@@ -159,54 +162,36 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
       />
     )}
 
-    {page.earlyAccess && (
-      <section class="cli-early-access" id="early-access">
-        <div class="container cli-early-access-inner">
-          {earlyAccessEyebrow && <p class="section-label">{earlyAccessEyebrow}</p>}
-          {page.earlyAccess.heading && (
-            <h2 class="cli-early-access-heading">{page.earlyAccess.heading}</h2>
+    {page.earlyAccess?.items?.length ? (
+      <div class="cli-early-access" id="early-access">
+        <Section
+          eyebrow={earlyAccessEyebrow}
+          heading={page.earlyAccess.heading}
+          subhead={page.earlyAccess.body}
+          layout="full"
+        >
+          <ApproachTimelineSteps steps={page.earlyAccess.items} />
+          {page.earlyAccess.ctaLabel?.trim() && page.earlyAccess.ctaHref?.trim() && (
+            <a
+              href={page.earlyAccess.ctaHref}
+              class="btn btn-primary btn-lg cli-early-access-cta"
+              data-cta-location="cli_early_access"
+            >
+              {page.earlyAccess.ctaLabel}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
           )}
-          {page.earlyAccess.body && <p class="cli-early-access-body">{page.earlyAccess.body}</p>}
-
-          {(page.earlyAccess.whatYouGet?.length || page.earlyAccess.whatWeAsk?.length) && (
-            <div class="cli-expect-grid">
-              {page.earlyAccess.whatYouGet?.length ? (
-                <div class="cli-expect-block">
-                  <p class="cli-expect-label">What you get</p>
-                  <ul class="cli-expect-list">
-                    {page.earlyAccess.whatYouGet.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {page.earlyAccess.whatWeAsk?.length ? (
-                <div class="cli-expect-block">
-                  <p class="cli-expect-label">What we ask</p>
-                  <ul class="cli-expect-list">
-                    {page.earlyAccess.whatWeAsk.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          )}
-
-          <div class="cli-early-access-signup">
-            <CliHeroEarlyAccessForm
-              location="early_access"
-              submitLabel={heroSubmitLabel}
-              hubspotPortalId={page.earlyAccess.form?.hubspotPortalId}
-              hubspotFormId={page.earlyAccess.form?.hubspotFormId}
-              formsApiRegion={page.earlyAccess.form?.formsApiRegion}
-              hubspotSubmissionUrlOverride={page.earlyAccess.form?.submissionUrlOverride}
-            />
-          </div>
-        </div>
-      </section>
-    )}
+        </Section>
+      </div>
+    ) : null}
 
   </main>
   <Footer />
@@ -262,6 +247,10 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
     color: var(--text-secondary);
   }
 
+  .cli-hero-cta {
+    margin-top: var(--sp-1);
+  }
+
   .cli-hero-visual {
     min-width: 0;
     display: flex;
@@ -269,93 +258,11 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
   }
 
   .cli-early-access {
-    padding-block: clamp(var(--sp-16), 7vw, var(--sp-24));
     border-top: 1px solid var(--border-subtle);
   }
 
-  .cli-early-access-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--sp-5);
-    width: 100%;
-  }
-
-  .cli-early-access-inner .section-label {
-    font-size: var(--type-section-eyebrow-size);
-    line-height: var(--type-section-eyebrow-line-height);
-  }
-
-  .cli-early-access-heading {
-    font-size: var(--type-section-heading-size);
-    line-height: var(--type-section-heading-line-height);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-  }
-
-  .cli-early-access-body {
-    max-width: 52ch;
-    font-size: var(--type-section-body-size);
-    line-height: var(--type-section-body-line-height);
-    color: var(--text-secondary);
-  }
-
-  .cli-expect-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-8);
-    width: 100%;
-    padding-top: var(--sp-2);
-  }
-
-  .cli-expect-block {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
-    min-width: 0;
-  }
-
-  .cli-expect-label {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--lh-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-  }
-
-  .cli-expect-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .cli-expect-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-3);
-    font-size: var(--text-base);
-    line-height: var(--lh-base);
-    color: var(--text-secondary);
-  }
-
-  .cli-expect-list li::before {
-    content: '·';
-    flex-shrink: 0;
-    width: 1ch;
-    font-family: var(--font-mono);
-    line-height: var(--lh-base);
-    color: var(--text-tertiary);
-  }
-
-  .cli-early-access-signup {
-    width: 100%;
-    padding-top: var(--sp-4);
+  .cli-early-access-cta {
+    margin-top: var(--sp-10);
   }
 
   @media (max-width: 768px) {
@@ -366,11 +273,6 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
     .cli-hero-inner {
       grid-template-columns: 1fr;
       gap: var(--sp-10);
-    }
-
-    .cli-expect-grid {
-      grid-template-columns: 1fr;
-      gap: var(--sp-6);
     }
 
     .cli-hero-title {
@@ -387,8 +289,5 @@ const heroSubmitLabel = page.hero.primaryCtaLabel?.trim() || 'Get early access';
       justify-content: stretch;
     }
 
-    .cli-early-access {
-      padding-block: var(--sp-12);
-    }
   }
 </style>
