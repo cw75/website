@@ -43,38 +43,72 @@ The CLI can connect to the following local tools during setup or from `/config`.
 
 **Supported today**
 
-- Local `git` repositories
-- Kubernetes `kubectl`/`kubeconfig`
-- Google Cloud `gcloud`
-- AWS CLI
-- Grafana
-- ClickHouse
-- MotherDuck
-- Datadog
+<ul class="cli-tool-list">
+  <li><img src="https://cdn.simpleicons.org/git/F05032" alt="" loading="lazy" /> Local <code>git</code> repositories</li>
+  <li><img src="/logos/stack/kubernetes.svg" alt="" loading="lazy" /> Kubernetes <code>kubectl</code>/<code>kubeconfig</code></li>
+  <li><img src="/img/googlecloud-logo.svg" alt="" loading="lazy" /> Google Cloud <code>gcloud</code></li>
+  <li><img src="/logos/stack/amazonwebservices.svg" alt="" loading="lazy" /> AWS CLI</li>
+  <li><img src="/logos/stack/azure.svg" alt="" loading="lazy" /> Azure CLI</li>
+  <li><img src="/img/grafanalogo.svg" alt="" loading="lazy" /> Grafana</li>
+  <li><img src="https://cdn.simpleicons.org/clickhouse/FFCC01" alt="" loading="lazy" /> ClickHouse</li>
+  <li><img src="/img/motherduck-logo.png" alt="" loading="lazy" /> MotherDuck</li>
+  <li><img src="/img/datadog-logo.png" alt="" loading="lazy" /> Datadog</li>
+  <li><img src="/img/splunk-logo.png" alt="" loading="lazy" /> Splunk</li>
+  <li><img src="/img/newrelic-logo.svg" alt="" loading="lazy" /> New Relic</li>
+  <li><img src="/logos/stack/elasticsearch.svg" alt="" loading="lazy" /> Elasticsearch</li>
+  <li><img src="/img/honeycomb-logo.png" alt="" loading="lazy" /> Honeycomb</li>
+  <li><img src="https://cdn.simpleicons.org/vercel/666666" alt="" loading="lazy" /> Vercel</li>
+  <li><img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" loading="lazy" /> Supabase</li>
+  <li><img src="https://cdn.simpleicons.org/render/46E3B7" alt="" loading="lazy" /> Render</li>
+  <li><img src="https://cdn.simpleicons.org/railway/666666" alt="" loading="lazy" /> Railway</li>
+</ul>
 
 **Coming soon**
 
-- GitHub CLI
-- Azure CLI
-- Splunk
-- Elastic
-- NewRelic
-- Honeycomb
+<ul class="cli-tool-list cli-tool-list--soon">
+  <li><img src="/logos/stack/circleci.svg" alt="" loading="lazy" /> CircleCI</li>
+  <li><img src="/img/buildkite-logo.svg" alt="" loading="lazy" /> Buildkite</li>
+</ul>
+
+<style>
+  .cli-tool-list {
+    column-gap: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    row-gap: 0.6rem;
+  }
+
+  .cli-tool-list li {
+    align-items: baseline;
+    display: flex;
+    gap: 0.5rem;
+    line-height: 1.55;
+    margin-block: 0;
+  }
+
+  .cli-tool-list img,
+  .cli-tool-list__placeholder {
+    flex: 0 0 auto;
+    height: 1em;
+    margin-block-start: 0.2em;
+    width: 1em;
+  }
+
+  .cli-tool-list img {
+    object-fit: contain;
+  }
+
+  .cli-tool-list--soon {
+    grid-template-columns: 1fr;
+  }
+</style>
 
 :::note[Need another connection?]
 If there are other tools you want Herald to connect to, please reach out to kaveh@herald.dev and let us know.
 :::
-
-Available slash commands:
-
-- `/help` shows keyboard shortcuts and available commands.
-- `/history` shows questions asked in the current session.
-- `/calls` lets you browse tool calls and their full output.
-- `/tools` shows configured tool status.
-- `/share` exports the session to a Markdown file.
-- `/config` lets you edit your API key, repo path, and tools.
-- `/clear` clears the conversation.
-- `/exit` exits Herald.
 
 ## Security FAQ
 
