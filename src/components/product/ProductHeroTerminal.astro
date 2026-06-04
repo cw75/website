@@ -1,0 +1,332 @@
+---
+/**
+ * Herald CLI session — product hero visual; investigation flow with syntax highlighting.
+ */
+interface Props {
+  layout?: 'hero' | 'embedded';
+}
+
+const { layout = 'embedded' } = Astro.props;
+---
+
+<div class:list={['product-hero-terminal', layout === 'hero' && 'is-hero']}>
+  <div
+    class="product-hero-terminal-frame"
+    aria-label="Herald CLI investigating checkout webhook failures"
+  >
+    <div class="product-hero-terminal-chrome">
+      <span class="product-hero-terminal-dots" aria-hidden="true">
+        <span class="dot dot--close"></span>
+        <span class="dot dot--minimize"></span>
+        <span class="dot dot--maximize"></span>
+      </span>
+      <span class="product-hero-terminal-title">herald — zsh</span>
+    </div>
+
+    <div class="product-hero-terminal-body">
+      <p class="term-line term-line--input">
+        <span class="term-input-prompt" aria-hidden="true">&gt;</span>
+        <span class="term-input-text">why are checkout webhooks failing?</span>
+      </p>
+
+      <p class="term-line term-line--status" role="status">Gathering context...</p>
+
+      <ul class="term-checks" aria-label="Context gathered">
+        <li class="term-check">
+          <span class="term-check-mark" aria-hidden="true">✓</span>
+          <span class="term-plain">Read Datadog monitor: </span>
+          <span class="term-quoted">"Checkout API 5xx Spikes"</span>
+        </li>
+        <li class="term-check">
+          <span class="term-check-mark" aria-hidden="true">✓</span>
+          <span class="term-plain">Pulled recent logs from k8s pod: </span>
+          <span class="term-pod">checkout-worker-7b49f</span>
+        </li>
+        <li class="term-check">
+          <span class="term-check-mark" aria-hidden="true">✓</span>
+          <span class="term-plain">Scanned git history for repo: </span>
+          <span class="term-repo">billing-svc</span>
+        </li>
+        <li class="term-check">
+          <span class="term-check-mark" aria-hidden="true">✓</span>
+          <span class="term-plain">Checked Stripe API status: </span>
+          <span class="term-ok">Operational</span>
+        </li>
+      </ul>
+
+      <p class="term-line term-line--status">Analyzing...</p>
+
+      <p class="term-line term-line--finding">
+        <span class="term-finding-label">Found root cause </span>
+        <span class="term-confidence">(High Confidence)</span><span class="term-plain">: Commit </span>
+        <span class="term-commit">8f2a1b</span>
+        <span class="term-plain"> renamed </span>
+        <span class="term-field">'customer_id'</span>
+        <span class="term-plain"> to </span>
+        <span class="term-field">'stripe_id'</span>
+        <span class="term-plain"> in the </span>
+        <span class="term-repo">billing-svc</span>
+        <span class="term-plain"> database, but the webhook handler in </span>
+        <span class="term-service">checkout-worker</span>
+        <span class="term-plain"> was not updated. It is silently dropping the payload.</span>
+      </p>
+
+      <p class="term-line term-line--hint">
+        <span class="term-hint-marker" aria-hidden="true">↳</span>
+        <span class="term-plain">Suggested fix: Update line 142 in </span>
+        <span class="term-file">src/handlers/webhook.ts</span>
+        <span class="term-plain"> to reference </span>
+        <span class="term-code">payload.stripe_id</span><span class="term-plain">.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-hero-terminal {
+    --term-repo-accent: #1a56db;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 36rem;
+    color-scheme: light;
+  }
+
+  .product-hero-terminal.is-hero {
+    justify-self: end;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .product-hero-terminal {
+      --surface-raised: #131827;
+      --surface-base: #0b0e1c;
+      --border-subtle: #1e2540;
+      --border-default: #2a3454;
+      --text-primary: #e8ecfa;
+      --text-secondary: #8490b8;
+      --text-tertiary: #565e80;
+      --signal-green-fg: #2db56e;
+      --signal-green-bg: rgba(45, 181, 110, 0.12);
+      --signal-amber-fg: #d4a020;
+      --brand-cta: #dcfed8;
+      --term-repo-accent: #9ec5ff;
+
+      color-scheme: dark;
+    }
+  }
+
+  .product-hero-terminal-frame {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .product-hero-terminal-frame {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+  }
+
+  .product-hero-terminal-chrome {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: var(--sp-3);
+    padding-inline: var(--sp-4);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .product-hero-terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+  }
+
+  .dot--close {
+    background: #ff5f57;
+  }
+
+  .dot--minimize {
+    background: #febc2e;
+  }
+
+  .dot--maximize {
+    background: #28c840;
+  }
+
+  .product-hero-terminal-title {
+    justify-self: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .product-hero-terminal-body {
+    padding: var(--sp-4) var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .term-line {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .term-line + .term-line,
+  .term-line + .term-checks,
+  .term-checks + .term-line {
+    margin-top: var(--sp-3);
+  }
+
+  .term-line--input {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+    color: var(--text-primary);
+  }
+
+  .term-input-prompt {
+    flex-shrink: 0;
+    color: var(--brand-cta);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .term-input-text {
+    min-width: 0;
+    color: var(--text-primary);
+  }
+
+  .term-line--status {
+    color: var(--text-tertiary);
+  }
+
+  .term-checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .term-check {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .term-check-mark {
+    color: var(--signal-green-fg);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .term-line--finding {
+    color: var(--text-secondary);
+  }
+
+  .term-finding-label {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .term-confidence {
+    color: var(--signal-green-fg);
+    font-weight: 500;
+  }
+
+  .term-line--hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .term-plain {
+    color: var(--text-secondary);
+  }
+
+  .term-quoted {
+    color: var(--signal-amber-fg);
+  }
+
+  .term-pod,
+  .term-service {
+    color: var(--signal-green-fg);
+    font-weight: 500;
+  }
+
+  .term-repo {
+    color: var(--term-repo-accent);
+    font-weight: 500;
+  }
+
+  .term-ok {
+    color: var(--signal-green-fg);
+    font-weight: 500;
+  }
+
+  .term-commit {
+    color: var(--signal-amber-fg);
+    font-weight: 500;
+  }
+
+  .term-field {
+    color: var(--signal-amber-fg);
+  }
+
+  .term-file {
+    color: var(--signal-green-fg);
+    font-weight: 500;
+    padding: 0.0625rem var(--sp-2);
+    border-radius: var(--radius-sm);
+    background: var(--signal-green-bg);
+  }
+
+  .term-code {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .term-hint-marker {
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+
+  @media (max-width: 768px) {
+    .product-hero-terminal.is-hero {
+      justify-self: start;
+      max-width: 100%;
+    }
+
+    .product-hero-terminal-body {
+      padding: var(--sp-3) var(--sp-4);
+    }
+  }
+</style>

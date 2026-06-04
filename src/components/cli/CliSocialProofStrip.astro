@@ -1,0 +1,191 @@
+---
+import SnorkelLogoLight from '@/components/cli/SnorkelLogoLight.astro';
+
+const caseStudyHref =
+  '/blog/no-runbooks-no-history-no-problem-how-herald-delivered-day-one-results-at-snorkel-ai';
+
+const title = 'How Snorkel AI got day-one results with Herald';
+
+const stats = [
+  { value: '2', suffix: 'days', label: 'to first correct root cause' },
+  { value: '93', suffix: '%', label: 'accuracy across 90 tasks' },
+  { value: '52', suffix: null, label: 'incidents resolved in 2 weeks' },
+] as const;
+---
+
+<article class="cli-proof-card" aria-labelledby="cli-proof-title">
+  <header class="cli-proof-header">
+    <div class="cli-proof-intro">
+      <h2 id="cli-proof-title" class="cli-proof-title">{title}</h2>
+      <a
+        href={caseStudyHref}
+        class="cli-proof-link"
+        data-cta-location="cli_social_proof_case_study"
+      >
+        Case study →
+      </a>
+    </div>
+    <SnorkelLogoLight />
+  </header>
+
+  <div class="cli-proof-rule" aria-hidden="true"></div>
+
+  <div class="cli-proof-stats">
+    {stats.map((stat) => (
+      <div class="cli-proof-stat">
+        <p class="cli-proof-value">
+          <span class="cli-proof-value-num">{stat.value}</span>
+          {stat.suffix && <span class="cli-proof-value-suffix">{stat.suffix}</span>}
+        </p>
+        <p class="cli-proof-label">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</article>
+
+<style>
+  .cli-proof-card {
+    --cli-proof-accent: var(--brand-cta);
+    --cli-proof-title: var(--text-primary);
+    --cli-proof-body: var(--text-secondary);
+    --cli-proof-surface: var(--surface-raised);
+    --cli-proof-border: var(--border-default);
+    --cli-proof-divider: var(--border-subtle);
+
+    border: 1px solid var(--cli-proof-border);
+    border-radius: var(--radius-md);
+    background: var(--cli-proof-surface);
+    padding: var(--sp-8) var(--sp-10);
+  }
+
+  .cli-proof-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    min-width: 0;
+  }
+
+  .cli-proof-rule {
+    margin-block: var(--sp-6);
+    height: 0;
+    border: 0;
+    border-top: 1px solid var(--cli-proof-divider);
+  }
+
+  .cli-proof-intro {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-5) var(--sp-6);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .cli-proof-title {
+    margin: 0;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cli-proof-title);
+  }
+
+  .cli-proof-link {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    letter-spacing: 0.02em;
+    color: var(--cli-proof-body);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cli-proof-border);
+    padding-bottom: 1px;
+    white-space: nowrap;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .cli-proof-link:hover {
+    color: var(--cli-proof-title);
+    border-color: var(--cli-proof-title);
+  }
+
+  .cli-proof-header :global(.snorkel-logo-light) {
+    flex-shrink: 0;
+  }
+
+  .cli-proof-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    column-gap: var(--sp-10);
+    row-gap: var(--sp-4);
+    align-items: start;
+    padding-top: var(--sp-2);
+  }
+
+  .cli-proof-stat {
+    min-width: 0;
+  }
+
+  .cli-proof-value {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.1em;
+    font-family: var(--font-sans);
+    font-size: var(--text-4xl);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .cli-proof-value-num {
+    color: var(--cli-proof-accent);
+  }
+
+  .cli-proof-value-suffix {
+    color: var(--cli-proof-accent);
+    font-weight: 700;
+  }
+
+  .cli-proof-label {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 400;
+    color: var(--cli-proof-body);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .cli-proof-card {
+      padding: var(--sp-6) var(--sp-8);
+    }
+
+    .cli-proof-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-6);
+    }
+
+    .cli-proof-title {
+      max-width: none;
+    }
+
+    .cli-proof-stats {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+      row-gap: var(--sp-6);
+    }
+
+    .cli-proof-label {
+      white-space: normal;
+    }
+  }
+</style>

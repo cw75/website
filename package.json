@@ -12,8 +12,11 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
+    "sanity:login": "sanity login",
     "sanity:import-pricing": "node scripts/sanity/print-pricing-ndjson.mjs > scripts/sanity/.pricing-import.ndjson && sanity dataset import scripts/sanity/.pricing-import.ndjson --dataset production --replace && rm -f scripts/sanity/.pricing-import.ndjson",
-    "sanity:import-cli": "node scripts/sanity/print-cli-ndjson.mjs > scripts/sanity/.cli-import.ndjson && sanity dataset import scripts/sanity/.cli-import.ndjson --dataset production --replace && rm -f scripts/sanity/.cli-import.ndjson"
+    "sanity:import-product": "node scripts/sanity/print-product-ndjson.mjs > scripts/sanity/.product-import.ndjson && sanity dataset import scripts/sanity/.product-import.ndjson --dataset production --replace && rm -f scripts/sanity/.product-import.ndjson",
+    "sanity:patch-product-where-it-lives": "node scripts/sanity/patch-product-where-it-lives.mjs",
+    "sanity:migrate-page-schemas": "sanity exec scripts/sanity/migrate-page-schemas.mjs --with-user-token"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.3",
@@ -25,7 +28,7 @@
     "astro": "^6.1.7",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "sanity": "5.29.0",
+    "sanity": "5.30.0",
     "styled-components": "^6.4.0"
   },
   "devDependencies": {
