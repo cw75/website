@@ -4,6 +4,27 @@ title: "CLI (beta)"
 
 The Herald CLI lets developers use Herald directly from a local terminal. Once installed, run `herald` from a repository and start asking questions about your code, services, and local environment.
 
+<img class="cli-hero-image" src="/img/herald-cli-demo.png" alt="Herald CLI first-time setup flow" loading="eager" />
+
+<section class="cli-case-study" aria-labelledby="cli-case-study-title">
+  <p class="cli-case-study__eyebrow">Case study</p>
+  <h2 id="cli-case-study-title">How Snorkel AI got day-one results with Herald</h2>
+  <dl class="cli-case-study__stats">
+    <div>
+      <dt>2 days</dt>
+      <dd>to first correct root cause</dd>
+    </div>
+    <div>
+      <dt>93%</dt>
+      <dd>accuracy across 90 tasks</dd>
+    </div>
+    <div>
+      <dt>52</dt>
+      <dd>incidents resolved in 2 weeks</dd>
+    </div>
+  </dl>
+</section>
+
 ## Install the CLI
 
 Install the npm package and start the CLI:
@@ -28,6 +49,12 @@ This opens an interactive session where you can ask questions and continue with 
 ```
 
 To exit the session, type `/exit`.
+
+## Use Cases
+
+- **Alert Triage**: Automatically correlates and prioritizes incoming alerts, cutting through noise to surface the incidents that matter. Herald investigates root causes in parallel so your on-call team can jump straight to resolution.
+- **Predictive Incident Detection**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
+- **Developer Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
 
 ## First-Time Setup
 
@@ -71,6 +98,65 @@ The CLI can connect to the following local tools during setup or from `/config`.
 </ul>
 
 <style>
+  .cli-hero-image {
+    border-radius: 0.75rem;
+    display: block;
+    margin: 1.5rem 0 1.5rem;
+    width: 100%;
+  }
+
+  .cli-case-study {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 1.25rem;
+  }
+
+  .cli-case-study__eyebrow {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .cli-case-study h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+  }
+
+  .cli-case-study__stats {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .cli-case-study__stats div {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    margin: 0;
+  }
+
+  .cli-case-study .cli-case-study__stats dt {
+    color: var(--sl-color-white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .cli-case-study .cli-case-study__stats dd {
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
   .cli-tool-list {
     column-gap: 2.5rem;
     display: grid;
@@ -103,6 +189,12 @@ The CLI can connect to the following local tools during setup or from `/config`.
 
   .cli-tool-list--soon {
     grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 640px) {
+    .cli-case-study__stats {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
