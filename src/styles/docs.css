@@ -181,12 +181,6 @@
   color: var(--sl-color-gray-2) !important;
 }
 
-#starlight__sidebar .sidebar-content a[href="/docs/cli"]::after,
-#starlight__sidebar .sidebar-content a[href="/docs/cli/"]::after {
-  content: " (beta)";
-  color: var(--sl-color-gray-4);
-}
-
 #starlight__sidebar .sidebar-content a[aria-current='page'],
 #starlight__sidebar .sidebar-content a[aria-current='page']:hover,
 #starlight__sidebar .sidebar-content a[aria-current='page']:focus {
