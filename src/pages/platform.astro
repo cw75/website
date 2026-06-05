@@ -1,0 +1,460 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Section from '@/components/primitives/Section.astro';
+import ContextGraph from '@/components/product/ContextGraph.astro';
+import PredictivePipeline from '@/components/product/PredictivePipeline.astro';
+import RcaReasoningFlow from '@/components/product/RcaReasoningFlow.astro';
+import PrunedDecisionTree from '@/components/product/PrunedDecisionTree.astro';
+import ProductHeroTerminal from '@/components/product/ProductHeroTerminal.astro';
+import ProductIntegrationsSection from '@/components/product/ProductIntegrationsSection.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
+import { sanityClient, urlFor } from '@/sanity/client';
+import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
+import { canonicalUrl } from '@/lib/canonicalUrl';
+
+type PlatformPage = {
+  title: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    ogImage?: unknown;
+  };
+  hero: {
+    eyebrow?: string;
+    headline: string;
+    subheadline?: string;
+    primaryCtaLabel?: string;
+    primaryCtaHref?: string;
+  };
+  sections?: Array<{
+    eyebrow?: string;
+    heading: string;
+    body?: string;
+    graphic?: {
+      title?: string;
+      description?: string;
+      steps?: string[];
+    };
+  }>;
+  integrations?: {
+    eyebrow?: string;
+    heading: string;
+    intro?: string;
+    groups?: Array<{
+      category: string;
+      tools?: string[];
+    }>;
+    architectureNote?: string;
+    trustNotes?: string[];
+  };
+};
+
+const page = await sanityClient.fetch<PlatformPage | null>(
+  `*[_type == "platformPage" && _id == $id][0]`,
+  { id: 'singleton-platformPage' }
+);
+
+if (!page) {
+  throw new Error('Missing Sanity document: platformPage singleton-platformPage');
+}
+
+const ctaBanner = await getGlobalCtaBanner();
+
+const canonical = canonicalUrl(Astro.url);
+const seoTitle = page.seo?.title ?? page.title;
+const seoDescription = page.seo?.description;
+const seoOgImage = page.seo?.ogImage
+  ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
+  : undefined;
+
+const heroEyebrow =
+  stripOrdinalEyebrowPrefix(page.hero.eyebrow) ?? 'Platform Overview';
+
+const isContextGraphSection = (section: NonNullable<PlatformPage['sections']>[number]) => {
+  const blob = [
+    section.graphic?.title,
+    section.graphic?.description,
+    section.heading,
+    section.body,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return blob.includes('context graph');
+};
+
+const isPredictivePipelineSection = (section: NonNullable<PlatformPage['sections']>[number]) => {
+  const blob = [
+    section.eyebrow,
+    section.graphic?.title,
+    section.graphic?.description,
+    section.heading,
+    section.body,
+    ...(section.graphic?.steps ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return (
+    blob.includes('predictive') &&
+    (blob.includes('incident') || blob.includes('detection') || blob.includes('issue'))
+  );
+};
+
+const isRcaReasoningFlowSection = (section: NonNullable<PlatformPage['sections']>[number]) => {
+  const title = section.graphic?.title?.toLowerCase() ?? '';
+  return title.includes('rca reasoning');
+};
+
+/** Static pruned-tree diagram: set graphic title to "Pruned decision tree" or eyebrow to "CONTINUOUS LEARNING." in Sanity. */
+const isPrunedDecisionTreeSection = (section: NonNullable<PlatformPage['sections']>[number]) => {
+  const title = section.graphic?.title?.toLowerCase() ?? '';
+  const eyebrow = section.eyebrow?.toLowerCase() ?? '';
+  return title.includes('pruned decision') || eyebrow.includes('continuous learning');
+};
+
+---
+
+<Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
+  <Nav />
+  <main class="product-page">
+    <section class="product-hero">
+      <div class="container product-hero-inner">
+        <div class="product-hero-copy">
+          <span class="section-label">{heroEyebrow}</span>
+          <h1 class="product-hero-title">{page.hero.headline}</h1>
+          {page.hero.subheadline && <p class="hero-copy">{page.hero.subheadline}</p>}
+          {page.hero.primaryCtaLabel && page.hero.primaryCtaHref && (
+            <a href={page.hero.primaryCtaHref} class="btn btn-primary btn-lg" data-cta-location="platform_hero">
+              {page.hero.primaryCtaLabel}
+            </a>
+          )}
+        </div>
+
+        <ProductHeroTerminal layout="hero" />
+      </div>
+    </section>
+
+    {page.sections?.length ? (
+      <div class="product-sections">
+        {page.sections.map((section, index) =>
+          section.graphic ? (
+            <div class:list={['product-capability-row', index % 2 === 1 && 'is-reversed']}>
+              <Section layout="split-50-50">
+                <div slot="primary" class="section-copy">
+                  {(e =>
+                    e ? <p class="section-label">{e}</p> : null)(
+                    stripOrdinalEyebrowPrefix(section.eyebrow)
+                  )}
+                  <h2>{section.heading}</h2>
+                  {section.body && <p>{section.body}</p>}
+                </div>
+
+                    {isContextGraphSection(section) ? (
+                  <ContextGraph slot="secondary" />
+                ) : (
+                  <div slot="secondary" class="graphic-slot">
+                    {isPrunedDecisionTreeSection(section) ? (
+                      <PrunedDecisionTree />
+                    ) : isRcaReasoningFlowSection(section) ? (
+                      <RcaReasoningFlow />
+                    ) : isPredictivePipelineSection(section) ? (
+                      <PredictivePipeline />
+                    ) : (
+                      <div class="graphic-note">
+                        {section.graphic.title && <h3>{section.graphic.title}</h3>}
+                        {section.graphic.description && <p>{section.graphic.description}</p>}
+                        {section.graphic.steps?.length ? (
+                          <ol class="graphic-steps">
+                            {section.graphic.steps.map((step) => <li>{step}</li>)}
+                          </ol>
+                        ) : null}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </Section>
+            </div>
+          ) : (
+            <div class="product-capability-row">
+              <Section layout="full">
+                <div class="section-copy">
+                  {(e =>
+                    e ? <p class="section-label">{e}</p> : null)(
+                    stripOrdinalEyebrowPrefix(section.eyebrow)
+                  )}
+                  <h2>{section.heading}</h2>
+                  {section.body && <p>{section.body}</p>}
+                </div>
+              </Section>
+            </div>
+          )
+        )}
+      </div>
+    ) : null}
+
+    {page.integrations && <ProductIntegrationsSection integrations={page.integrations} />}
+
+    <CtaBanner {...ctaBanner} />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .product-page {
+    background: var(--surface-base);
+  }
+
+  .product-hero {
+    padding-block: var(--sp-16);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .product-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
+    gap: var(--sp-16);
+    align-items: center;
+  }
+
+  .product-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-5);
+  }
+
+  .product-hero-title {
+    max-width: 16ch;
+    font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl));
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .hero-copy {
+    max-width: 52ch;
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    color: var(--text-secondary);
+  }
+
+  .product-hero + :global(.product-band) {
+    border-top: 0;
+  }
+
+  .graphic-slot {
+    display: grid;
+    gap: var(--sp-4);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .graphic-note {
+    padding: var(--sp-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .graphic-note h3 {
+    margin-bottom: var(--sp-3);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    color: var(--text-primary);
+  }
+
+  .graphic-note p {
+    color: var(--text-secondary);
+  }
+
+  .product-sections {
+    background: var(--surface-base);
+  }
+
+  .product-capability-row :global(.split-50-50) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+    align-items: center;
+  }
+
+  .product-capability-row.is-reversed :global(.split-50-50) {
+    grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1fr);
+  }
+
+  .product-capability-row.is-reversed :global(.col-primary) {
+    order: 2;
+  }
+
+  .product-capability-row :global(.col-primary),
+  .product-capability-row :global(.col-secondary) {
+    min-width: 0;
+  }
+
+  .section-copy {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .section-copy .section-label {
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+  }
+
+  .section-copy h2 {
+    max-width: 24ch;
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
+
+  .section-copy p:not(.section-label) {
+    max-width: 680px;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .graphic-note {
+    align-self: stretch;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+  }
+
+  .graphic-note h3 {
+    margin-bottom: 0;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
+  }
+
+  .graphic-note p {
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+  }
+
+  .graphic-steps {
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-2);
+    list-style: none;
+  }
+
+  .graphic-steps li {
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    background: var(--surface-base);
+  }
+
+  @media (max-width: 768px) {
+    .product-hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .product-hero-inner {
+      gap: var(--sp-10);
+      align-items: start;
+    }
+
+    .product-capability-row :global(.split-50-50),
+    .product-capability-row.is-reversed :global(.split-50-50) {
+      grid-template-columns: 1fr;
+    }
+
+    .product-capability-row.is-reversed :global(.col-primary) {
+      order: 0;
+    }
+
+    .product-hero {
+      padding-block: var(--sp-12);
+    }
+
+    .product-hero-title {
+      font-size: var(--text-3xl);
+      line-height: var(--lh-3xl);
+      max-width: none;
+    }
+
+    .hero-copy {
+      max-width: none;
+      font-size: var(--text-base);
+      line-height: var(--lh-base);
+    }
+
+    .hero-slack-visual {
+      justify-self: start;
+      max-width: 100%;
+    }
+
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding-inline: var(--sp-6);
+    }
+
+    .slack-channel,
+    .slack-message {
+      padding-inline: var(--sp-3);
+    }
+
+    .slack-message {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .slack-avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    .slack-thread {
+      flex-wrap: nowrap;
+      gap: 0.375rem;
+      font-size: var(--text-sm);
+    }
+
+    .thread-avatars {
+      margin-right: 0.125rem;
+    }
+
+    .thread-avatar {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-width: 1px;
+      border-radius: 4px;
+    }
+
+    .thread-avatar + .thread-avatar {
+      margin-left: -0.3125rem;
+    }
+
+    .thread-avatar--initials,
+    .thread-avatar--ops,
+    .thread-avatar--infra {
+      font-size: 0.5625rem;
+    }
+
+    .thread-meta {
+      white-space: nowrap;
+    }
+
+    .latency-head {
+      display: grid;
+      gap: 0;
+    }
+
+    .latency-head span:last-child {
+      justify-self: start;
+    }
+
+  }
+</style>

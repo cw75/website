@@ -21,13 +21,14 @@ export const brand = {
 
   cta: {
     primary: { label: "Book a Demo", href: "/contact" },
+    tryApp: { label: "Try it now", href: "https://app.herald.dev" },
   },
 
   nav: [
     { label: "Product",   href: "/product" },
     { label: "Pricing",   href: "/pricing" },
     { label: "About",     href: "/about" },
-    { label: "Blog",      href: "/blog" },
+    { label: "Platform",  href: "/platform" },
     { label: "Docs",      href: "/docs/" },
   ],
 

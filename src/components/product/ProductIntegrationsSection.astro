@@ -1,0 +1,117 @@
+---
+import ProductStackLogoGrid from '@/components/product/ProductStackLogoGrid.astro';
+import { integrationStackLogosForGrid } from '@/lib/integrationStackLogosForGrid';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
+
+export type ProductIntegrations = {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  groups?: Array<{
+    category: string;
+    tools?: string[];
+  }>;
+  architectureNote?: string;
+  trustNotes?: string[];
+};
+
+interface Props {
+  integrations: ProductIntegrations;
+}
+
+const { integrations } = Astro.props;
+const integrationStackLogos = integrationStackLogosForGrid(integrations.groups);
+const integrationsEyebrow = stripOrdinalEyebrowPrefix(integrations.eyebrow);
+---
+
+<section class="product-band integrations-section">
+  <div class="container integrations-grid">
+    <div class="integrations-copy">
+      {integrationsEyebrow ? <p class="section-label">{integrationsEyebrow}</p> : null}
+      <h2>{integrations.heading}</h2>
+      {integrations.intro && <p>{integrations.intro}</p>}
+      {integrations.architectureNote && <p>{integrations.architectureNote}</p>}
+      {integrations.trustNotes?.length ? (
+        <ul class="trust-notes">
+          {integrations.trustNotes.map((note) => <li>{note}</li>)}
+        </ul>
+      ) : null}
+    </div>
+
+    <div class="integrations-visual">
+      <ProductStackLogoGrid logos={integrationStackLogos} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-band {
+    padding-block: var(--sp-16);
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .integrations-copy h2 {
+    max-width: 24ch;
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
+
+  .integrations-copy p:not(.section-label) {
+    max-width: 680px;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .integrations-copy .section-label {
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+  }
+
+  .integrations-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--sp-12);
+    align-items: center;
+  }
+
+  .integrations-copy {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .trust-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+
+  .trust-notes li {
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    background: var(--signal-green-bg);
+    color: var(--signal-green-fg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .integrations-visual {
+    min-width: 0;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .integrations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-band {
+      padding-block: var(--sp-12);
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+{
+  "_id": "singleton-productPage",
+  "_type": "productPage",
+  "title": "Product",
+  "seo": {
+    "title": "The AI SRE that runs in your Terminal | Herald",
+    "description": "Herald is a free CLI that investigates novel incidents without runbooks. Learns your environment in minutes."
+  },
+  "hero": {
+    "eyebrow": "Herald CLI",
+    "headline": "The AI SRE that runs from your terminal.",
+    "subheadline": "The only AI SRE that investigates novel incidents without runbooks. Learns your environment in minutes. Completely free.",
+    "primaryCtaLabel": "Get early access",
+    "primaryCtaHref": "#early-access",
+    "secondaryCtaLabel": "See how it works",
+    "secondaryCtaHref": "/technology",
+    "installCommand": "npm install herald"
+  },
+  "useCases": [
+    {
+      "eyebrow": "Use case",
+      "heading": "Investigate without leaving the terminal",
+      "body": "Run investigations from the same shell you deploy from. Herald connects to your observability stack locally and walks through hypotheses in your workflow.",
+      "graphic": {
+        "title": "Terminal investigation",
+        "description": "Split layout: copy left, terminal-style graphic right."
+      }
+    },
+    {
+      "eyebrow": "Use case",
+      "heading": "No runbooks for novel failures",
+      "body": "When production breaks in a way nobody documented, Herald reasons from signals instead of matching a playbook.",
+      "graphic": {
+        "title": "Novel incident flow",
+        "description": "Alternating split layout; graphic mirrors platform capability rows."
+      }
+    },
+    {
+      "eyebrow": "Use case",
+      "heading": "Credentials stay on your machine",
+      "body": "Integrations run locally. API keys and tokens never leave your environment.",
+      "graphic": {
+        "title": "Local integrations",
+        "description": "Trust and security visual treatment."
+      }
+    },
+    {
+      "eyebrow": "Use case",
+      "heading": "Learn your stack in minutes",
+      "body": "One install command. Herald maps your services and dependencies quickly so the first investigation is useful.",
+      "graphic": {
+        "title": "Fast setup",
+        "description": "Setup / onboarding graphic."
+      }
+    }
+  ],
+  "whereItLives": {
+    "eyebrow": "Where it lives",
+    "heading": "Works how you work",
+    "items": [
+      {
+        "icon": "terminal",
+        "title": "Terminal",
+        "description": "The fastest way to start — one command, no setup."
+      },
+      {
+        "icon": "slack",
+        "title": "Slack & Teams",
+        "description": "Bring investigations into the channels your team already lives in."
+      },
+      {
+        "icon": "cloud",
+        "title": "Enterprise tools",
+        "description": "Surface context and findings right alongside the rest of your workflows."
+      }
+    ]
+  },
+  "earlyAccess": {
+    "eyebrow": "Early access",
+    "heading": "How to get early access",
+    "body": "Herald CLI is in private beta. We're opening it to a small group of engineers first — free, no usage caps, direct line to the team.",
+    "items": [
+      {
+        "title": "Request access",
+        "description": "Tell us about your stack and how you'd use Herald on real incidents. We review applications weekly.",
+        "artifact": "waitlist: <code>herald cli</code> · private beta"
+      },
+      {
+        "title": "Get set up",
+        "description": "Install the CLI, connect your observability tools locally, and run your first investigation in minutes.",
+        "artifact": "setup: <strong>&lt; 2 min</strong> · credentials stay on your machine"
+      },
+      {
+        "title": "Shape the product",
+        "description": "Use Herald on production work, share what's broken, and get a direct line to the team while we're in beta.",
+        "artifact": "beta: Discord · roadmap input · no usage caps"
+      }
+    ],
+    "ctaLabel": "Request early access",
+    "ctaHref": "/contact"
+  }
+}

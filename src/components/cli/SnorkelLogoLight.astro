@@ -1,0 +1,34 @@
+---
+/** Official Snorkel lockup for light backgrounds — `public/logos/snorkel-lockup-light.png` */
+---
+
+<picture>
+  <source srcset="/logos/snorkel.svg" media="(prefers-color-scheme: dark)" />
+  <img
+    src="/logos/snorkel-lockup-light.png"
+    alt="Snorkel"
+    class="snorkel-logo-light"
+    width="826"
+    height="236"
+    loading="lazy"
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .snorkel-logo-light {
+    display: block;
+    width: auto;
+    height: 36px;
+    max-width: min(100%, 180px);
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  @media (max-width: 768px) {
+    .snorkel-logo-light {
+      height: 28px;
+      max-width: min(100%, 140px);
+    }
+  }
+</style>

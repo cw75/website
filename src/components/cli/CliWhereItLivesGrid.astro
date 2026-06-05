@@ -1,0 +1,92 @@
+---
+/**
+ * CLI “Where it lives” — three columns with stroke icons, title beside icon, description below.
+ */
+import CliWhereItLivesIcon from '@/components/cli/CliWhereItLivesIcon.astro';
+
+export interface CliWhereItLivesItem {
+  icon?: string | null;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: CliWhereItLivesItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="cli-where-grid">
+  {items.map((item) => (
+    <article class="cli-where-cell">
+      <div class="cli-where-head">
+        <h3 class="cli-where-title">{item.title}</h3>
+        <span class="cli-where-icon-slot">
+          <CliWhereItLivesIcon kind={item.icon} />
+        </span>
+      </div>
+      <p class="cli-where-desc">{item.description}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .cli-where-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: var(--sp-8);
+  }
+
+  .cli-where-cell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
+
+  .cli-where-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
+
+  .cli-where-icon-slot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .cli-where-title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+    min-width: 0;
+  }
+
+  .cli-where-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+    max-width: 36ch;
+  }
+
+  @media (min-width: 768px) {
+    .cli-where-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: var(--sp-10);
+    }
+  }
+</style>

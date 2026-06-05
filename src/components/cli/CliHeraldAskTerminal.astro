@@ -1,0 +1,314 @@
+---
+/**
+ * Herald CLI session mockup — light shell in light mode, dark shell in dark mode.
+ */
+---
+
+<div class="cli-ask-terminal">
+  <div class="cli-ask-terminal-frame" aria-label="Herald CLI answering where invoice PDFs are generated">
+    <div class="cli-ask-terminal-chrome">
+      <span class="cli-ask-terminal-dots" aria-hidden="true">
+        <span class="dot dot--close"></span>
+        <span class="dot dot--minimize"></span>
+        <span class="dot dot--maximize"></span>
+      </span>
+      <span class="cli-ask-terminal-title">herald — zsh</span>
+    </div>
+
+    <div class="cli-ask-terminal-body">
+      <p class="term-line term-line--shell">
+        <span class="term-path">~/repo/billing-svc</span>
+        <span class="term-prompt" aria-hidden="true"> $ </span>
+        <span class="term-bin">herald</span>
+      </p>
+
+      <p class="term-line term-line--input">
+        <span class="term-input-prompt" aria-hidden="true">&gt;</span>
+        <span class="term-input-text"
+          >where does the invoice pdf actually get generated? I see the event firing but can't find the logic.</span
+        >
+      </p>
+
+      <p class="term-line term-line--status" role="status">
+        <span class="term-status-bracket">[</span>Searching codebase and infrastructure<span
+          class="term-status-bracket">...</span><span class="term-status-bracket">]</span>
+      </p>
+
+      <p class="term-line term-line--answer">
+        The PDF generation is handled asynchronously in a separate repository.
+      </p>
+
+      <ol class="term-steps">
+        <li class="term-step">
+          <span class="term-step-num" aria-hidden="true">1.</span>
+          <span class="term-service">billing-svc</span>
+          <span class="term-plain"> emits </span>
+          <span class="term-event">'invoice.created'</span>
+          <span class="term-plain"> to the </span>
+          <span class="term-cluster">kafka-main</span>
+          <span class="term-plain"> cluster.</span>
+        </li>
+        <li class="term-step">
+          <span class="term-step-num" aria-hidden="true">2.</span>
+          <span class="term-plain">A worker in the </span>
+          <span class="term-repo">legacy-renderer</span>
+          <span class="term-plain"> repo consumes this event.</span>
+        </li>
+        <li class="term-step">
+          <span class="term-step-num" aria-hidden="true">3.</span>
+          <span class="term-plain">It generates the PDF and uploads it to the S3 bucket: </span>
+          <span class="term-bucket">prod-invoice-storage</span><span class="term-plain">.</span>
+        </li>
+      </ol>
+
+      <p class="term-line term-line--hint">
+        <span class="term-hint-marker" aria-hidden="true">↳</span>
+        <span class="term-plain">Files to check: </span>
+        <span class="term-file">legacy-renderer/src/workers/invoice.ts</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cli-ask-terminal {
+    --term-repo-accent: #1a56db;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cli-ask-terminal {
+      --surface-raised: #131827;
+      --surface-base: #0b0e1c;
+      --border-subtle: #1e2540;
+      --border-default: #2a3454;
+      --text-primary: #e8ecfa;
+      --text-secondary: #8490b8;
+      --text-tertiary: #565e80;
+      --signal-green-fg: #2db56e;
+      --signal-green-bg: rgba(45, 181, 110, 0.12);
+      --signal-amber-fg: #d4a020;
+      --brand-logo: #dcfed8;
+      --brand-cta: #dcfed8;
+      --term-repo-accent: #9ec5ff;
+
+      color-scheme: dark;
+    }
+  }
+
+  .cli-ask-terminal-frame {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cli-ask-terminal-frame {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+  }
+
+  .cli-ask-terminal-chrome {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: var(--sp-3);
+    padding-inline: var(--sp-4);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cli-ask-terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+  }
+
+  .dot--close {
+    background: #ff5f57;
+  }
+
+  .dot--minimize {
+    background: #febc2e;
+  }
+
+  .dot--maximize {
+    background: #28c840;
+  }
+
+  .cli-ask-terminal-title {
+    justify-self: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .cli-ask-terminal-body {
+    padding: var(--sp-4) var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .term-line {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .term-line + .term-line,
+  .term-line + .term-steps,
+  .term-steps + .term-line {
+    margin-top: var(--sp-3);
+  }
+
+  .term-line--shell {
+    color: var(--text-primary);
+  }
+
+  .term-line--input {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+    color: var(--text-primary);
+  }
+
+  .term-input-prompt {
+    flex-shrink: 0;
+    color: var(--brand-cta);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .term-input-text {
+    min-width: 0;
+    color: var(--text-primary);
+  }
+
+  .term-line--status {
+    color: var(--text-tertiary);
+  }
+
+  .term-line--answer {
+    color: var(--text-secondary);
+  }
+
+  .term-line--hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .term-path {
+    color: var(--signal-green-fg);
+    font-weight: 500;
+  }
+
+  .term-prompt {
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+
+  .term-bin {
+    color: var(--brand-cta);
+    font-weight: 600;
+  }
+
+  .term-status-bracket {
+    color: var(--text-tertiary);
+  }
+
+  .term-plain {
+    color: var(--text-secondary);
+  }
+
+  .term-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .term-step {
+    display: block;
+    padding-left: 0;
+    color: var(--text-secondary);
+  }
+
+  .term-step-num {
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+
+  .term-service,
+  .term-repo,
+  .term-file {
+    font-weight: 500;
+  }
+
+  .term-service {
+    color: var(--signal-green-fg);
+  }
+
+  .term-event {
+    color: var(--signal-amber-fg);
+  }
+
+  .term-cluster {
+    color: var(--text-secondary);
+  }
+
+  .term-repo {
+    color: var(--term-repo-accent);
+  }
+
+  .term-bucket {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .term-file {
+    color: var(--signal-green-fg);
+    padding: 0.0625rem var(--sp-2);
+    border-radius: var(--radius-sm);
+    background: var(--signal-green-bg);
+  }
+
+  .term-hint-marker {
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+
+  @media (max-width: 768px) {
+    .cli-ask-terminal-body {
+      padding: var(--sp-3) var(--sp-4);
+    }
+  }
+</style>

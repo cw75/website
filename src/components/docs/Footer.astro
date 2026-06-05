@@ -53,12 +53,23 @@ const year = new Date().getFullYear();
               Trust
             </a>
           </li>
+          <li><a href="/blog">Blog</a></li>
         </ul>
       </div>
       <div class="docs-site-footer-col">
         <span class="docs-site-footer-label">Contact</span>
         <ul>
           <li><a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+          <li>
+            <a
+              class="docs-site-footer-cta"
+              href={brand.cta.tryApp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {brand.cta.tryApp.label} →
+            </a>
+          </li>
           <li><a class="docs-site-footer-cta" href={brand.cta.primary.href} data-cta-location="docs_footer">{brand.cta.primary.label} →</a></li>
         </ul>
       </div>

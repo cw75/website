@@ -1,0 +1,65 @@
+---
+import { logosForWhereItLivesKind } from '@/lib/cliWhereItLivesLogos';
+
+interface Props {
+  kind?: string | null;
+}
+
+const { kind } = Astro.props;
+const logos = logosForWhereItLivesKind(kind);
+---
+
+{
+  logos.length > 0 && (
+    <span
+      class:list={['cli-where-logos', logos.length > 1 && 'cli-where-logos--multi']}
+      aria-label={logos.map((logo) => logo.alt).join(', ')}
+      role="img"
+    >
+      {logos.map((logo) => (
+        <img
+          src={logo.file}
+          alt=""
+          class="cli-where-logo-img"
+          width="24"
+          height="24"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+      ))}
+    </span>
+  )
+}
+
+<style>
+  .cli-where-logos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .cli-where-logos--multi {
+    gap: var(--sp-2);
+  }
+
+  .cli-where-logo-img {
+    height: 1.25rem;
+    width: auto;
+    max-width: 1.75rem;
+    object-fit: contain;
+    object-position: center;
+    filter: brightness(0);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cli-where-logo-img {
+      filter: brightness(0) invert(1);
+      opacity: 0.42;
+    }
+  }
+</style>

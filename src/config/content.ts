@@ -278,3 +278,26 @@ export const homepage = {
       `See how ${brand.name} moves from an unknown incident to an evidence-backed answer.`,
   },
 };
+
+/** CLI page “Where it lives” — fallback when Sanity has no `whereItLives` yet. */
+export const cliWhereItLivesDefaults = {
+  eyebrow: 'Where it lives',
+  heading: 'Works how you work',
+  items: [
+    {
+      icon: 'terminal',
+      title: 'Terminal',
+      description: 'The fastest way to start — one command, no setup.',
+    },
+    {
+      icon: 'slack',
+      title: 'Slack & Teams',
+      description: 'Bring investigations into the channels your team already lives in.',
+    },
+    {
+      icon: 'cloud',
+      title: 'Enterprise tools',
+      description: 'Surface context and findings right alongside the rest of your workflows.',
+    },
+  ],
+} as const;

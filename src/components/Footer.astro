@@ -34,6 +34,7 @@ const year = new Date().getFullYear();
               Trust
             </a>
           </li>
+          <li><a href="/blog" class="footer-link">Blog</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -41,6 +42,16 @@ const year = new Date().getFullYear();
         <ul>
           <li>
             <a href={`mailto:${brand.email}`} class="footer-link">{brand.email}</a>
+          </li>
+          <li>
+            <a
+              href={brand.cta.tryApp.href}
+              class="footer-link footer-link-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {brand.cta.tryApp.label} →
+            </a>
           </li>
           <li>
             <a href={brand.cta.primary.href} class="footer-link footer-link-cta" data-cta-location="footer">
