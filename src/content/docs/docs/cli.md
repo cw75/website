@@ -1,10 +1,6 @@
 ---
-title: "CLI"
+title: "Herald CLI"
 ---
-
-The Herald CLI lets developers use Herald directly from a local terminal. Once installed, run `herald` from a repository and start asking questions about your code, services, and local environment.
-
-<img class="cli-hero-image" src="/img/herald-cli-demo.png" alt="Herald CLI first-time setup flow" loading="eager" />
 
 <section class="cli-case-study" aria-labelledby="cli-case-study-title">
   <p class="cli-case-study__eyebrow">Case study</p>
@@ -25,11 +21,15 @@ The Herald CLI lets developers use Herald directly from a local terminal. Once i
   </dl>
 </section>
 
-## Use Cases
+Herald CLI connects to your **local environment** -- `kubectl`, `gcloud`, Datadog, `git`, etc -- and answers questions about what's actually happening in your infrastructure. Ask **why pods are restarting**, **what changed before an alert fired**, or **where an error is coming from**. No context switching, no digging through dashboards.
+
+## Using Herald
 
 - **Investigate without leaving the terminal**: Run investigations from the same shell you deploy from. Herald connects to your local tools and observability context so you can ask production questions without switching workflows.
 - **Keep credentials on your machine**: Herald uses your existing local configuration for tools like `kubectl`, `gcloud`, and `git`, so API keys and cloud credentials stay in your environment.
 - **Learn your stack in minutes**: Start from a repository and ask where code paths, services, dependencies, and ownership live. Herald maps enough local context to make the first investigation useful.
+
+<img class="cli-hero-image" src="/img/herald-cli-demo.png" alt="Herald CLI first-time setup flow" loading="eager" />
 
 ## Install the CLI
 
@@ -199,7 +199,7 @@ The CLI can connect to the following local tools during setup or from `/config`.
 </style>
 
 :::note[Need another connection?]
-If there are other tools you want Herald to connect to, please reach out to kaveh@herald.dev and let us know.
+If there are other tools you want Herald to connect to, please reach out to support@herald.dev and let us know.
 :::
 
 ## Security FAQ
@@ -216,4 +216,4 @@ Bring your own LLM key support is coming soon. It will be handled as a model con
 
 The CLI runs on your local machine and uses your local repository, shell environment, and configured developer tools to gather context. Your existing credentials stay managed by those local tools.
 
-If you run into any issues, please reach out to us at kaveh@herald.dev.
+If you run into any issues, please reach out to us at support@herald.dev.
