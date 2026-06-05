@@ -160,11 +160,13 @@ The CLI can connect to the following local tools during setup or from `/config`.
   .cli-tool-list {
     column-gap: 2.5rem;
     display: grid;
+    grid-auto-rows: 1.75rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     list-style: none;
+    margin-block: 0.75rem 1.25rem;
     margin-inline-start: 0;
     padding-inline-start: 0;
-    row-gap: 0.6rem;
+    row-gap: 0.7rem;
   }
 
   .cli-tool-list li {
