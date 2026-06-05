@@ -1,5 +1,5 @@
 ---
-title: "CLI (beta)"
+title: "CLI"
 ---
 
 The Herald CLI lets developers use Herald directly from a local terminal. Once installed, run `herald` from a repository and start asking questions about your code, services, and local environment.
@@ -25,6 +25,12 @@ The Herald CLI lets developers use Herald directly from a local terminal. Once i
   </dl>
 </section>
 
+## Use Cases
+
+- **Alert Triage**: Automatically correlates and prioritizes incoming alerts, cutting through noise to surface the incidents that matter. Herald investigates root causes in parallel so your on-call team can jump straight to resolution.
+- **Predictive Incident Detection**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
+- **Developer Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
+
 ## Install the CLI
 
 Install the npm package and start the CLI:
@@ -49,12 +55,6 @@ This opens an interactive session where you can ask questions and continue with 
 ```
 
 To exit the session, type `/exit`.
-
-## Use Cases
-
-- **Alert Triage**: Automatically correlates and prioritizes incoming alerts, cutting through noise to surface the incidents that matter. Herald investigates root causes in parallel so your on-call team can jump straight to resolution.
-- **Predictive Incident Detection**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
-- **Developer Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
 
 ## First-Time Setup
 
