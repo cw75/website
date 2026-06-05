@@ -28,6 +28,7 @@ The Herald CLI lets developers use Herald directly from a local terminal. Once i
 ## Use Cases
 
 - **Investigate without leaving the terminal**: Run investigations from the same shell you deploy from. Herald connects to your local tools and observability context so you can ask production questions without switching workflows.
+- **Handle novel failures without runbooks**: When production breaks in a way nobody documented, Herald reasons from live signals, code, and incident history instead of matching against a static playbook.
 - **Keep credentials on your machine**: Herald uses your existing local configuration for tools like `kubectl`, `gcloud`, and `git`, so API keys and cloud credentials stay in your environment.
 - **Learn your stack in minutes**: Start from a repository and ask where code paths, services, dependencies, and ownership live. Herald maps enough local context to make the first investigation useful.
 
