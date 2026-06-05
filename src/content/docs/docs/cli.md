@@ -27,9 +27,10 @@ The Herald CLI lets developers use Herald directly from a local terminal. Once i
 
 ## Use Cases
 
-- **Alert Triage**: Automatically correlates and prioritizes incoming alerts, cutting through noise to surface the incidents that matter. Herald investigates root causes in parallel so your on-call team can jump straight to resolution.
-- **Predictive Incident Detection**: Continuously analyzes metrics, events, logs, and traces to detect anomalies and brewing issues before they escalate into incidents.
-- **Developer Q&A**: Answers questions about your code, infrastructure, past incidents, runbooks, design docs, and more — leveraging your team's collective knowledge so expertise scales beyond whoever happens to be on-call.
+- **Investigate without leaving the terminal**: Run investigations from the same shell you deploy from. Herald connects to your local tools and observability context so you can ask production questions without switching workflows.
+- **Handle novel failures without runbooks**: When production breaks in a way nobody documented, Herald reasons from live signals, code, and incident history instead of matching against a static playbook.
+- **Keep credentials on your machine**: Herald uses your existing local configuration for tools like `kubectl`, `gcloud`, and `git`, so API keys and cloud credentials stay in your environment.
+- **Learn your stack in minutes**: Start from a repository and ask where code paths, services, dependencies, and ownership live. Herald maps enough local context to make the first investigation useful.
 
 ## Install the CLI
 
