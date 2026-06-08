@@ -1,8 +1,35 @@
 ---
-title: "CLI (beta)"
+title: "Herald CLI"
 ---
 
-The Herald CLI lets developers use Herald directly from a local terminal. Once installed, run `herald` from a repository and start asking questions about your code, services, and local environment.
+<section class="cli-case-study" aria-labelledby="cli-case-study-title">
+  <p class="cli-case-study__eyebrow">Case study</p>
+  <h2 id="cli-case-study-title">How Snorkel AI got day-one results with Herald</h2>
+  <dl class="cli-case-study__stats">
+    <div>
+      <dt>2 days</dt>
+      <dd>to first correct root cause</dd>
+    </div>
+    <div>
+      <dt>93%</dt>
+      <dd>accuracy across 90 tasks</dd>
+    </div>
+    <div>
+      <dt>52</dt>
+      <dd>incidents resolved in 2 weeks</dd>
+    </div>
+  </dl>
+</section>
+
+Herald CLI connects to your **local environment** -- `kubectl`, `gcloud`, Datadog, `git`, etc -- and answers questions about what's actually happening in your infrastructure. Ask **why pods are restarting**, **what changed before an alert fired**, or **where an error is coming from**. No context switching, no digging through dashboards.
+
+## Using Herald
+
+- **Investigate without leaving the terminal**: Run investigations from the same shell you deploy from. Herald connects to your local tools and observability context so you can ask production questions without switching workflows.
+- **Keep credentials on your machine**: Herald uses your existing local configuration for tools like `kubectl`, `gcloud`, and `git`, so API keys and cloud credentials stay in your environment.
+- **Learn your stack in minutes**: Start from a repository and ask where code paths, services, dependencies, and ownership live. Herald maps enough local context to make the first investigation useful.
+
+<img class="cli-hero-image" src="/img/herald-cli-demo.png" alt="Herald CLI first-time setup flow" loading="eager" />
 
 ## Install the CLI
 
@@ -71,14 +98,75 @@ The CLI can connect to the following local tools during setup or from `/config`.
 </ul>
 
 <style>
+  .cli-hero-image {
+    border-radius: 0.75rem;
+    display: block;
+    margin: 1.5rem 0 1.5rem;
+    width: 100%;
+  }
+
+  .cli-case-study {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 1.25rem;
+  }
+
+  .cli-case-study__eyebrow {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .cli-case-study h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+  }
+
+  .cli-case-study__stats {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .cli-case-study__stats div {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    margin: 0;
+  }
+
+  .cli-case-study .cli-case-study__stats dt {
+    color: var(--sl-color-white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .cli-case-study .cli-case-study__stats dd {
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
   .cli-tool-list {
     column-gap: 2.5rem;
     display: grid;
+    grid-auto-rows: 1.75rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     list-style: none;
+    margin-block: 0.75rem 1.25rem;
     margin-inline-start: 0;
     padding-inline-start: 0;
-    row-gap: 0.6rem;
+    row-gap: 0.7rem;
   }
 
   .cli-tool-list li {
@@ -104,10 +192,16 @@ The CLI can connect to the following local tools during setup or from `/config`.
   .cli-tool-list--soon {
     grid-template-columns: 1fr;
   }
+
+  @media (max-width: 640px) {
+    .cli-case-study__stats {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
 :::note[Need another connection?]
-If there are other tools you want Herald to connect to, please reach out to kaveh@herald.dev and let us know.
+If there are other tools you want Herald to connect to, please reach out to support@herald.dev and let us know.
 :::
 
 ## Security FAQ
@@ -124,4 +218,4 @@ Bring your own LLM key support is coming soon. It will be handled as a model con
 
 The CLI runs on your local machine and uses your local repository, shell environment, and configured developer tools to gather context. Your existing credentials stay managed by those local tools.
 
-If you run into any issues, please reach out to us at kaveh@herald.dev.
+If you run into any issues, please reach out to us at support@herald.dev.
