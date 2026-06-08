@@ -276,6 +276,8 @@ export const homepage = {
     ],
     summary:
       `See how ${brand.name} moves from an unknown incident to an evidence-backed answer.`,
+    primaryCtaLabel: brand.cta.primary.label,
+    primaryCtaHref: brand.cta.primary.href,
   },
 };
 

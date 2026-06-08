@@ -16,7 +16,8 @@
     "sanity:import-pricing": "node scripts/sanity/print-pricing-ndjson.mjs > scripts/sanity/.pricing-import.ndjson && sanity dataset import scripts/sanity/.pricing-import.ndjson --dataset production --replace && rm -f scripts/sanity/.pricing-import.ndjson",
     "sanity:import-product": "node scripts/sanity/print-product-ndjson.mjs > scripts/sanity/.product-import.ndjson && sanity dataset import scripts/sanity/.product-import.ndjson --dataset production --replace && rm -f scripts/sanity/.product-import.ndjson",
     "sanity:patch-product-where-it-lives": "node scripts/sanity/patch-product-where-it-lives.mjs",
-    "sanity:migrate-page-schemas": "sanity exec scripts/sanity/migrate-page-schemas.mjs --with-user-token"
+    "sanity:migrate-page-schemas": "sanity exec scripts/sanity/migrate-page-schemas.mjs --with-user-token",
+    "sanity:fix-swapped-page-content": "sanity exec scripts/sanity/fix-swapped-page-content.mjs --with-user-token"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.3",

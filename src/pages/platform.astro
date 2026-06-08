@@ -11,55 +11,12 @@ import ProductHeroTerminal from '@/components/product/ProductHeroTerminal.astro'
 import ProductIntegrationsSection from '@/components/product/ProductIntegrationsSection.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
-import { sanityClient, urlFor } from '@/sanity/client';
+import { urlFor } from '@/sanity/client';
 import { getGlobalCtaBanner } from '@/sanity/getGlobalCtaBanner';
+import { getPlatformPage, type PlatformPage } from '@/sanity/getPlatformPage';
 import { canonicalUrl } from '@/lib/canonicalUrl';
 
-type PlatformPage = {
-  title: string;
-  seo?: {
-    title?: string;
-    description?: string;
-    ogImage?: unknown;
-  };
-  hero: {
-    eyebrow?: string;
-    headline: string;
-    subheadline?: string;
-    primaryCtaLabel?: string;
-    primaryCtaHref?: string;
-  };
-  sections?: Array<{
-    eyebrow?: string;
-    heading: string;
-    body?: string;
-    graphic?: {
-      title?: string;
-      description?: string;
-      steps?: string[];
-    };
-  }>;
-  integrations?: {
-    eyebrow?: string;
-    heading: string;
-    intro?: string;
-    groups?: Array<{
-      category: string;
-      tools?: string[];
-    }>;
-    architectureNote?: string;
-    trustNotes?: string[];
-  };
-};
-
-const page = await sanityClient.fetch<PlatformPage | null>(
-  `*[_type == "platformPage" && _id == $id][0]`,
-  { id: 'singleton-platformPage' }
-);
-
-if (!page) {
-  throw new Error('Missing Sanity document: platformPage singleton-platformPage');
-}
+const page = await getPlatformPage();
 
 const ctaBanner = await getGlobalCtaBanner();
 

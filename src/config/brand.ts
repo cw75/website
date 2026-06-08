@@ -33,29 +33,40 @@ export const brand = {
   ],
 
   /**
-   * Interim Direction 3 logo assets. Swap paths when final brand files land.
-   * Light mode → dark lockup on light surface; dark mode → white lockup.
-   * Note: lockup SVGs still render the legacy wordmark until final Herald files arrive.
+   * Final Herald brand lockups and symbol marks.
+   * Light mode → black lockup on light surface; dark mode → white lockup.
    */
   logos: {
-    light: "/brand/direction-3/R3-Lockup-black.svg",
-    dark:  "/brand/direction-3/R3-Lockup-white.svg",
-    favicon: "/brand/direction-3/R3-Logo-black.svg",
-    /** Logomark on `--brand-cta` fills — white on dark sage (light mode). */
-    markOnBrandLight: "/brand/direction-3/R3-Logo-white.svg",
-    /** Logomark on `--brand-cta` fills — black on light sage (dark mode). */
-    markOnBrandDark: "/brand/direction-3/R3-Logo-black.svg",
+    light: "/brand/Herald_Lockup_Black.svg",
+    dark:  "/brand/Herald_Lockup_White.svg",
+    favicon: "/brand/Herald_Symbol_Black.svg",
+    /** Logomark on `--brand-cta` fills — white on dark brand (light mode). */
+    markOnBrandLight: "/brand/Herald_Symbol_White.svg",
+    /** Logomark on `--brand-cta` fills — black on light brand (dark mode). */
+    markOnBrandDark: "/brand/Herald_Symbol_Black.svg",
   },
 
   /**
-   * Core palette — mirrors src/styles/tokens.css for reference.
+   * Brand palette — mirrors src/styles/tokens.css for reference.
    * CSS tokens are the runtime source of truth.
    */
   colors: {
-    brand:          "#4C604A",
-    brandHover:     "#3D4D3B",
-    brandDark:      "#DCFED8",
-    brandDarkHover: "#C5EBBF",
+    greenBright:     "#D5FFB6",
+    greenForest:     "#254931",
+    greenDeep:       "#192B21",
+    highlightPurple: "#AD98FF",
+    highlightRed:    "#AF2A21",
+    highlightOrange: "#FA784C",
+    highlightPurpleBg: "rgba(173, 152, 255, 0.12)",
+    highlightRedBg:    "rgba(175, 42, 33, 0.09)",
+    highlightOrangeBg: "rgba(250, 120, 76, 0.09)",
+
+    /** Light-mode CTA / logo (forest green). */
+    brand:          "#254931",
+    brandHover:     "#1E3A27",
+    /** Dark-mode CTA / logo (bright sage). */
+    brandDark:      "#D5FFB6",
+    brandDarkHover: "#C0EF9A",
   },
 
   /**

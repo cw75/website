@@ -28,7 +28,11 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
 
     <div class="shift-left-bar" aria-hidden="true">
       {segments.map((label, i) => (
-        <div class:list={['shift-left-segment', i >= 3 && 'shift-left-segment--post-brand']}>
+        <div class:list={[
+          'shift-left-segment',
+          i >= 2 && i <= 3 && 'shift-left-segment--brand-phase',
+          i >= 4 && 'shift-left-segment--industry-phase',
+        ]}>
           <span class="shift-left-segment-label">{label.toUpperCase()}</span>
         </div>
       ))}
@@ -131,7 +135,12 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
 
   .shift-left-marker--brand .shift-left-marker-line {
     height: 2px;
-    background: var(--border-default);
+    background: var(--brand-green-forest);
+  }
+
+  .shift-left-marker--industry .shift-left-marker-line {
+    height: 2px;
+    background: var(--brand-highlight-orange);
   }
 
   .shift-left-bar {
@@ -158,15 +167,23 @@ const segments = ['Code', 'Build', 'Deploy', 'Run', 'Incident', 'Resolve'] as co
     border-bottom: 0;
   }
 
-  /* Run onward: subtle tint vs transparent segments (inherit bar surface-raised) */
-  .shift-left-segment--post-brand {
-    /* Fallback when color-mix is unsupported (avoids missing fills on some mobile WebViews) */
-    background-color: var(--surface-base);
+  /* Deploy / Run — Herald's predictive phase */
+  .shift-left-segment--brand-phase {
+    background-color: color-mix(in srgb, var(--brand-green-forest) 8%, var(--surface-raised));
   }
 
-  @supports (background: color-mix(in srgb, white, black)) {
-    .shift-left-segment--post-brand {
-      background: color-mix(in srgb, var(--border-subtle) 18%, var(--surface-raised));
+  /* Incident / Resolve — reactive industry phase */
+  .shift-left-segment--industry-phase {
+    background-color: color-mix(in srgb, var(--brand-highlight-orange) 10%, var(--surface-raised));
+  }
+
+  @supports not (background: color-mix(in srgb, white, black)) {
+    .shift-left-segment--brand-phase {
+      background-color: var(--surface-base);
+    }
+
+    .shift-left-segment--industry-phase {
+      background-color: var(--surface-base);
     }
   }
 

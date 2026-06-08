@@ -34,7 +34,7 @@ const icons = {
           so fillets stay convex (no inverted elliptical-arc quadrants).
         -->
         <!-- L30D→latency: horizontal at y=131 clears the top border; fillet then vertical into top center (250,139) ⟂ top edge. -->
-        <path d="M 86 105 L 86 123 C 86 127.42 89.58 131 94 131 L 242 131 C 246.42 131 250 134.58 250 139" />
+        <path class="graph-link graph-link--hot" d="M 86 105 L 86 123 C 86 127.42 89.58 131 94 131 L 242 131 C 246.42 131 250 134.58 250 139" />
         <path d="M 250 211 L 250 257" />
         <path d="M 206 293 L 130 293" />
         <path d="M 294 293 L 370 293" />
@@ -57,6 +57,7 @@ const icons = {
         -->
         <!-- L30D → latency: H along L30D, r=8 fillet at (250,86), then straight V into top center (no mid-air jog). -->
         <path
+          class="graph-link graph-link--hot"
           d="M 151 86 L 242 86 C 246.418 86 250 90.418 250 94 L 250 161"
         />
         <path d="M 250 291 L 250 324" />
@@ -200,6 +201,11 @@ const icons = {
     vector-effect: non-scaling-stroke;
   }
 
+  .graph-links .graph-link--hot {
+    stroke: var(--brand-highlight-orange);
+    stroke-width: 1.5;
+  }
+
   /*
    * Uniform tiles: width 17.6% (88/500). Height was 90/540 → 16.667%; 20% shorter
    * → calc(16.667% * 0.8). Tops nudge by calc(16.667% * 0.1) so vertical centers match SVG anchors.
@@ -249,6 +255,8 @@ const icons = {
   .graph-node--hub {
     left: 41.2%;
     top: calc(45.93% + 16.667% * 0.1);
+    border-color: var(--brand-highlight-purple);
+    border-width: 2px;
   }
 
   .graph-node--logs {

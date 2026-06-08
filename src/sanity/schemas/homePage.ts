@@ -318,6 +318,18 @@ export default defineType({
           ],
         }),
         defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 2 }),
+        defineField({
+          name: 'primaryCtaLabel',
+          title: 'Primary CTA label',
+          type: 'string',
+          description: 'Main button text (e.g. Book a Demo).',
+        }),
+        defineField({
+          name: 'primaryCtaHref',
+          title: 'Primary CTA URL',
+          type: 'string',
+          description: 'Destination for the main button (e.g. /contact).',
+        }),
       ],
     }),
 

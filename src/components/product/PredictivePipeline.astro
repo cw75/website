@@ -1,19 +1,19 @@
 ---
 /**
  * Predictive pipeline: one bordered div per stage, flush stack (no dividers / arrows yet).
- * Left rail uses signal tokens (STYLE.md — -fg for strokes).
+ * Left rail uses brand highlight colors for stage categories.
  */
 const stages = [
-  { stage: 'Source', title: 'Customer Data Systems', icon: 'source' as const, rail: 'amber' as const },
-  { stage: 'Data', title: 'Frequency Sampling Method', icon: 'data' as const, rail: 'amber' as const },
+  { stage: 'Source', title: 'Customer Data Systems', icon: 'source' as const, rail: 'orange' as const },
+  { stage: 'Data', title: 'Frequency Sampling Method', icon: 'data' as const, rail: 'orange' as const },
   {
     stage: 'Detection',
     title: 'Statistical Anomaly Model',
     icon: 'detection' as const,
     rail: 'red' as const,
   },
-  { stage: 'Validation', title: 'False Positive Filtration', icon: 'validation' as const, rail: 'green' as const },
-  { stage: 'Investigation', title: 'Root Cause Analysis', icon: 'investigation' as const, rail: 'green' as const },
+  { stage: 'Validation', title: 'False Positive Filtration', icon: 'validation' as const, rail: 'purple' as const },
+  { stage: 'Investigation', title: 'Root Cause Analysis', icon: 'investigation' as const, rail: 'purple' as const },
 ] as const;
 ---
 
@@ -111,18 +111,18 @@ const stages = [
     border-bottom: none;
   }
 
-  .pipeline-entry--rail-amber {
-    --rail-fg: var(--signal-amber-fg);
+  .pipeline-entry--rail-orange {
+    --rail-fg: var(--brand-highlight-orange);
     border-left-color: var(--rail-fg);
   }
 
   .pipeline-entry--rail-red {
-    --rail-fg: var(--signal-red-fg);
+    --rail-fg: var(--brand-highlight-red);
     border-left-color: var(--rail-fg);
   }
 
-  .pipeline-entry--rail-green {
-    --rail-fg: var(--signal-green-fg);
+  .pipeline-entry--rail-purple {
+    --rail-fg: var(--brand-highlight-purple);
     border-left-color: var(--rail-fg);
   }
 

@@ -15,12 +15,12 @@
   </defs>
   <rect width="1200" height="630" fill="#f2f3f5"/>
   <image
-    href="/brand/direction-3/R3-Lockup-black.svg"
-    xlink:href="/brand/direction-3/R3-Lockup-black.svg"
+    href="/brand/Herald_Lockup_Black.svg"
+    xlink:href="/brand/Herald_Lockup_Black.svg"
     x="180"
-    y="212"
+    y="216"
     width="840"
-    height="132"
+    height="128"
     preserveAspectRatio="xMidYMid meet"
   />
   <text class="tagline" x="600" y="432" text-anchor="middle">The only AI SRE built for offense</text>
