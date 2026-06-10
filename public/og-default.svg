@@ -1,27 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
-  <title id="og-title">Herald</title>
-  <desc id="og-desc">Herald &#8212; The only AI SRE built for offense</desc>
-  <defs>
-    <style type="text/css">
-      /* Same stack as src/styles/tokens.css --font-mono (STYLE.md: use var(--font-mono)) */
-      .tagline {
-        font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
-        font-size: 40px;
-        font-weight: 400;
-        fill: #1c2033;
-        letter-spacing: -0.02em;
-      }
-    </style>
-  </defs>
-  <rect width="1200" height="630" fill="#f2f3f5"/>
-  <image
-    href="/brand/Herald_Lockup_Black.svg"
-    xlink:href="/brand/Herald_Lockup_Black.svg"
-    x="180"
-    y="216"
-    width="840"
-    height="128"
-    preserveAspectRatio="xMidYMid meet"
-  />
-  <text class="tagline" x="600" y="432" text-anchor="middle">The only AI SRE built for offense</text>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#254931"/>
+
+  <!-- Herald lockup: original viewBox 1294x197, scaled to 600px wide, centered -->
+  <g transform="translate(300, 269.328) scale(0.463679)">
+    <path d="M235.713 19.4736L224.406 30.7676C187.069 68.1161 187.069 128.662 224.406 165.999L235.713 177.305L216.239 196.777L117.851 98.3887L19.4736 196.777L0 177.305L78.916 98.3887L0 19.4736L19.4736 0L117.851 98.3877L216.239 0L235.713 19.4736ZM404.514 83.3926H491.945V9.23535H521.251V187.113H491.945V107.95H404.514V187.113H375.209V9.23535H404.514V83.3926ZM668.812 33.5342H575.372V84.1465H661.049V108.445H575.372V162.814H670.318V187.113H546.314V9.23535H668.812V33.5342ZM690.86 187.113L690.85 187.103H690.86V187.113ZM1010.01 187.113H979.209L963.426 143.77H887.02L870.988 187.113H841.425L909.811 9.23535H941.625L1010.01 187.113ZM1052.35 162.814H1126.76V187.113H1023.05V9.23535H1052.35V162.814ZM1205.93 9.23535C1258.04 9.23535 1293.86 39.553 1293.86 95.1709V101.178C1293.86 156.289 1258.29 187.113 1205.93 187.113H1143.8V9.23535H1205.93ZM765.761 9.23535C801.579 9.23549 826.632 27.7749 826.632 62.3447V66.3496C826.632 94.4059 810.354 111.697 784.795 117.209L830.39 187.103H797.068L753.982 119.459H719.659V187.103H690.86V9.23535H765.761ZM1172.85 162.578L1172.86 162.567H1203.92C1240.49 162.567 1263.79 143.78 1263.79 101.189V95.1826C1263.79 52.8393 1240.74 33.8048 1203.41 33.8047H1172.85V162.578ZM896.041 119.47H954.404L925.347 40.3066L896.041 119.47ZM719.671 94.9238H763.511C783.546 94.9237 796.832 85.9008 796.832 66.3604V62.3555C796.832 42.8153 783.557 33.7931 763.511 33.793H719.671V94.9238Z" fill="#D5FFB6"/>
+  </g>
+
+  <!-- Tagline -->
+  <text x="600" y="432" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="48" fill="#D5FFB6">Cursor for Production</text>
 </svg>

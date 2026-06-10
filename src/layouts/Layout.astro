@@ -19,8 +19,10 @@ interface SeoProps {
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
-  /** Absolute URL; defaults to `/og-default.svg` on the production domain. */
+  /** Absolute URL; defaults to `/og-default.png` on the production domain. */
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogUrl?: string;
   ogType?: string;
   twitterCard?: string;
@@ -71,7 +73,9 @@ function normalizeMarketingTitle(raw: string): string {
 
 const { seo } = Astro.props;
 const siteUrl = `https://${brand.domain}`;
-const defaultOgImageUrl = `${siteUrl}/og-default.svg`;
+const defaultOgImageUrl = `${siteUrl}/og-default.png`;
+const defaultOgImageWidth = 1200;
+const defaultOgImageHeight = 630;
 const defaultDescription = 'Advanced AI agents for SRE teams.';
 
 const titleMode = seo.titleMode ?? 'brand';
@@ -89,6 +93,8 @@ const canonical   = seo.canonical;
 const ogTitle       = seo.ogTitle       ?? documentTitle;
 const ogDescription = seo.ogDescription ?? description;
 const ogImage       = seo.ogImage ?? defaultOgImageUrl;
+const ogImageWidth  = seo.ogImageWidth ?? defaultOgImageWidth;
+const ogImageHeight = seo.ogImageHeight ?? defaultOgImageHeight;
 const ogUrl         = seo.ogUrl ?? seo.canonical ?? undefined;
 const ogType        = seo.ogType ?? 'website';
 const twitterCard        = seo.twitterCard        ?? 'summary_large_image';
@@ -126,6 +132,8 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta property="og:description" content={ogDescription} />
     {ogUrl && <meta property="og:url" content={ogUrl} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card"        content={twitterCard} />
