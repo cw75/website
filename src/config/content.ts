@@ -3,13 +3,27 @@
  * Files live in public/logos/; white-on-transparent — CSS handles light/dark inversion.
  */
 import { brand } from '@/config/brand';
-export const customerStripLogos: Array<{ name: string; file: string }> = [
+
+export const snorkelCaseStudyHref =
+  '/blog/no-runbooks-no-history-no-problem-how-herald-delivered-day-one-results-at-snorkel-ai';
+
+export type CustomerStripLogo = {
+  name: string;
+  file: string;
+  badge?: { label: string; href: string };
+};
+
+export const customerStripLogos: CustomerStripLogo[] = [
   { name: 'Databricks', file: '/logos/databricks.svg' },
   { name: 'Anyscale', file: '/logos/anyscale.svg' },
   { name: 'LlamaIndex', file: '/logos/llamaindex.webp' },
   { name: 'DataHub', file: '/logos/datahub.webp' },
   { name: 'Corelight', file: '/logos/corelight.webp' },
-  { name: 'Snorkel', file: '/logos/snorkel.svg' },
+  {
+    name: 'Snorkel',
+    file: '/logos/snorkel.svg',
+    badge: { label: 'Case Study', href: snorkelCaseStudyHref },
+  },
   { name: 'Monte Carlo', file: '/logos/monte-carlo.webp' },
   { name: 'MotherDuck', file: '/logos/motherduck.webp' },
   { name: 'Embrace', file: '/logos/embrace.webp' },

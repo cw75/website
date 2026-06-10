@@ -7,14 +7,11 @@
  * CSS handles light/dark inversion.
  */
 
-interface Logo {
-  name: string;
-  file: string;
-}
+import type { CustomerStripLogo } from '@/config/content';
 
 interface Props {
   label: string;
-  logos: Logo[];
+  logos: CustomerStripLogo[];
 }
 
 const { label, logos } = Astro.props;
@@ -24,14 +21,31 @@ const { label, logos } = Astro.props;
   <p class="logo-row-label">{label}</p>
   <div class="logo-strip">
     {logos.map(logo => (
-      <div class="logo-item">
-        <img
-          src={logo.file}
-          alt={logo.name}
-          class="logo-img"
-          loading="lazy"
-          decoding="async"
-        />
+      <div class:list={['logo-item', logo.badge && 'logo-item--has-badge']}>
+        {logo.badge ? (
+          <a
+            href={logo.badge.href}
+            class="logo-item-hit"
+            aria-label={`${logo.name} — ${logo.badge.label}`}
+          >
+            <img
+              src={logo.file}
+              alt=""
+              class="logo-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="customer-case-study-badge">{logo.badge.label}</span>
+          </a>
+        ) : (
+          <img
+            src={logo.file}
+            alt={logo.name}
+            class="logo-img"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </div>
     ))}
   </div>
@@ -60,14 +74,19 @@ const { label, logos } = Astro.props;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: var(--sp-8) var(--sp-12);
+    gap: var(--sp-12);
   }
 
   .logo-item {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 24px;
+  }
+
+  .logo-item--has-badge {
+    overflow: visible;
   }
 
   .logo-img {
@@ -80,7 +99,8 @@ const { label, logos } = Astro.props;
     transition: opacity var(--duration-fast) var(--ease-default);
   }
 
-  .logo-item:hover .logo-img {
+  .logo-item:hover .logo-img,
+  .logo-item-hit:hover .logo-img {
     opacity: 0.85;
   }
 
@@ -90,8 +110,61 @@ const { label, logos } = Astro.props;
       opacity: 0.5;
     }
 
-    .logo-item:hover .logo-img {
+    .logo-item:hover .logo-img,
+    .logo-item-hit:hover .logo-img {
       opacity: 0.85;
+    }
+  }
+</style>
+
+<style is:global>
+  .logo-row .logo-item-hit {
+    position: relative;
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo-row .logo-item-hit .logo-img {
+    margin-inline: auto;
+  }
+
+  .logo-row .customer-case-study-badge {
+    position: absolute;
+    top: calc(100% + var(--sp-1));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 3px var(--sp-2);
+    border-radius: var(--radius-sm);
+    color: var(--signal-green-fg);
+    background: var(--signal-green-bg);
+    border: 1px solid rgba(26, 122, 74, 0.18);
+    pointer-events: none;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      background var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .logo-row .logo-item-hit:hover .customer-case-study-badge {
+    color: var(--text-primary);
+    background: var(--surface-raised);
+    border-color: var(--border-hover);
+  }
+
+  @media (max-width: 640px) {
+    .logo-row .customer-case-study-badge {
+      font-size: 9px;
+      padding: 2px var(--sp-1);
     }
   }
 </style>
