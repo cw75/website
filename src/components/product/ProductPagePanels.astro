@@ -1,0 +1,275 @@
+---
+import Section from '@/components/primitives/Section.astro';
+import ApproachTimelineSteps from '@/components/ApproachTimelineSteps.astro';
+import ProductIntegrationsSection from '@/components/product/ProductIntegrationsSection.astro';
+import CliSocialProofStrip from '@/components/cli/CliSocialProofStrip.astro';
+import DeveloperQaCard from '@/components/product/DeveloperQaCard.astro';
+import SlackOncallMessage from '@/components/product/SlackOncallMessage.astro';
+import GitHubReviewComment from '@/components/cli/GitHubReviewComment.astro';
+import CliHeraldAskTerminal from '@/components/cli/CliHeraldAskTerminal.astro';
+import CliWhereItLivesGrid from '@/components/cli/CliWhereItLivesGrid.astro';
+import { cliWhereItLivesDefaults } from '@/config/content';
+import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
+import type { ProductPage } from '@/sanity/getProductPage';
+import type { PlatformPageIntegrations } from '@/sanity/getPlatformPage';
+
+interface Props {
+  page: Pick<ProductPage, 'useCases' | 'whereItLives' | 'earlyAccess'>;
+  integrations: PlatformPageIntegrations | null;
+}
+
+const { page, integrations } = Astro.props;
+
+const whereItLives =
+  page.whereItLives?.items?.length ? page.whereItLives : cliWhereItLivesDefaults;
+const whereItLivesEyebrow = stripOrdinalEyebrowPrefix(whereItLives.eyebrow);
+const earlyAccessEyebrow = stripOrdinalEyebrowPrefix(page.earlyAccess?.eyebrow);
+---
+
+<section class="cli-social-proof" aria-label="Customer results">
+  <div class="container">
+    <CliSocialProofStrip />
+  </div>
+</section>
+
+{page.useCases?.length ? (
+  <div class="cli-use-cases">
+    {page.useCases.map((useCase, index) => (
+      <div class:list={['cli-use-case-row', index % 2 === 1 && 'is-reversed']}>
+        <Section layout="split-50-50">
+          <div slot="primary" class="section-copy">
+            {(e => (e ? <p class="section-label">{e}</p> : null))(
+              stripOrdinalEyebrowPrefix(useCase.eyebrow)
+            )}
+            <h2>{useCase.heading}</h2>
+            {useCase.body && <p>{useCase.body}</p>}
+          </div>
+          <div slot="secondary" class="graphic-slot cli-use-case-graphic">
+            {index === 0 ? (
+              <DeveloperQaCard />
+            ) : index === 1 ? (
+              <SlackOncallMessage />
+            ) : index === 2 ? (
+              <GitHubReviewComment />
+            ) : index === 3 ? (
+              <CliHeraldAskTerminal />
+            ) : useCase.graphic &&
+              (useCase.graphic.title ||
+                useCase.graphic.description ||
+                useCase.graphic.steps?.some((step) => step.trim())) ? (
+              <div class="graphic-note">
+                {useCase.graphic.title && <h3>{useCase.graphic.title}</h3>}
+                {useCase.graphic.description && <p>{useCase.graphic.description}</p>}
+                {useCase.graphic.steps?.filter((step) => step.trim()).length ? (
+                  <ol class="graphic-steps">
+                    {useCase.graphic.steps
+                      .filter((step) => step.trim())
+                      .map((step) => (
+                        <li>{step}</li>
+                      ))}
+                  </ol>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </Section>
+      </div>
+    ))}
+  </div>
+) : null}
+
+{integrations && <ProductIntegrationsSection integrations={integrations} />}
+
+<div class="cli-where-it-lives">
+  <Section eyebrow={whereItLivesEyebrow} heading={whereItLives.heading} layout="full">
+    <CliWhereItLivesGrid items={[...whereItLives.items]} />
+  </Section>
+</div>
+
+{page.earlyAccess?.items?.length ? (
+  <div class="cli-early-access" id="early-access">
+    <Section
+      eyebrow={earlyAccessEyebrow}
+      heading={page.earlyAccess.heading}
+      subhead={page.earlyAccess.body}
+      layout="full"
+    >
+      <ApproachTimelineSteps steps={page.earlyAccess.items} />
+      {page.earlyAccess.ctaLabel?.trim() && page.earlyAccess.ctaHref?.trim() && (
+        <a
+          href={page.earlyAccess.ctaHref}
+          class="btn btn-primary btn-lg cli-early-access-cta"
+          data-cta-location="cli_early_access"
+        >
+          {page.earlyAccess.ctaLabel}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3 8h10M9 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      )}
+    </Section>
+  </div>
+) : null}
+
+<style is:global>
+  .cli-social-proof {
+    padding-block: 0 var(--sp-12);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cli-use-cases {
+    --cli-use-case-graphic-width: 36rem;
+    background: var(--surface-base);
+  }
+
+  .graphic-slot {
+    display: grid;
+    gap: var(--sp-4);
+    align-content: center;
+    min-width: 0;
+  }
+
+  .cli-use-case-graphic {
+    width: 100%;
+    max-width: var(--cli-use-case-graphic-width);
+  }
+
+  .cli-use-case-graphic:has(.gh-wrap) {
+    max-width: 48rem;
+  }
+
+  .cli-use-case-graphic .dq-wrap,
+  .cli-use-case-graphic .slack-oncall-visual,
+  .cli-use-case-graphic .gh-wrap,
+  .cli-use-case-graphic .cli-ask-terminal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .cli-use-case-graphic .dq-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cli-use-case-row.is-reversed .cli-use-case-graphic {
+    justify-self: end;
+  }
+
+  .graphic-note {
+    align-self: stretch;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    padding: var(--sp-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .graphic-note h3 {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .graphic-note p {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--text-secondary);
+  }
+
+  .graphic-steps {
+    display: grid;
+    gap: var(--sp-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .graphic-steps li {
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    background: var(--surface-base);
+  }
+
+  .cli-use-case-row .section-body.split-50-50 {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+    align-items: center;
+  }
+
+  .cli-use-case-row.is-reversed .section-body.split-50-50 {
+    grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1fr);
+  }
+
+  .cli-use-case-row.is-reversed .col-primary {
+    order: 2;
+  }
+
+  .cli-use-case-row .col-primary,
+  .cli-use-case-row .col-secondary {
+    min-width: 0;
+    align-self: center;
+  }
+
+  .section-copy {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .section-copy .section-label {
+    font-size: var(--type-section-eyebrow-size);
+    line-height: var(--type-section-eyebrow-line-height);
+  }
+
+  .section-copy h2 {
+    margin: 0;
+    max-width: 24ch;
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary);
+  }
+
+  .section-copy p:not(.section-label) {
+    margin: 0;
+    max-width: 680px;
+    font-size: var(--type-section-body-size);
+    line-height: var(--type-section-body-line-height);
+    color: var(--text-secondary);
+  }
+
+  .cli-early-access {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cli-early-access-cta {
+    margin-top: var(--sp-10);
+  }
+
+  @media (max-width: 768px) {
+    .cli-use-case-row .section-body.split-50-50,
+    .cli-use-case-row.is-reversed .section-body.split-50-50 {
+      grid-template-columns: 1fr;
+    }
+
+    .cli-use-case-row.is-reversed .col-primary {
+      order: 0;
+    }
+  }
+</style>

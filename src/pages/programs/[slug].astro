@@ -1,0 +1,59 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import ProgramHero from '@/components/programs/ProgramHero.astro';
+import ProductPagePanels from '@/components/product/ProductPagePanels.astro';
+import { canonicalUrl } from '@/lib/canonicalUrl';
+import { getProductPage } from '@/sanity/getProductPage';
+import { getProgramBySlug, getProgramSlugs } from '@/sanity/getProgram';
+import {
+  formatPromotionalAmount,
+  programMailtoHref,
+} from '@/config/programs';
+
+export async function getStaticPaths() {
+  const slugs = await getProgramSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const program = slug ? await getProgramBySlug(slug) : undefined;
+
+if (!program) return Astro.redirect('/404');
+
+const canonical = canonicalUrl(Astro.url);
+const seoTitle = program.seo?.title ?? program.pageTitle;
+const seoDescription = program.seo?.description;
+const seoOgImage = program.seo?.ogImageUrl;
+const amountLabel = formatPromotionalAmount(program.promotionalAmount);
+const mailtoHref = programMailtoHref(program.contactEmail, program.programTitle);
+const heroEyebrow = program.eyebrow ?? 'Get started for free';
+const statLabel = program.participantDescription;
+const { page: productPage, integrations } = await getProductPage();
+---
+
+<Layout seo={{ title: seoTitle, description: seoDescription, ogType: 'website', ogImage: seoOgImage, canonical }}>
+  <Nav />
+  <main class="cli-page program-page">
+    <ProgramHero
+      heroEyebrow={heroEyebrow}
+      programTitle={program.programTitle}
+      body={productPage.hero.subheadline}
+      amountLabel={amountLabel}
+      creditLimit={program.promotionalAmount.amount}
+      statLabel={statLabel}
+      usageAmount={program.usageAmount}
+      mailtoHref={mailtoHref}
+      sponsor={program.sponsor}
+    />
+    <ProductPagePanels page={productPage} integrations={integrations} />
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .program-page.cli-page {
+    background: var(--surface-base);
+  }
+</style>
