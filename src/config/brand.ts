@@ -61,9 +61,9 @@ export const brand = {
     highlightRedBg:    "rgba(175, 42, 33, 0.09)",
     highlightOrangeBg: "rgba(250, 120, 76, 0.09)",
 
-    /** Light-mode CTA / logo (forest green). */
-    brand:          "#254931",
-    brandHover:     "#1E3A27",
+    /** Light-mode CTA (brighter green). Logo stays forest green in tokens.css. */
+    brand:          "#1F8A57",
+    brandHover:     "#1A7549",
     /** Dark-mode CTA / logo (bright sage). */
     brandDark:      "#D5FFB6",
     brandDarkHover: "#C0EF9A",

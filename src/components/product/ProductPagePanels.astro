@@ -2,7 +2,6 @@
 import Section from '@/components/primitives/Section.astro';
 import ApproachTimelineSteps from '@/components/ApproachTimelineSteps.astro';
 import ProductIntegrationsSection from '@/components/product/ProductIntegrationsSection.astro';
-import CliSocialProofStrip from '@/components/cli/CliSocialProofStrip.astro';
 import DeveloperQaCard from '@/components/product/DeveloperQaCard.astro';
 import SlackOncallMessage from '@/components/product/SlackOncallMessage.astro';
 import GitHubReviewComment from '@/components/cli/GitHubReviewComment.astro';
@@ -25,12 +24,6 @@ const whereItLives =
 const whereItLivesEyebrow = stripOrdinalEyebrowPrefix(whereItLives.eyebrow);
 const earlyAccessEyebrow = stripOrdinalEyebrowPrefix(page.earlyAccess?.eyebrow);
 ---
-
-<section class="cli-social-proof" aria-label="Customer results">
-  <div class="container">
-    <CliSocialProofStrip />
-  </div>
-</section>
 
 {page.useCases?.length ? (
   <div class="cli-use-cases">

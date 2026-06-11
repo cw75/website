@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import CliHeroInstallGraphic from '@/components/cli/CliHeroInstallGraphic.astro';
+import CliSocialProofStrip from '@/components/cli/CliSocialProofStrip.astro';
 import ProductPagePanels from '@/components/product/ProductPagePanels.astro';
 import { stripOrdinalEyebrowPrefix } from '@/lib/stripOrdinalEyebrowPrefix';
 import { urlFor } from '@/sanity/client';
@@ -59,6 +60,12 @@ const heroSecondaryCtaHref = page.hero.secondaryCtaHref?.trim() || '/technology'
         <div class="cli-hero-visual">
           <CliHeroInstallGraphic />
         </div>
+      </div>
+    </section>
+
+    <section class="cli-social-proof" aria-label="Customer results">
+      <div class="container">
+        <CliSocialProofStrip />
       </div>
     </section>
 

@@ -1,0 +1,156 @@
+---
+import ProgramWhyJoinIcon from '@/components/programs/ProgramWhyJoinIcon.astro';
+
+const items = [
+  {
+    icon: 'usage',
+    title: 'Free usage',
+    description:
+      'Get started on credits and pay only as your usage grows — no upfront commitment.',
+  },
+  {
+    icon: 'support',
+    title: 'Hands-on support',
+    description:
+      'Our team activates your credits, helps you onboard, and stays close in a shared Slack channel — free of charge.',
+  },
+  {
+    icon: 'devops',
+    title: 'Accelerated DevOps',
+    description:
+      "Answers questions and fixes across code, infra, and observability — the DevOps team you don't have to hire.",
+  },
+] as const;
+---
+
+<section class="program-why-join" aria-labelledby="program-why-join-heading">
+  <div class="container program-why-join-header">
+    <p class="section-label">Why join</p>
+    <h2 id="program-why-join-heading" class="program-why-join-heading">
+      More than just free credits
+    </h2>
+  </div>
+
+  <div class="program-why-join-grid">
+    {items.map((item) => (
+      <article class="program-why-join-cell">
+        <div class="program-why-join-head">
+          <ProgramWhyJoinIcon kind={item.icon} />
+          <h3 class="program-why-join-title">{item.title}</h3>
+        </div>
+        <p class="program-why-join-desc">{item.description}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .program-why-join {
+    padding-block: var(--sp-16) 0;
+    background: var(--surface-base);
+  }
+
+  .program-why-join-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-10);
+  }
+
+  .program-why-join-heading {
+    margin: 0;
+    max-width: 36ch;
+    font-family: var(--font-sans);
+    font-size: var(--type-section-heading-size);
+    line-height: var(--type-section-heading-line-height);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .program-why-join-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-inline: max(var(--sp-8), calc((100vw - var(--container)) / 2 + var(--sp-8)));
+  }
+
+  .program-why-join-cell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+    padding-block: var(--sp-8);
+    border-color: var(--border-subtle);
+    border-style: solid;
+    border-width: 0;
+    border-bottom-width: 1px;
+  }
+
+  .program-why-join-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
+
+  .program-why-join-title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--lh-base);
+    color: var(--text-primary);
+  }
+
+  .program-why-join-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+    max-width: 42ch;
+  }
+
+  @media (min-width: 768px) {
+    .program-why-join-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .program-why-join-cell {
+      padding-inline: var(--sp-8);
+      border-bottom-width: 0;
+    }
+
+    .program-why-join-cell:first-child {
+      padding-left: 0;
+    }
+
+    .program-why-join-cell:last-child {
+      padding-right: 0;
+    }
+
+    .program-why-join-cell:nth-child(-n + 2) {
+      border-right-width: 1px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .program-why-join {
+      padding-block: var(--sp-8) 0;
+    }
+
+    .program-why-join-cell:last-child {
+      border-bottom-width: 0;
+    }
+
+    .program-why-join-desc {
+      max-width: none;
+    }
+  }
+</style>

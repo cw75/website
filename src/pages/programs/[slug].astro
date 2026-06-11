@@ -3,7 +3,9 @@ import Layout from '@/layouts/Layout.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import ProgramHero from '@/components/programs/ProgramHero.astro';
+import ProgramWhyJoinSection from '@/components/programs/ProgramWhyJoinSection.astro';
 import ProductPagePanels from '@/components/product/ProductPagePanels.astro';
+import CliSocialProofStrip from '@/components/cli/CliSocialProofStrip.astro';
 import { canonicalUrl } from '@/lib/canonicalUrl';
 import { getProductPage } from '@/sanity/getProductPage';
 import { getProgramBySlug, getProgramSlugs } from '@/sanity/getProgram';
@@ -47,6 +49,12 @@ const { page: productPage, integrations } = await getProductPage();
       mailtoHref={mailtoHref}
       sponsor={program.sponsor}
     />
+    <section class="cli-social-proof" aria-label="Customer results">
+      <div class="container">
+        <CliSocialProofStrip />
+      </div>
+    </section>
+    <ProgramWhyJoinSection />
     <ProductPagePanels page={productPage} integrations={integrations} />
   </main>
   <Footer />
@@ -55,5 +63,9 @@ const { page: productPage, integrations } = await getProductPage();
 <style is:global>
   .program-page.cli-page {
     background: var(--surface-base);
+  }
+
+  .program-page .cli-social-proof {
+    border-bottom: none;
   }
 </style>

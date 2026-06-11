@@ -8,39 +8,29 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
 ---
 
 <div class="cli-install-graphic" data-cli-install-graphic>
-  <div class="cli-install-graphic-panel">
-    <pre class="cli-install-command" tabindex="0"><code>
-<span class="tok-prompt" aria-hidden="true">$</span><span class="tok-ws" aria-hidden="true"> </span><span class="tok-bin">npm</span><span class="tok-ws" aria-hidden="true"> </span><span class="tok-sub">install</span><span class="tok-ws" aria-hidden="true"> </span><span class="tok-flag">-g</span><span class="tok-ws" aria-hidden="true"> </span><span class="tok-pkg">@herald-ai/herald</span></code></pre>
-
-    <button
-      type="button"
-      class="cli-install-copy"
-      data-copy-command={copyText}
-      aria-label="Copy install command"
-    >
-      <svg class="cli-install-copy-icon" width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <rect x="5.5" y="5.5" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.25" />
-        <path
-          d="M4.5 10.5h-1a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v1"
-          stroke="currentColor"
-          stroke-width="1.25"
-          stroke-linecap="round"
-        />
-      </svg>
-    </button>
+  <div
+    class="cli-install-graphic-panel"
+    role="button"
+    tabindex="0"
+    data-copy-command={copyText}
+    aria-label="Copy install command"
+  >
+    <pre class="cli-install-command"><code><span class="tok-prompt" aria-hidden="true">$</span> npm install -g <span class="tok-pkg">@herald-ai/herald</span></code></pre>
   </div>
+
+  <p class="cli-install-caption">Try the CLI for free to see what Herald can do</p>
 </div>
 
 <script>
   const graphics = document.querySelectorAll<HTMLElement>('[data-cli-install-graphic]');
 
   for (const graphic of graphics) {
-    const button = graphic.querySelector<HTMLButtonElement>('[data-copy-command]');
-    if (!button) continue;
+    const panel = graphic.querySelector<HTMLElement>('[data-copy-command]');
+    if (!panel) continue;
 
-    const copyText = button.dataset.copyCommand ?? '';
+    const copyText = panel.dataset.copyCommand ?? '';
 
-    button.addEventListener('click', async () => {
+    const copyCommand = async () => {
       if (!copyText) return;
 
       try {
@@ -57,13 +47,23 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
         document.body.removeChild(textarea);
       }
 
-      button.classList.add('is-copied');
-      button.setAttribute('aria-label', 'Copied install command');
+      panel.classList.add('is-copied');
+      panel.setAttribute('aria-label', 'Copied install command');
 
       window.setTimeout(() => {
-        button.classList.remove('is-copied');
-        button.setAttribute('aria-label', 'Copy install command');
+        panel.classList.remove('is-copied');
+        panel.setAttribute('aria-label', 'Copy install command');
       }, 2000);
+    };
+
+    panel.addEventListener('click', () => {
+      void copyCommand();
+    });
+
+    panel.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      void copyCommand();
     });
   }
 </script>
@@ -71,19 +71,49 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
 <style>
   .cli-install-graphic {
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
     width: min(100%, calc(17 * var(--sp-10) * 1.1));
     min-width: 0;
+  }
+
+  .cli-install-caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
   }
 
   .cli-install-graphic-panel {
     display: flex;
     align-items: center;
-    gap: var(--sp-3);
-    padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5);
+    padding: var(--sp-4) var(--sp-5);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
+    cursor: pointer;
+    transition:
+      background var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      box-shadow var(--duration-fast) var(--ease-default);
+  }
+
+  .cli-install-graphic-panel:hover {
+    background: color-mix(in srgb, var(--surface-raised) 92%, var(--text-primary));
+    border-color: color-mix(in srgb, var(--border-default) 70%, var(--text-secondary));
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  }
+
+  .cli-install-graphic-panel:focus-visible {
+    outline: 2px solid var(--brand-cta);
+    outline-offset: 2px;
+  }
+
+  .cli-install-graphic-panel.is-copied {
+    border-color: color-mix(in srgb, var(--signal-green-fg) 45%, var(--border-default));
   }
 
   .cli-install-command {
@@ -95,11 +125,13 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
     line-height: 1.65;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    pointer-events: none;
   }
 
   .cli-install-command code {
     display: block;
     white-space: nowrap;
+    color: var(--signal-green-fg);
   }
 
   .tok-prompt {
@@ -107,54 +139,14 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
     user-select: none;
   }
 
-  .tok-bin {
-    color: var(--signal-amber-fg);
+  .tok-pkg {
     font-weight: 600;
   }
 
-  .tok-sub {
-    color: var(--text-primary);
-  }
-
-  .tok-flag {
-    color: var(--text-secondary);
-  }
-
-  .tok-pkg {
-    color: var(--signal-green-fg);
-  }
-
-  .cli-install-copy {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding-block: var(--sp-2);
-    padding-inline: var(--sp-1);
-    border: none;
-    background: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: color var(--duration-fast) var(--ease-default);
-  }
-
-  .cli-install-copy:hover {
-    color: var(--text-primary);
-  }
-
-  .cli-install-copy:focus-visible {
-    outline: 2px solid var(--brand-cta);
-    outline-offset: 2px;
-  }
-
-  .cli-install-copy.is-copied {
-    color: var(--signal-green-fg);
-  }
-
-  .cli-install-copy-icon {
-    display: block;
-    width: 1.375rem;
-    height: 1.375rem;
+  @media (prefers-color-scheme: dark) {
+    .cli-install-command code {
+      color: var(--brand-cta);
+    }
   }
 
   @media (max-width: 768px) {
@@ -164,8 +156,6 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
     }
 
     .cli-install-graphic-panel {
-      flex-wrap: wrap;
-      align-items: center;
       padding: var(--sp-3) var(--sp-4);
     }
 
@@ -176,10 +166,6 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
     .cli-install-command code {
       white-space: normal;
       overflow-wrap: anywhere;
-    }
-
-    .cli-install-copy {
-      margin-left: auto;
     }
   }
 </style>
