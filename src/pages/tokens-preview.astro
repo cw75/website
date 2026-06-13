@@ -11,7 +11,11 @@ import { brand } from '@/config/brand';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Tokens | {brand.name}</title>
-  <link rel="icon" type="image/svg+xml" href={brand.logos.favicon} />
+  <link rel="icon" type="image/png" sizes="96x96" href={brand.favicons.png96} />
+  <link rel="icon" href={brand.favicons.svg} type="image/svg+xml" sizes="any" />
+  <link rel="icon" href={brand.favicons.ico} />
+  <link rel="apple-touch-icon" href={brand.favicons.appleTouch} />
+  <link rel="manifest" href={brand.favicons.manifest} />
 </head>
 <body>
 

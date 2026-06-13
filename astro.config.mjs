@@ -64,6 +64,13 @@ export default defineConfig({
       customCss: ['./src/styles/docs.css'],
       head: [
         ...consentGtmHubspotStarlightHead,
+        { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'icon', type: 'image/png', sizes: '96x96', href: brand.favicons.png96 } },
+        { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'icon', href: brand.favicons.svg, type: 'image/svg+xml', sizes: 'any' } },
+        { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'icon', href: brand.favicons.ico } },
+        { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'apple-touch-icon', href: brand.favicons.appleTouch } },
+        { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'manifest', href: brand.favicons.manifest } },
+        { tag: /** @type {'meta'} */ ('meta'), attrs: { name: 'theme-color', content: brand.favicons.themeColor.light, media: '(prefers-color-scheme: light)' } },
+        { tag: /** @type {'meta'} */ ('meta'), attrs: { name: 'theme-color', content: brand.favicons.themeColor.dark, media: '(prefers-color-scheme: dark)' } },
         { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
         { tag: /** @type {'link'} */ ('link'), attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap' } },

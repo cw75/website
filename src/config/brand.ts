@@ -36,9 +36,23 @@ export const brand = {
    * Final Herald brand lockups and symbol marks.
    * Light mode → black lockup on light surface; dark mode → white lockup.
    */
+  /** Browser tab, PWA, and platform icon assets (served from site root). */
+  favicons: {
+    svg: "/favicon.svg",
+    ico: "/favicon.ico",
+    png96: "/favicon-96x96.png",
+    appleTouch: "/apple-touch-icon.png",
+    manifest: "/site.webmanifest",
+    themeColor: {
+      light: "#F2F3F5",
+      dark: "#0B0E1C",
+    },
+  },
+
   logos: {
     light: "/brand/Herald_Lockup_Black.svg",
     dark:  "/brand/Herald_Lockup_White.svg",
+    /** Inline UI logomark — black for light surfaces; not the browser favicon set. */
     favicon: "/brand/Herald_Symbol_Black.svg",
     /** Logomark on `--brand-cta` fills — white on dark brand (light mode). */
     markOnBrandLight: "/brand/Herald_Symbol_White.svg",

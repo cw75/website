@@ -141,7 +141,13 @@ const gtmHeadInline = buildGtmHeadInlineScript();
     <meta name="twitter:description" content={twitterDescription} />
     <meta name="twitter:image" content={twitterImage} />
 
-    <link rel="icon" type="image/svg+xml" href={brand.logos.favicon} />
+    <link rel="icon" type="image/png" sizes="96x96" href={brand.favicons.png96} />
+    <link rel="icon" href={brand.favicons.svg} type="image/svg+xml" sizes="any" />
+    <link rel="icon" href={brand.favicons.ico} />
+    <link rel="apple-touch-icon" href={brand.favicons.appleTouch} />
+    <link rel="manifest" href={brand.favicons.manifest} />
+    <meta name="theme-color" content={brand.favicons.themeColor.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={brand.favicons.themeColor.dark} media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={brand.fonts.googleFontsUrl} rel="stylesheet" />
