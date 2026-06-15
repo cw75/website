@@ -28,7 +28,7 @@ const { tier, fullWidthCta = true } = Astro.props;
             <span class="pricing-tier-amount" data-price-display>
               ${tier.monthlyPrice}
             </span>
-            <span class="pricing-tier-period">/mo</span>
+            <span class="pricing-tier-period">{tier.perUser ? '/user/mo' : '/mo'}</span>
           </p>
           <p class="pricing-tier-billed" data-billed-note hidden>
             billed annually

@@ -13,6 +13,8 @@ export type PricingTier = {
   monthlyPrice: number | null;
   /** Per-user per-month price when billed annually; null if annual billing N/A. */
   annualPricePerMonth: number | null;
+  /** When true, price is shown per user (e.g. Teams seat pricing). */
+  perUser?: boolean;
   includesLabel?: string;
   features: string[];
   cta: { label: string; href: string; variant: 'primary' | 'ghost' };
@@ -56,6 +58,7 @@ export const pricingTiers: PricingTier[] = [
     name: 'Teams',
     monthlyPrice: 40,
     annualPricePerMonth: 32,
+    perUser: true,
     includesLabel: 'Everything on Individual, plus:',
     features: [
       'Herald Cloud Agent',
