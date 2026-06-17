@@ -9,6 +9,10 @@ export interface ApproachTimelineStep {
   artifact?: string;
   /** CMS marker label for the numbered circle (e.g. "01"). Defaults to 01, 02, … */
   marker?: string | null;
+  /** Render the title in mono (e.g. CLI install commands). */
+  titleMono?: boolean;
+  /** When set, renders the product-page install graphic instead of a title heading. */
+  installCommand?: string;
   /**
    * When true (default), artifact is injected as HTML like the homepage Approach section.
    * Set false for plain text (e.g. pricing timeline labels).
@@ -26,7 +30,7 @@ const { steps, timelineInline = false } = Astro.props;
 ---
 
 <div class:list={['approach-concept', timelineInline && 'approach-concept--timeline-inline']}>
-  <ol class="approach-timeline">
+  <ol class="approach-timeline" style={`--timeline-columns: ${steps.length}`}>
     {steps.map((step, i) => (
       <li class="approach-step">
         <div class="approach-marker">
@@ -38,7 +42,7 @@ const { steps, timelineInline = false } = Astro.props;
         {timelineInline ? (
           <div class="approach-copy">
             <div class="approach-heading-row">
-              <h3 class="approach-title">{step.title}</h3>
+              <h3 class:list={['approach-title', step.titleMono && 'approach-title--mono']}>{step.title}</h3>
               {step.artifact?.trim() &&
                 (step.artifactIsHtml === false ? (
                   <p class="approach-artifact">{step.artifact.trim()}</p>
@@ -50,7 +54,7 @@ const { steps, timelineInline = false } = Astro.props;
           </div>
         ) : (
           <div class="approach-copy">
-            <h3 class="approach-title">{step.title}</h3>
+            <h3 class:list={['approach-title', step.titleMono && 'approach-title--mono']}>{step.title}</h3>
             <p class="approach-desc">{step.description}</p>
             {step.artifact?.trim() &&
               (step.artifactIsHtml === false ? (
@@ -71,7 +75,7 @@ const { steps, timelineInline = false } = Astro.props;
     --timeline-line-top: calc(var(--sp-8) + (var(--timeline-marker-size) / 2));
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--timeline-columns, 3), minmax(0, 1fr));
     gap: var(--sp-8);
     list-style: none;
     margin: 0;
@@ -131,6 +135,14 @@ const { steps, timelineInline = false } = Astro.props;
     line-height: var(--lh-base);
     font-weight: 600;
     color: var(--text-primary);
+  }
+
+  .approach-concept .approach-title--mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .approach-concept .approach-desc {

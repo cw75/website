@@ -1,0 +1,124 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import TryTimelineSteps from '@/components/try/TryTimelineSteps.astro';
+import type { ApproachTimelineStep } from '@/components/ApproachTimelineSteps.astro';
+import { getTryPage } from '@/sanity/getTryPage';
+import { getTryStepInstallCommand } from '@/lib/tryStepInstallCommand';
+import { urlFor } from '@/sanity/client';
+import { canonicalUrl } from '@/lib/canonicalUrl';
+
+const page = await getTryPage();
+
+const timelineSteps: ApproachTimelineStep[] = page.steps.map((step, index) => {
+  const installCommand = getTryStepInstallCommand(step.title);
+
+  return {
+    title: step.title,
+    description: step.description,
+    marker: String(index + 1),
+    installCommand,
+  };
+});
+
+const canonical = canonicalUrl(Astro.url);
+const seoTitle = page.seo?.title ?? page.title;
+const seoDescription =
+  page.seo?.description ??
+  'Install the Herald CLI, connect your stack, and start debugging incidents in minutes.';
+const seoOgImage = page.seo?.ogImage
+  ? urlFor(page.seo.ogImage).width(1200).height(630).fit('crop').url()
+  : undefined;
+---
+
+<Layout
+  seo={{
+    title: seoTitle,
+    description: seoDescription,
+    ogType: 'website',
+    ogImage: seoOgImage,
+    canonical,
+  }}
+>
+  <Nav />
+  <main class="try-page">
+    <section class="try-shell">
+      <div class="container try-inner">
+        <h1 class="try-headline">{page.headline}</h1>
+
+        <TryTimelineSteps steps={timelineSteps} />
+
+        <p class="try-secondary-cta">
+          {page.secondaryCta.text}
+          {' '}
+          <a
+            href={page.secondaryCta.linkHref}
+            class="hero-text-link"
+            data-cta-location="try_secondary"
+          >
+            {page.secondaryCta.linkLabel}
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .try-page {
+    background: var(--surface-base);
+  }
+
+  .try-shell {
+    padding-block: var(--sp-24);
+    min-height: calc(100vh - 4rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .try-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-12);
+    max-width: 48rem;
+    text-align: left;
+  }
+
+  .try-headline {
+    font-family: var(--font-sans);
+    font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 20ch;
+    margin: 0;
+  }
+
+  .try-secondary-cta {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .try-shell {
+      padding-block: var(--sp-16);
+      align-items: flex-start;
+    }
+
+    .try-inner {
+      gap: var(--sp-10);
+    }
+
+    .try-headline {
+      font-size: var(--text-3xl);
+      line-height: var(--lh-3xl);
+      max-width: none;
+    }
+  }
+</style>

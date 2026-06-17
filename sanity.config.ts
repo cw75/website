@@ -3,7 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { codeInput } from '@sanity/code-input';
 import { schemaTypes } from './src/sanity/schemas';
 
-const SINGLETONS = ['homePage', 'aboutPage', 'pricingPage', 'platformPage', 'productPage'] as const;
+const SINGLETONS = ['homePage', 'aboutPage', 'pricingPage', 'platformPage', 'productPage', 'tryPage'] as const;
 
 export const SINGLETON_IDS: Record<(typeof SINGLETONS)[number], string> = {
   homePage:    'singleton-homePage',
@@ -11,6 +11,7 @@ export const SINGLETON_IDS: Record<(typeof SINGLETONS)[number], string> = {
   pricingPage: 'singleton-pricingPage',
   platformPage: 'singleton-platformPage',
   productPage:  'singleton-productPage',
+  tryPage:      'singleton-tryPage',
 };
 
 export default defineConfig({
@@ -32,6 +33,8 @@ export default defineConfig({
               .child(S.document().schemaType('platformPage').documentId(SINGLETON_IDS.platformPage)),
             S.listItem().title('Product Page').id('productPage')
               .child(S.document().schemaType('productPage').documentId(SINGLETON_IDS.productPage)),
+            S.listItem().title('Try Page').id('tryPage')
+              .child(S.document().schemaType('tryPage').documentId(SINGLETON_IDS.tryPage)),
             S.divider(),
             ...S.documentTypeListItems().filter(
               (item) => !(SINGLETONS as readonly string[]).includes(item.getId() ?? '')

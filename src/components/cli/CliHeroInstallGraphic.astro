@@ -2,9 +2,24 @@
 interface Props {
   /** Command text copied to the clipboard (no leading `$`). */
   copyText?: string;
+  /** Optional caption below the command panel. Set false to hide. */
+  showCaption?: boolean;
 }
 
 const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/herald';
+const showCaption = Astro.props.showCaption ?? true;
+
+const scopedPackage = copyText.match(/@\S+/);
+const isSimpleCommand = /^[a-z][\w-]*$/i.test(copyText);
+const commandPrefix = scopedPackage
+  ? copyText.slice(0, scopedPackage.index)
+  : isSimpleCommand
+    ? ''
+    : copyText;
+const commandPackage = scopedPackage?.[0] ?? (isSimpleCommand ? copyText : null);
+const commandSuffix = scopedPackage
+  ? copyText.slice((scopedPackage.index ?? 0) + scopedPackage[0].length)
+  : '';
 ---
 
 <div class="cli-install-graphic" data-cli-install-graphic>
@@ -15,10 +30,12 @@ const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/hera
     data-copy-command={copyText}
     aria-label="Copy install command"
   >
-    <pre class="cli-install-command"><code><span class="tok-prompt" aria-hidden="true">$</span> npm install -g <span class="tok-pkg">@herald-ai/herald</span></code></pre>
+    <pre class="cli-install-command"><code><span class="tok-prompt" aria-hidden="true">$</span> {commandPrefix}{commandPackage ? <span class="tok-pkg">{commandPackage}</span> : null}{commandSuffix}</code></pre>
   </div>
 
-  <p class="cli-install-caption">Try the CLI for free to see what Herald can do</p>
+  {showCaption && (
+    <p class="cli-install-caption">Try the CLI for free to see what Herald can do</p>
+  )}
 </div>
 
 <script>

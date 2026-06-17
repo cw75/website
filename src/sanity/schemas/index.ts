@@ -10,6 +10,7 @@ import platformPage from './platformPage';
 import productPage from './productPage';
 import landingPage from './landingPage';
 import resourcePage from './resourcePage';
+import tryPage from './tryPage';
 import program from './program';
 import hubspotFormSubmission from './hubspotFormSubmission';
 
@@ -23,6 +24,7 @@ export const schemaTypes = [
   productPage,
   landingPage,
   resourcePage,
+  tryPage,
   program,
   post,
   author,
