@@ -4,10 +4,13 @@ interface Props {
   copyText?: string;
   /** Optional caption below the command panel. Set false to hide. */
   showCaption?: boolean;
+  /** GA4 `cta_location` for copy clicks. */
+  ctaLocation?: string;
 }
 
 const copyText = Astro.props.copyText?.trim() || 'npm install -g @herald-ai/herald';
 const showCaption = Astro.props.showCaption ?? true;
+const ctaLocation = Astro.props.ctaLocation?.trim() || 'npm_install_copy';
 
 const scopedPackage = copyText.match(/@\S+/);
 const isSimpleCommand = /^[a-z][\w-]*$/i.test(copyText);
@@ -23,14 +26,20 @@ const commandSuffix = scopedPackage
 ---
 
 <div class="cli-install-graphic" data-cli-install-graphic>
-  <div
-    class="cli-install-graphic-panel"
-    role="button"
-    tabindex="0"
-    data-copy-command={copyText}
-    aria-label="Copy install command"
-  >
+  <div class="cli-install-graphic-panel">
     <pre class="cli-install-command"><code><span class="tok-prompt" aria-hidden="true">$</span> {commandPrefix}{commandPackage ? <span class="tok-pkg">{commandPackage}</span> : null}{commandSuffix}</code></pre>
+    <button
+      type="button"
+      class="cli-install-copy-btn"
+      data-copy-command={copyText}
+      data-cta-location={ctaLocation}
+      aria-label="Copy install command"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect class="copy-icon-back" x="2" y="2" width="9" height="9" rx="2" />
+        <rect class="copy-icon-front" x="5" y="5" width="9" height="9" rx="2" />
+      </svg>
+    </button>
   </div>
 
   {showCaption && (
@@ -42,10 +51,24 @@ const commandSuffix = scopedPackage
   const graphics = document.querySelectorAll<HTMLElement>('[data-cli-install-graphic]');
 
   for (const graphic of graphics) {
-    const panel = graphic.querySelector<HTMLElement>('[data-copy-command]');
-    if (!panel) continue;
+    const panel = graphic.querySelector<HTMLElement>('.cli-install-graphic-panel');
+    const copyBtn = graphic.querySelector<HTMLButtonElement>('[data-copy-command]');
+    if (!panel || !copyBtn) continue;
 
-    const copyText = panel.dataset.copyCommand ?? '';
+    const copyText = copyBtn.dataset.copyCommand ?? '';
+    const ctaLocation = copyBtn.getAttribute('data-cta-location') ?? 'npm_install_copy';
+
+    const trackInstallCopy = () => {
+      if (typeof window.pushSiteAnalyticsEvent !== 'function') return;
+
+      window.pushSiteAnalyticsEvent('cta_click', {
+        cta_text: 'npm install copied',
+        cta_location: ctaLocation,
+        cta_destination: copyText,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    };
 
     const copyCommand = async () => {
       if (!copyText) return;
@@ -64,22 +87,17 @@ const commandSuffix = scopedPackage
         document.body.removeChild(textarea);
       }
 
+      trackInstallCopy();
       panel.classList.add('is-copied');
-      panel.setAttribute('aria-label', 'Copied install command');
+      copyBtn.setAttribute('aria-label', 'Copied install command');
 
       window.setTimeout(() => {
         panel.classList.remove('is-copied');
-        panel.setAttribute('aria-label', 'Copy install command');
+        copyBtn.setAttribute('aria-label', 'Copy install command');
       }, 2000);
     };
 
-    panel.addEventListener('click', () => {
-      void copyCommand();
-    });
-
-    panel.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
+    copyBtn.addEventListener('click', () => {
       void copyCommand();
     });
   }
@@ -106,31 +124,53 @@ const commandSuffix = scopedPackage
   .cli-install-graphic-panel {
     display: flex;
     align-items: center;
+    gap: var(--sp-3);
     padding: var(--sp-4) var(--sp-5);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
-    cursor: pointer;
-    transition:
-      background var(--duration-fast) var(--ease-default),
-      border-color var(--duration-fast) var(--ease-default),
-      box-shadow var(--duration-fast) var(--ease-default);
-  }
-
-  .cli-install-graphic-panel:hover {
-    background: color-mix(in srgb, var(--surface-raised) 92%, var(--text-primary));
-    border-color: color-mix(in srgb, var(--border-default) 70%, var(--text-secondary));
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--text-primary) 8%, transparent);
-  }
-
-  .cli-install-graphic-panel:focus-visible {
-    outline: 2px solid var(--brand-cta);
-    outline-offset: 2px;
+    transition: border-color var(--duration-fast) var(--ease-default);
   }
 
   .cli-install-graphic-panel.is-copied {
     border-color: color-mix(in srgb, var(--signal-green-fg) 45%, var(--border-default));
+  }
+
+  .cli-install-copy-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-2);
+    margin: calc(-1 * var(--sp-2));
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  .cli-install-copy-btn:hover {
+    color: var(--text-secondary);
+  }
+
+  .cli-install-copy-btn:focus-visible {
+    outline: 2px solid var(--brand-cta);
+    outline-offset: 2px;
+  }
+
+  .cli-install-copy-btn svg .copy-icon-back {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+
+  .cli-install-copy-btn svg .copy-icon-front {
+    fill: var(--surface-raised);
+    stroke: currentColor;
+    stroke-width: 1.25;
   }
 
   .cli-install-command {
@@ -142,7 +182,6 @@ const commandSuffix = scopedPackage
     line-height: 1.65;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    pointer-events: none;
   }
 
   .cli-install-command code {

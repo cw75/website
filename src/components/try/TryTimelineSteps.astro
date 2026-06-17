@@ -21,7 +21,7 @@ const { steps } = Astro.props;
 
         <div class="try-timeline-copy">
           {step.installCommand ? (
-            <CliHeroInstallGraphic copyText={step.installCommand} showCaption={false} />
+          <CliHeroInstallGraphic copyText={step.installCommand} showCaption={false} ctaLocation="try_install_copy" />
           ) : (
             <h3 class:list={['try-timeline-title', step.titleMono && 'try-timeline-title--mono']}>
               {step.title}
