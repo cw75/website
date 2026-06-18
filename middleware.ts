@@ -1,13 +1,14 @@
 /** Legacy route redirects after /product ↔ /platform reorganization. */
 export default function middleware(request: Request) {
   const url = new URL(request.url);
+  const normalizedPath = url.pathname.replace(/\/$/, '').toLowerCase();
 
-  if (url.pathname === '/CLI' || url.pathname === '/cli') {
+  if (normalizedPath === '/cli') {
     url.pathname = '/product';
     return Response.redirect(url, 301);
   }
 }
 
 export const config = {
-  matcher: ['/CLI', '/cli'],
+  matcher: ['/CLI', '/CLI/', '/cli', '/cli/'],
 };
