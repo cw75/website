@@ -1,4 +1,5 @@
 ---
+import HeroAgentChatGraphic from './HeroAgentChatGraphic.astro';
 import HeroInvestigationGraphic from './HeroInvestigationGraphic.astro';
 import HeroTerminalGraphic from './HeroTerminalGraphic.astro';
 import type { Hypothesis } from './primitives/HypothesisBlock.astro';
@@ -20,8 +21,8 @@ interface Props {
   hypothesisCaption: string;
   hypothesisCaptionMoreHref?: string;
   hypothesisCaptionMoreLabel?: string;
-  /** Switch between CLI terminal and the original investigation panel. */
-  graphicVariant?: 'terminal' | 'investigation';
+  /** Switch between agent chat, CLI terminal, and the original investigation panel. */
+  graphicVariant?: 'agent' | 'terminal' | 'investigation';
 }
 
 const {
@@ -40,7 +41,7 @@ const {
   hypothesisCaption,
   hypothesisCaptionMoreHref,
   hypothesisCaptionMoreLabel = 'See more',
-  graphicVariant = 'terminal',
+  graphicVariant = 'agent',
 } = Astro.props;
 
 const graphicProps = {
@@ -81,12 +82,14 @@ const graphicProps = {
       <p class="hero-meta">{metaBadge}</p>
     </div>
 
-    <!-- ── Right column: product artifact (terminal or investigation) ─ -->
+    <!-- ── Right column: product artifact (agent chat, terminal, or investigation) ─ -->
     <div class="hero-right">
       {graphicVariant === 'investigation' ? (
         <HeroInvestigationGraphic {...graphicProps} />
-      ) : (
+      ) : graphicVariant === 'terminal' ? (
         <HeroTerminalGraphic {...graphicProps} />
+      ) : (
+        <HeroAgentChatGraphic {...graphicProps} />
       )}
     </div>
 

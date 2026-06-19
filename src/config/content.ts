@@ -149,7 +149,7 @@ export const homepage = {
       `Real investigation on ${brand.name} production; sensitive details redacted.`,
     hypothesisCaptionMoreHref: "/demo",
     hypothesisCaptionMoreLabel: "See more",
-    graphicVariant: "terminal" as const,
+    graphicVariant: "agent" as const,
   },
 
   problem: {

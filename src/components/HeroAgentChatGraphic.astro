@@ -1,0 +1,1638 @@
+---
+/**
+ * Hero product artifact — Cursor-style agent chat panel with /herald-ask demo animation.
+ */
+import type { Hypothesis } from './primitives/HypothesisBlock.astro';
+
+interface Props {
+  hypotheses: Hypothesis[];
+}
+
+const slashCommands = ['/herald-risks', '/herald-investigate', '/herald-ask'] as const;
+
+const askQuestion = 'how many server pods in namespace app';
+const askPods = [
+  'server-8b658c569-dcrzd',
+  'server-8b658c569-frfmp',
+  'server-8b658c569-z6g5x',
+] as const;
+
+const risksCommand = '/herald-risks';
+const risksItems = [
+  {
+    title: '401 errors in server: invalid or expired bootstrap token',
+    description:
+      'Server is repeatedly rejecting requests with HTTP 401 due to invalid or expired bootstrap tokens, which may block legitimate access.',
+  },
+  {
+    title: 'Slack feedback handler fails to map chat thread in server k8s',
+    description:
+      'The Slack feedback_added flow is repeatedly failing to fetch Slack chat thread mappings after retries, with elevated error volume.',
+    descriptionCode: ['feedback_added'],
+  },
+] as const;
+
+const investigateCommand = '/herald-investigate';
+const investigateQuestion =
+  'what could be causing 401 errors in server: invalid or expired bootstrap token?';
+const investigateEvidenceHeading = 'Key evidence Herald found:';
+const investigateEvidenceItems = [
+  'Scout is retrying enrollment about once per minute and never establishes the long-lived WebSocket.',
+  'Code path indicates no time-based expiry; "expired" here likely means "not matching a pending registration" or "already used."',
+] as const;
+
+---
+
+<div class="hero-agent-chat" data-hero-agent-chat aria-label="Cursor agent chat session">
+  <div class="hero-agent-chat-frame">
+    <header class="hero-agent-chat-header">
+      <div class="hero-agent-chat-traffic-lights" aria-hidden="true">
+        <span class="hero-agent-chat-dot hero-agent-chat-dot--close"></span>
+        <span class="hero-agent-chat-dot hero-agent-chat-dot--minimize"></span>
+        <span class="hero-agent-chat-dot hero-agent-chat-dot--maximize"></span>
+      </div>
+      <span class="hero-agent-chat-header-title">Cursor</span>
+      <div class="hero-agent-chat-header-actions">
+        <button class="hero-agent-chat-icon-btn" type="button" tabindex="-1" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="hero-agent-chat-icon-btn" type="button" tabindex="-1" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="hero-agent-chat-icon-btn" type="button" tabindex="-1" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="3.5" cy="8" r="1" fill="currentColor"/>
+            <circle cx="8" cy="8" r="1" fill="currentColor"/>
+            <circle cx="12.5" cy="8" r="1" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-agent-chat-messages" data-messages>
+      <div class="hero-agent-chat-messages-ghost" data-messages-ghost-ask aria-hidden="true">
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--user">
+          <div class="hero-agent-chat-user-prompt hero-agent-chat-user-prompt--submitted">
+            <span class="hero-agent-chat-ask-badge">/herald-ask</span>
+            <span>{askQuestion}</span>
+          </div>
+        </div>
+
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--assistant">
+          <div class="hero-agent-chat-answer">
+            <p class="hero-agent-chat-answer-lead">
+              There are <span class="hero-agent-chat-answer-strong">3 server pods</span> in namespace{' '}
+              <span class="hero-agent-chat-inline-code">app</span>, all running:
+            </p>
+            <ul class="hero-agent-chat-pod-list">
+              {askPods.map((pod) => (
+                <li class="hero-agent-chat-pod-item">
+                  <code class="hero-agent-chat-pod">{pod}</code>
+                </li>
+              ))}
+            </ul>
+            <p class="hero-agent-chat-answer-footer">
+              Herald verified this with{' '}
+              <code class="hero-agent-chat-cmd">
+                <span class="hero-agent-chat-hl-cmd">kubectl</span>
+                <span> </span>
+                <span class="hero-agent-chat-hl-kw">get</span>
+                <span> </span>
+                <span class="hero-agent-chat-hl-kw">pods</span>
+                <span> </span>
+                <span class="hero-agent-chat-hl-flag">-n</span>
+                <span> </span>
+                <span class="hero-agent-chat-hl-arg">app</span>
+                <span> </span>
+                <span class="hero-agent-chat-hl-flag">--no-headers</span>
+              </code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-agent-chat-messages-ghost" data-messages-ghost-risks aria-hidden="true">
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--user">
+          <div class="hero-agent-chat-user-prompt hero-agent-chat-user-prompt--submitted">
+            <span class="hero-agent-chat-ask-badge">{risksCommand}</span>
+          </div>
+        </div>
+
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--assistant">
+          <div class="hero-agent-chat-answer">
+            <ul class="hero-agent-chat-risk-list">
+              {risksItems.map((risk) => (
+                <li class="hero-agent-chat-risk-item">
+                  <strong class="hero-agent-chat-risk-title">{risk.title}</strong>
+                  {': '}
+                  {'descriptionCode' in risk && risk.descriptionCode ? (
+                    <>
+                      The Slack{' '}
+                      <code class="hero-agent-chat-inline-code">feedback_added</code>
+                      {' flow is repeatedly failing to fetch Slack chat thread mappings after retries, with elevated error volume.'}
+                    </>
+                  ) : (
+                    risk.description
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-agent-chat-messages-ghost" data-messages-ghost-investigate aria-hidden="true">
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--user">
+          <div class="hero-agent-chat-user-prompt hero-agent-chat-user-prompt--submitted">
+            <span class="hero-agent-chat-ask-badge">{investigateCommand}</span>
+            <span>{investigateQuestion}</span>
+          </div>
+        </div>
+
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--assistant">
+          <div class="hero-agent-chat-answer">
+            <p class="hero-agent-chat-answer-lead">
+              Most likely cause: the Scout pod lost its long-lived{' '}
+              <code class="hero-agent-chat-inline-code">.scout_token</code>, then fell back to the one-time
+              bootstrap token from the <code class="hero-agent-chat-inline-code">scout-runllm</code> secret.
+              Herald found the Scout token directory is backed by{' '}
+              <code class="hero-agent-chat-inline-code">emptyDir</code>, so pod recreation can wipe the
+              long-lived token.
+            </p>
+            <p class="hero-agent-chat-evidence-heading">{investigateEvidenceHeading}</p>
+            <ul class="hero-agent-chat-evidence-list">
+              {investigateEvidenceItems.map((item) => (
+                <li class="hero-agent-chat-evidence-item">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-agent-chat-messages-live" data-messages-live>
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--user is-hidden" data-user-turn>
+          <div class="hero-agent-chat-user-prompt hero-agent-chat-user-prompt--submitted">
+            <span class="hero-agent-chat-ask-badge" data-user-badge>/herald-ask</span>
+            <span data-user-question></span>
+          </div>
+        </div>
+
+        <div class="hero-agent-chat-turn hero-agent-chat-turn--assistant is-hidden" data-assistant-turn>
+          <div class="hero-agent-chat-answer" data-answer aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-agent-chat-progress" aria-hidden="true">
+      <div class="hero-agent-chat-progress-fill" data-progress-fill></div>
+    </div>
+
+    <footer class="hero-agent-chat-composer">
+      <div class="hero-agent-chat-input" data-composer-input>
+        <div class="hero-agent-chat-input-field">
+          <div class="hero-agent-chat-composer-sizer" aria-hidden="true">
+            <span class="hero-agent-chat-ask-badge">{investigateCommand}</span>
+            <span>{investigateQuestion}</span>
+          </div>
+          <p class="hero-agent-chat-input-placeholder" data-composer-placeholder>Plan, search, build anything</p>
+          <div class="hero-agent-chat-composer-typing is-hidden" data-composer-typing>
+            <span class="hero-agent-chat-ask-badge" data-composer-badge>/herald-ask</span>
+            <span data-composer-text></span>
+            <span class="hero-agent-chat-cursor" data-composer-cursor aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="hero-agent-chat-input-toolbar">
+          <button class="hero-agent-chat-mode" type="button" tabindex="-1" aria-hidden="true">
+            <span class="hero-agent-chat-mode-infinity" aria-hidden="true">∞</span>
+            <span>Agent</span>
+            <svg class="hero-agent-chat-mode-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2.5 4l2.5 2.5L7.5 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="hero-agent-chat-input-actions">
+            <button class="hero-agent-chat-icon-btn hero-agent-chat-icon-btn--sm hero-agent-chat-at-btn" type="button" tabindex="-1" aria-hidden="true">
+              @
+            </button>
+            <button class="hero-agent-chat-icon-btn hero-agent-chat-icon-btn--sm" type="button" tabindex="-1" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="11" height="9" rx="1.25" stroke="currentColor" stroke-width="1.25"/>
+                <circle cx="5.75" cy="6.75" r="1" fill="currentColor"/>
+                <path d="M2.5 10.5l2.5-2 2 1.5 2.75-3 3.25 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="hero-agent-chat-send" type="button" tabindex="-1" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 12V4M8 4l-3 3M8 4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="hero-agent-chat-commands">
+    {slashCommands.map((command) => (
+      <button
+        class="hero-agent-chat-command"
+        type="button"
+        data-command={command}
+        aria-label={`Try ${command}`}
+      >
+        {command}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const ASK_QUESTION = 'how many server pods in namespace app';
+  const ASK_PODS = [
+    'server-8b658c569-dcrzd',
+    'server-8b658c569-frfmp',
+    'server-8b658c569-z6g5x',
+  ] as const;
+
+  const RISKS_COMMAND = '/herald-risks';
+  const RISKS_ITEMS = [
+    {
+      title: '401 errors in server: invalid or expired bootstrap token',
+      description:
+        'Server is repeatedly rejecting requests with HTTP 401 due to invalid or expired bootstrap tokens, which may block legitimate access.',
+    },
+    {
+      title: 'Slack feedback handler fails to map chat thread in server k8s',
+      description:
+        'The Slack feedback_added flow is repeatedly failing to fetch Slack chat thread mappings after retries, with elevated error volume.',
+      descriptionCode: ['feedback_added'],
+    },
+  ] as const;
+
+  const INVESTIGATE_COMMAND = '/herald-investigate';
+  const INVESTIGATE_QUESTION =
+    'what could be causing 401 errors in server: invalid or expired bootstrap token?';
+  const INVESTIGATE_SUMMARY =
+    'Most likely cause: the Scout pod lost its long-lived .scout_token, then fell back to the one-time bootstrap token from the scout-runllm secret. Herald found the Scout token directory is backed by emptyDir, so pod recreation can wipe the long-lived token.';
+  const INVESTIGATE_SUMMARY_CODE = ['.scout_token', 'scout-runllm', 'emptyDir'] as const;
+  const INVESTIGATE_EVIDENCE_HEADING = 'Key evidence Herald found:';
+  const INVESTIGATE_EVIDENCE_ITEMS = [
+    'Scout is retrying enrollment about once per minute and never establishes the long-lived WebSocket.',
+    'Code path indicates no time-based expiry; "expired" here likely means "not matching a pending registration" or "already used."',
+  ] as const;
+
+  const ANSWER_CHUNKS = [
+    { text: 'There are ' },
+    { text: '3 server pods', bold: true },
+    { text: ' in namespace ' },
+    { text: 'app', code: true },
+    { text: ', all running:' },
+  ] as const;
+
+  const TYPING_INTERVAL_MS = 32;
+  const STREAM_INTERVAL_MS = 16;
+  const SUBMIT_PAUSE_MS = 450;
+  const POD_REVEAL_MS = 140;
+  const RISK_REVEAL_MS = 180;
+  const EVIDENCE_REVEAL_MS = 180;
+  const DEMO_ADVANCE_MS = 3000;
+
+  type DemoKind = 'ask' | 'risks' | 'investigate';
+
+  const DEMO_SEQUENCE: DemoKind[] = ['risks', 'investigate', 'ask'];
+
+  const DEMO_COMMANDS = {
+    ask: '/herald-ask',
+    risks: RISKS_COMMAND,
+    investigate: INVESTIGATE_COMMAND,
+  } as const;
+
+  type DemoActive = () => boolean;
+
+  type DescriptionPart = { type: 'text' | 'code'; content: string };
+
+  function sleepSteps(ms: number) {
+    return Math.max(1, Math.round(ms / STREAM_INTERVAL_MS));
+  }
+
+  function descriptionPartChars(parts: DescriptionPart[]) {
+    return parts.reduce((sum, part) => sum + part.content.length, 0);
+  }
+
+  function estimateAskSteps() {
+    const leadChars = ANSWER_CHUNKS.reduce((sum, chunk) => sum + chunk.text.length, 0);
+    const footerPrefix = 'Herald verified this with ';
+
+    return (
+      ASK_QUESTION.length +
+      sleepSteps(SUBMIT_PAUSE_MS) +
+      sleepSteps(280) +
+      leadChars +
+      ASK_PODS.length * sleepSteps(POD_REVEAL_MS) +
+      footerPrefix.length +
+      KUBECTL_FULL.length
+    );
+  }
+
+  function estimateRisksSteps() {
+    let total = sleepSteps(SUBMIT_PAUSE_MS) + sleepSteps(280);
+
+    for (const risk of RISKS_ITEMS) {
+      total += risk.title.length;
+      total += descriptionPartChars(
+        buildDescriptionParts(
+          risk.description,
+          'descriptionCode' in risk ? risk.descriptionCode : [],
+        ),
+      );
+      total += sleepSteps(RISK_REVEAL_MS);
+    }
+
+    return total;
+  }
+
+  function estimateInvestigateSteps() {
+    const summaryParts = buildDescriptionParts(INVESTIGATE_SUMMARY, INVESTIGATE_SUMMARY_CODE);
+    let total =
+      INVESTIGATE_QUESTION.length + sleepSteps(SUBMIT_PAUSE_MS) + sleepSteps(280) + descriptionPartChars(summaryParts);
+
+    total += sleepSteps(280) + INVESTIGATE_EVIDENCE_HEADING.length;
+
+    for (const evidence of INVESTIGATE_EVIDENCE_ITEMS) {
+      total += evidence.length + sleepSteps(EVIDENCE_REVEAL_MS);
+    }
+
+    return total;
+  }
+
+  function estimateDemoSteps(kind: DemoKind) {
+    switch (kind) {
+      case 'ask':
+        return estimateAskSteps();
+      case 'risks':
+        return estimateRisksSteps();
+      case 'investigate':
+        return estimateInvestigateSteps();
+    }
+  }
+
+  class DemoProgressBar {
+    private fill: HTMLElement | null;
+    private total: number;
+    private current = 0;
+
+    constructor(root: HTMLElement, total: number) {
+      this.fill = root.querySelector<HTMLElement>('[data-progress-fill]');
+      this.total = Math.max(1, total);
+      root.classList.add('is-progressing');
+      this.render();
+    }
+
+    advance(steps = 1) {
+      this.current = Math.min(this.total, this.current + steps);
+      this.render();
+    }
+
+    complete() {
+      this.current = this.total;
+      this.render();
+    }
+
+    private render() {
+      if (!this.fill) return;
+      this.fill.style.transform = `scaleX(${this.current / this.total})`;
+    }
+  }
+
+  function beginDemo(root: HTMLElement): DemoActive {
+    const generation = String(Number(root.dataset.demoGeneration ?? 0) + 1);
+    root.dataset.demoGeneration = generation;
+    return () => root.dataset.demoGeneration === generation;
+  }
+
+  function finishDemo(root: HTMLElement, isActive: DemoActive) {
+    root.dataset.animating = 'false';
+    root.classList.remove('is-animating');
+    if (!isActive()) return;
+    root.dataset.completed = 'true';
+    root.classList.add('is-completed');
+  }
+
+  async function sleep(
+    ms: number,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+    steps?: number,
+  ) {
+    const stepCount = steps ?? sleepSteps(ms);
+    const stepMs = ms / stepCount;
+
+    for (let i = 0; i < stepCount; i += 1) {
+      if (!isActive()) return;
+      progress?.advance(1);
+      await new Promise<void>((resolve) => {
+        window.setTimeout(resolve, Math.max(0, stepMs));
+      });
+    }
+  }
+
+  function createStyledSpan(text: string, kind: 'bold' | 'code') {
+    const el = document.createElement('span');
+    el.className = kind === 'bold' ? 'hero-agent-chat-answer-strong' : 'hero-agent-chat-inline-code';
+    el.textContent = text;
+    return el;
+  }
+
+  type KubectlToken = { text: string; kind: 'cmd' | 'kw' | 'flag' | 'arg' | 'plain' };
+
+  const KUBECTL_TOKENS: KubectlToken[] = [
+    { text: 'kubectl', kind: 'cmd' },
+    { text: ' ', kind: 'plain' },
+    { text: 'get', kind: 'kw' },
+    { text: ' ', kind: 'plain' },
+    { text: 'pods', kind: 'kw' },
+    { text: ' ', kind: 'plain' },
+    { text: '-n', kind: 'flag' },
+    { text: ' ', kind: 'plain' },
+    { text: 'app', kind: 'arg' },
+    { text: ' ', kind: 'plain' },
+    { text: '--no-headers', kind: 'flag' },
+  ];
+
+  const KUBECTL_FULL = KUBECTL_TOKENS.map((t) => t.text).join('');
+
+  function renderKubectlCommand(visibleLength: number) {
+    const frag = document.createDocumentFragment();
+    let pos = 0;
+
+    for (const token of KUBECTL_TOKENS) {
+      const tokenStart = pos;
+      pos += token.text.length;
+
+      if (visibleLength <= tokenStart) break;
+
+      const slice = token.text.slice(0, Math.min(token.text.length, visibleLength - tokenStart));
+
+      if (token.kind === 'plain') {
+        frag.appendChild(document.createTextNode(slice));
+        continue;
+      }
+
+      const span = document.createElement('span');
+      span.className = `hero-agent-chat-hl-${token.kind}`;
+      span.textContent = slice;
+      frag.appendChild(span);
+    }
+
+    return frag;
+  }
+
+  async function typeText(
+    target: HTMLElement,
+    text: string,
+    intervalMs: number,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    for (let i = 1; i <= text.length; i += 1) {
+      if (!isActive()) return;
+      target.textContent = text.slice(0, i);
+      progress?.advance(1);
+      await sleep(intervalMs, isActive);
+    }
+  }
+
+  async function streamKubectlCommand(
+    codeEl: HTMLElement,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    for (let i = 1; i <= KUBECTL_FULL.length; i += 1) {
+      if (!isActive()) return;
+      codeEl.replaceChildren(renderKubectlCommand(i));
+      progress?.advance(1);
+      await sleep(STREAM_INTERVAL_MS, isActive);
+    }
+  }
+
+  async function streamAnswer(
+    answerEl: HTMLElement,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    const lead = document.createElement('p');
+    lead.className = 'hero-agent-chat-answer-lead';
+    answerEl.appendChild(lead);
+
+    type AnswerPart = { type: 'text' | 'bold' | 'code'; content: string };
+    const parts: AnswerPart[] = [];
+
+    const renderLead = () => {
+      lead.replaceChildren();
+      for (const part of parts) {
+        if (part.type === 'text') {
+          lead.appendChild(document.createTextNode(part.content));
+        } else {
+          lead.appendChild(createStyledSpan(part.content, part.type));
+        }
+      }
+    };
+
+    for (const chunk of ANSWER_CHUNKS) {
+      if (!isActive()) return;
+      const part: AnswerPart = {
+        type: chunk.bold ? 'bold' : chunk.code ? 'code' : 'text',
+        content: '',
+      };
+      parts.push(part);
+
+      for (let i = 1; i <= chunk.text.length; i += 1) {
+        if (!isActive()) return;
+        part.content = chunk.text.slice(0, i);
+        renderLead();
+        progress?.advance(1);
+        await sleep(STREAM_INTERVAL_MS, isActive);
+      }
+    }
+
+    const podList = document.createElement('ul');
+    podList.className = 'hero-agent-chat-pod-list';
+    answerEl.appendChild(podList);
+
+    for (const pod of ASK_PODS) {
+      if (!isActive()) return;
+      const item = document.createElement('li');
+      item.className = 'hero-agent-chat-pod-item';
+      const pill = document.createElement('code');
+      pill.className = 'hero-agent-chat-pod';
+      pill.textContent = pod;
+      item.appendChild(pill);
+      podList.appendChild(item);
+      await sleep(POD_REVEAL_MS, isActive, progress, sleepSteps(POD_REVEAL_MS));
+    }
+
+    const footer = document.createElement('p');
+    footer.className = 'hero-agent-chat-answer-footer';
+    answerEl.appendChild(footer);
+
+    const footerPrefix = 'Herald verified this with ';
+
+    for (let i = 1; i <= footerPrefix.length; i += 1) {
+      if (!isActive()) return;
+      footer.textContent = footerPrefix.slice(0, i);
+      progress?.advance(1);
+      await sleep(STREAM_INTERVAL_MS, isActive);
+    }
+
+    const code = document.createElement('code');
+    code.className = 'hero-agent-chat-cmd';
+    footer.appendChild(code);
+    await streamKubectlCommand(code, isActive, progress);
+
+    if (!isActive()) return;
+    footer.appendChild(document.createTextNode('.'));
+  }
+
+  function buildDescriptionParts(
+    description: string,
+    codeTokens: readonly string[] = [],
+  ): DescriptionPart[] {
+    if (codeTokens.length === 0) {
+      return [{ type: 'text', content: description }];
+    }
+
+    const parts: DescriptionPart[] = [];
+    let remaining = description;
+
+    for (const token of codeTokens) {
+      const index = remaining.indexOf(token);
+      if (index === -1) continue;
+
+      if (index > 0) {
+        parts.push({ type: 'text', content: remaining.slice(0, index) });
+      }
+
+      parts.push({ type: 'code', content: token });
+      remaining = remaining.slice(index + token.length);
+    }
+
+    if (remaining) {
+      parts.push({ type: 'text', content: remaining });
+    }
+
+    return parts;
+  }
+
+  function renderDescription(el: HTMLElement, parts: DescriptionPart[]) {
+    el.replaceChildren();
+
+    for (const part of parts) {
+      if (part.type === 'text') {
+        el.appendChild(document.createTextNode(part.content));
+      } else {
+        const code = document.createElement('code');
+        code.className = 'hero-agent-chat-inline-code';
+        code.textContent = part.content;
+        el.appendChild(code);
+      }
+    }
+  }
+
+  async function streamDescription(
+    el: HTMLElement,
+    parts: DescriptionPart[],
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    const rendered: DescriptionPart[] = [];
+
+    for (const part of parts) {
+      if (!isActive()) return;
+      const current: DescriptionPart = { type: part.type, content: '' };
+      rendered.push(current);
+
+      for (let i = 1; i <= part.content.length; i += 1) {
+        if (!isActive()) return;
+        current.content = part.content.slice(0, i);
+        renderDescription(el, rendered);
+        progress?.advance(1);
+        await sleep(STREAM_INTERVAL_MS, isActive);
+      }
+    }
+  }
+
+  async function streamRisksAnswer(
+    answerEl: HTMLElement,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    const list = document.createElement('ul');
+    list.className = 'hero-agent-chat-risk-list';
+    answerEl.appendChild(list);
+
+    for (const risk of RISKS_ITEMS) {
+      if (!isActive()) return;
+      const item = document.createElement('li');
+      item.className = 'hero-agent-chat-risk-item';
+      list.appendChild(item);
+
+      const title = document.createElement('strong');
+      title.className = 'hero-agent-chat-risk-title';
+      item.appendChild(title);
+
+      for (let i = 1; i <= risk.title.length; i += 1) {
+        if (!isActive()) return;
+        title.textContent = risk.title.slice(0, i);
+        progress?.advance(1);
+        await sleep(STREAM_INTERVAL_MS, isActive);
+      }
+
+      item.appendChild(document.createTextNode(': '));
+
+      const desc = document.createElement('span');
+      item.appendChild(desc);
+
+      const descParts = buildDescriptionParts(
+        risk.description,
+        'descriptionCode' in risk ? risk.descriptionCode : [],
+      );
+
+      await streamDescription(desc, descParts, isActive, progress);
+      if (!isActive()) return;
+      await sleep(RISK_REVEAL_MS, isActive, progress, sleepSteps(RISK_REVEAL_MS));
+    }
+  }
+
+  async function streamInvestigateAnswer(
+    answerEl: HTMLElement,
+    isActive: DemoActive = () => true,
+    progress?: DemoProgressBar,
+  ) {
+    const summary = document.createElement('p');
+    summary.className = 'hero-agent-chat-answer-lead';
+    answerEl.appendChild(summary);
+
+    const summaryParts = buildDescriptionParts(INVESTIGATE_SUMMARY, INVESTIGATE_SUMMARY_CODE);
+    await streamDescription(summary, summaryParts, isActive, progress);
+    if (!isActive()) return;
+
+    await sleep(280, isActive, progress, sleepSteps(280));
+    if (!isActive()) return;
+
+    const heading = document.createElement('p');
+    heading.className = 'hero-agent-chat-evidence-heading';
+    answerEl.appendChild(heading);
+
+    for (let i = 1; i <= INVESTIGATE_EVIDENCE_HEADING.length; i += 1) {
+      if (!isActive()) return;
+      heading.textContent = INVESTIGATE_EVIDENCE_HEADING.slice(0, i);
+      progress?.advance(1);
+      await sleep(STREAM_INTERVAL_MS, isActive);
+    }
+
+    const list = document.createElement('ul');
+    list.className = 'hero-agent-chat-evidence-list';
+    answerEl.appendChild(list);
+
+    for (const evidence of INVESTIGATE_EVIDENCE_ITEMS) {
+      if (!isActive()) return;
+      const item = document.createElement('li');
+      item.className = 'hero-agent-chat-evidence-item';
+      list.appendChild(item);
+
+      for (let i = 1; i <= evidence.length; i += 1) {
+        if (!isActive()) return;
+        item.textContent = evidence.slice(0, i);
+        progress?.advance(1);
+        await sleep(STREAM_INTERVAL_MS, isActive);
+      }
+
+      if (!isActive()) return;
+      await sleep(EVIDENCE_REVEAL_MS, isActive, progress, sleepSteps(EVIDENCE_REVEAL_MS));
+    }
+  }
+
+  function resetDemoState(root: HTMLElement, kind: DemoKind) {
+    root.dataset.completed = 'false';
+    root.classList.remove('is-completed', 'is-submitted', 'is-typing');
+    root.dataset.demo = kind;
+
+    const messagesLive = root.querySelector<HTMLElement>('[data-messages-live]');
+    const userTurn = root.querySelector<HTMLElement>('[data-user-turn]');
+    const userBadge = root.querySelector<HTMLElement>('[data-user-badge]');
+    const userQuestion = root.querySelector<HTMLElement>('[data-user-question]');
+    const assistantTurn = root.querySelector<HTMLElement>('[data-assistant-turn]');
+    const answerEl = root.querySelector<HTMLElement>('[data-answer]');
+    const composerPlaceholder = root.querySelector<HTMLElement>('[data-composer-placeholder]');
+    const composerTyping = root.querySelector<HTMLElement>('[data-composer-typing]');
+    const composerBadge = root.querySelector<HTMLElement>('[data-composer-badge]');
+    const composerText = root.querySelector<HTMLElement>('[data-composer-text]');
+    const composerCursor = root.querySelector<HTMLElement>('[data-composer-cursor]');
+
+    messagesLive?.classList.add('is-active');
+    answerEl?.replaceChildren();
+    userQuestion && (userQuestion.textContent = '');
+    composerText && (composerText.textContent = '');
+    userTurn?.classList.add('is-hidden');
+    assistantTurn?.classList.add('is-hidden');
+    composerPlaceholder?.classList.remove('is-hidden');
+    composerTyping?.classList.add('is-hidden');
+    composerCursor?.classList.remove('is-hidden');
+
+    const command = DEMO_COMMANDS[kind];
+    if (userBadge) userBadge.textContent = command;
+    if (composerBadge) composerBadge.textContent = command;
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-command]')) {
+      button.classList.toggle('is-active', button.dataset.command === command);
+    }
+  }
+
+  async function runAskDemo(root: HTMLElement) {
+    const isActive = beginDemo(root);
+    const progress = new DemoProgressBar(root, estimateDemoSteps('ask'));
+    root.dataset.animating = 'true';
+    root.classList.add('is-animating');
+    resetDemoState(root, 'ask');
+
+    const composerInput = root.querySelector<HTMLElement>('[data-composer-input]');
+    const composerPlaceholder = root.querySelector<HTMLElement>('[data-composer-placeholder]');
+    const composerTyping = root.querySelector<HTMLElement>('[data-composer-typing]');
+    const composerText = root.querySelector<HTMLElement>('[data-composer-text]');
+    const composerCursor = root.querySelector<HTMLElement>('[data-composer-cursor]');
+    const userTurn = root.querySelector<HTMLElement>('[data-user-turn]');
+    const userQuestion = root.querySelector<HTMLElement>('[data-user-question]');
+    const assistantTurn = root.querySelector<HTMLElement>('[data-assistant-turn]');
+    const answerEl = root.querySelector<HTMLElement>('[data-answer]');
+
+    if (
+      !composerInput ||
+      !composerPlaceholder ||
+      !composerTyping ||
+      !composerText ||
+      !userTurn ||
+      !userQuestion ||
+      !assistantTurn ||
+      !answerEl
+    ) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    root.classList.add('is-typing');
+
+    composerPlaceholder.classList.add('is-hidden');
+    composerTyping.classList.remove('is-hidden');
+
+    await typeText(composerText, ASK_QUESTION, TYPING_INTERVAL_MS, isActive, progress);
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    composerCursor?.classList.add('is-hidden');
+    await sleep(SUBMIT_PAUSE_MS, isActive, progress, sleepSteps(SUBMIT_PAUSE_MS));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    composerTyping.classList.add('is-hidden');
+    composerPlaceholder.classList.remove('is-hidden');
+    root.classList.remove('is-typing');
+    root.classList.add('is-submitted');
+
+    userQuestion.textContent = ASK_QUESTION;
+    userTurn.classList.remove('is-hidden');
+
+    await sleep(280, isActive, progress, sleepSteps(280));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    assistantTurn.classList.remove('is-hidden');
+    await streamAnswer(answerEl, isActive, progress);
+
+    progress.complete();
+    finishDemo(root, isActive);
+  }
+
+  async function runRisksDemo(root: HTMLElement) {
+    const isActive = beginDemo(root);
+    const progress = new DemoProgressBar(root, estimateDemoSteps('risks'));
+    root.dataset.animating = 'true';
+    root.classList.add('is-animating');
+    resetDemoState(root, 'risks');
+
+    const composerInput = root.querySelector<HTMLElement>('[data-composer-input]');
+    const composerPlaceholder = root.querySelector<HTMLElement>('[data-composer-placeholder]');
+    const composerTyping = root.querySelector<HTMLElement>('[data-composer-typing]');
+    const composerCursor = root.querySelector<HTMLElement>('[data-composer-cursor]');
+    const userTurn = root.querySelector<HTMLElement>('[data-user-turn]');
+    const userQuestion = root.querySelector<HTMLElement>('[data-user-question]');
+    const assistantTurn = root.querySelector<HTMLElement>('[data-assistant-turn]');
+    const answerEl = root.querySelector<HTMLElement>('[data-answer]');
+
+    if (
+      !composerInput ||
+      !composerPlaceholder ||
+      !composerTyping ||
+      !userTurn ||
+      !userQuestion ||
+      !assistantTurn ||
+      !answerEl
+    ) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    root.classList.add('is-typing');
+
+    composerPlaceholder.classList.add('is-hidden');
+    composerTyping.classList.remove('is-hidden');
+
+    await sleep(SUBMIT_PAUSE_MS, isActive, progress, sleepSteps(SUBMIT_PAUSE_MS));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    composerCursor?.classList.add('is-hidden');
+    composerTyping.classList.add('is-hidden');
+    composerPlaceholder.classList.remove('is-hidden');
+    root.classList.remove('is-typing');
+    root.classList.add('is-submitted');
+
+    userQuestion.textContent = '';
+    userTurn.classList.remove('is-hidden');
+
+    await sleep(280, isActive, progress, sleepSteps(280));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    assistantTurn.classList.remove('is-hidden');
+    await streamRisksAnswer(answerEl, isActive, progress);
+
+    progress.complete();
+    finishDemo(root, isActive);
+  }
+
+  async function runInvestigateDemo(root: HTMLElement) {
+    const isActive = beginDemo(root);
+    const progress = new DemoProgressBar(root, estimateDemoSteps('investigate'));
+    root.dataset.animating = 'true';
+    root.classList.add('is-animating');
+    resetDemoState(root, 'investigate');
+
+    const composerInput = root.querySelector<HTMLElement>('[data-composer-input]');
+    const composerPlaceholder = root.querySelector<HTMLElement>('[data-composer-placeholder]');
+    const composerTyping = root.querySelector<HTMLElement>('[data-composer-typing]');
+    const composerText = root.querySelector<HTMLElement>('[data-composer-text]');
+    const composerCursor = root.querySelector<HTMLElement>('[data-composer-cursor]');
+    const userTurn = root.querySelector<HTMLElement>('[data-user-turn]');
+    const userQuestion = root.querySelector<HTMLElement>('[data-user-question]');
+    const assistantTurn = root.querySelector<HTMLElement>('[data-assistant-turn]');
+    const answerEl = root.querySelector<HTMLElement>('[data-answer]');
+
+    if (
+      !composerInput ||
+      !composerPlaceholder ||
+      !composerTyping ||
+      !composerText ||
+      !userTurn ||
+      !userQuestion ||
+      !assistantTurn ||
+      !answerEl
+    ) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    root.classList.add('is-typing');
+
+    composerPlaceholder.classList.add('is-hidden');
+    composerTyping.classList.remove('is-hidden');
+
+    await typeText(composerText, INVESTIGATE_QUESTION, TYPING_INTERVAL_MS, isActive, progress);
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    composerCursor?.classList.add('is-hidden');
+    await sleep(SUBMIT_PAUSE_MS, isActive, progress, sleepSteps(SUBMIT_PAUSE_MS));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    composerTyping.classList.add('is-hidden');
+    composerPlaceholder.classList.remove('is-hidden');
+    root.classList.remove('is-typing');
+    root.classList.add('is-submitted');
+
+    userQuestion.textContent = INVESTIGATE_QUESTION;
+    userTurn.classList.remove('is-hidden');
+
+    await sleep(280, isActive, progress, sleepSteps(280));
+    if (!isActive()) {
+      finishDemo(root, isActive);
+      return;
+    }
+
+    assistantTurn.classList.remove('is-hidden');
+    await streamInvestigateAnswer(answerEl, isActive, progress);
+
+    progress.complete();
+    finishDemo(root, isActive);
+  }
+
+  type DemoRunner = (root: HTMLElement) => Promise<void>;
+
+  const DEMO_RUNNERS: Record<DemoKind, DemoRunner> = {
+    ask: runAskDemo,
+    risks: runRisksDemo,
+    investigate: runInvestigateDemo,
+  };
+
+  async function runDemo(root: HTMLElement, kind: DemoKind) {
+    await DEMO_RUNNERS[kind](root);
+  }
+
+  async function runDemoCycle(root: HTMLElement) {
+    for (let i = 0; ; i += 1) {
+      await DEMO_RUNNERS[DEMO_SEQUENCE[i % DEMO_SEQUENCE.length]](root);
+      await sleep(DEMO_ADVANCE_MS);
+    }
+  }
+
+  const roots = document.querySelectorAll<HTMLElement>('[data-hero-agent-chat]');
+
+  for (const root of roots) {
+    const askButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-ask"]');
+    askButton?.addEventListener('click', () => {
+      void runDemo(root, 'ask');
+    });
+
+    const risksButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-risks"]');
+    risksButton?.addEventListener('click', () => {
+      void runDemo(root, 'risks');
+    });
+
+    const investigateButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-investigate"]');
+    investigateButton?.addEventListener('click', () => {
+      void runDemo(root, 'investigate');
+    });
+
+    void runDemoCycle(root);
+  }
+</script>
+
+<style>
+  .hero-agent-chat {
+    --agent-bg: var(--surface-raised);
+    --agent-surface: var(--surface-base);
+    --agent-border: var(--border-subtle);
+    --agent-border-strong: var(--border-default);
+    --agent-text: var(--text-primary);
+    --agent-text-secondary: var(--text-secondary);
+    --agent-text-tertiary: var(--text-tertiary);
+    --agent-input-bg: var(--surface-base);
+    --agent-pill-bg: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    --agent-send-bg: var(--text-primary);
+    --agent-send-fg: var(--surface-raised);
+    --agent-ask-badge-bg: var(--brand-highlight-orange-bg);
+    --agent-ask-badge-fg: var(--brand-highlight-orange);
+    --agent-pod-bg: color-mix(in srgb, var(--text-primary) 8%, transparent);
+
+    box-sizing: border-box;
+    width: min(100%, calc(17 * var(--sp-10) * 1.1));
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hero-agent-chat {
+      color-scheme: dark;
+    }
+  }
+
+  .hero-agent-chat-frame {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--agent-border-strong);
+    border-radius: 10px;
+    background: var(--agent-bg);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hero-agent-chat-frame {
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.35),
+        0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  .hero-agent-chat-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 28px;
+    padding-block: 6px;
+    padding-inline: var(--sp-3);
+    border-bottom: 1px solid var(--agent-border);
+    background: var(--agent-surface);
+  }
+
+  .hero-agent-chat-traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-self: start;
+  }
+
+  .hero-agent-chat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+  }
+
+  .hero-agent-chat-dot--close {
+    background: #ff5f57;
+  }
+
+  .hero-agent-chat-dot--minimize {
+    background: #febc2e;
+  }
+
+  .hero-agent-chat-dot--maximize {
+    background: #28c840;
+  }
+
+  .hero-agent-chat-header-title {
+    justify-self: center;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--agent-text-secondary);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .hero-agent-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    justify-self: end;
+  }
+
+  .hero-agent-chat-header-actions .hero-agent-chat-icon-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero-agent-chat-header-actions .hero-agent-chat-icon-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-agent-chat-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--agent-text-secondary);
+    cursor: default;
+  }
+
+  .hero-agent-chat-icon-btn--sm {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-agent-chat-messages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+    padding: var(--sp-4) var(--sp-4) var(--sp-3);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .hero-agent-chat-messages-ghost,
+  .hero-agent-chat-messages-live {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .hero-agent-chat-messages-ghost,
+  .hero-agent-chat-messages-live {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+
+  .hero-agent-chat-messages-ghost {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-agent-chat-messages-live:not(.is-active) {
+    display: none;
+  }
+
+  .hero-agent-chat-turn {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-agent-chat-turn.is-hidden,
+  .hero-agent-chat-composer-typing.is-hidden,
+  .hero-agent-chat-input-placeholder.is-hidden,
+  .hero-agent-chat-cursor.is-hidden {
+    display: none;
+  }
+
+  .hero-agent-chat-user-prompt {
+    color: var(--agent-text);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-agent-chat-user-prompt--submitted {
+    padding: 10px 12px;
+    border: 1px solid var(--agent-border-strong);
+    border-radius: 10px;
+    background: var(--agent-input-bg);
+  }
+
+  .hero-agent-chat.is-submitted .hero-agent-chat-input,
+  .hero-agent-chat.is-completed .hero-agent-chat-input {
+    border-color: var(--agent-border);
+    background: color-mix(in srgb, var(--agent-input-bg) 70%, var(--agent-bg));
+  }
+
+  .hero-agent-chat.is-submitted .hero-agent-chat-composer,
+  .hero-agent-chat.is-completed .hero-agent-chat-composer {
+    background: var(--agent-surface);
+  }
+
+  .hero-agent-chat-ask-badge {
+    display: inline-block;
+    vertical-align: baseline;
+    margin-right: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--agent-ask-badge-bg);
+    color: var(--agent-ask-badge-fg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-agent-chat-composer-typing {
+    min-height: 20px;
+    color: var(--agent-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-agent-chat-composer-typing [data-composer-text],
+  .hero-agent-chat-user-prompt [data-user-question] {
+    display: inline;
+  }
+
+  .hero-agent-chat-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 1px;
+    background: var(--agent-text);
+    opacity: 0.65;
+    animation: hero-agent-chat-blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes hero-agent-chat-blink {
+    50% { opacity: 0; }
+  }
+
+  /* JS-rendered answer nodes — :global so scoped styles apply after streaming */
+  .hero-agent-chat-answer :global(.hero-agent-chat-answer-lead),
+  .hero-agent-chat-answer :global(.hero-agent-chat-answer-footer) {
+    margin: 0;
+    color: var(--agent-text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-answer-footer) {
+    margin-top: var(--sp-4);
+    color: var(--agent-text-secondary);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-answer-strong) {
+    font-weight: 600;
+    color: var(--agent-text);
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-inline-code) {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--agent-pod-bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-pod-list) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-risk-list) {
+    margin: 0;
+    padding-left: 1.35em;
+    list-style: disc;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-risk-item) {
+    margin: 0 0 var(--sp-3);
+    padding-left: 0.15em;
+    color: var(--agent-text);
+    font-size: 13px;
+    line-height: 1.6;
+    animation: hero-agent-chat-pod-in 0.22s var(--ease-default) both;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-risk-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-risk-title) {
+    font-weight: 600;
+    color: var(--agent-text);
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-evidence-heading) {
+    margin: var(--sp-4) 0 var(--sp-3);
+    color: var(--agent-text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-evidence-list) {
+    margin: 0;
+    padding-left: 1.35em;
+    list-style: disc;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-evidence-item) {
+    margin: 0 0 var(--sp-3);
+    padding-left: 0.15em;
+    color: var(--agent-text);
+    font-size: 13px;
+    line-height: 1.6;
+    animation: hero-agent-chat-pod-in 0.22s var(--ease-default) both;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-evidence-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-pod-item) {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-pod) {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid var(--agent-border);
+    border-radius: 6px;
+    background: var(--agent-pod-bg);
+    color: var(--agent-text);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    animation: hero-agent-chat-pod-in 0.22s var(--ease-default) both;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-cmd) {
+    display: inline;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-hl-cmd) {
+    color: var(--brand-highlight-purple);
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-hl-kw) {
+    color: var(--signal-green-fg);
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-hl-flag) {
+    color: var(--signal-amber-fg);
+  }
+
+  .hero-agent-chat-answer :global(.hero-agent-chat-hl-arg) {
+    color: var(--brand-highlight-orange);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hero-agent-chat-answer :global(.hero-agent-chat-hl-cmd) {
+      color: #c4b5fd;
+    }
+
+    .hero-agent-chat-answer :global(.hero-agent-chat-hl-kw) {
+      color: #6ee7a0;
+    }
+
+    .hero-agent-chat-answer :global(.hero-agent-chat-hl-flag) {
+      color: #fbbf24;
+    }
+
+    .hero-agent-chat-answer :global(.hero-agent-chat-hl-arg) {
+      color: #fb923c;
+    }
+  }
+
+  @keyframes hero-agent-chat-pod-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .hero-agent-chat-progress {
+    height: 2px;
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.25s var(--ease-default);
+  }
+
+  .hero-agent-chat.is-progressing .hero-agent-chat-progress,
+  .hero-agent-chat.is-completed .hero-agent-chat-progress {
+    opacity: 1;
+  }
+
+  .hero-agent-chat-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+
+  .hero-agent-chat-composer {
+    padding: var(--sp-3) var(--sp-3) var(--sp-3);
+    border-top: 1px solid var(--agent-border);
+    background: var(--agent-bg);
+  }
+
+  .hero-agent-chat-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: 10px 12px 8px;
+    border: 1px solid var(--agent-border-strong);
+    border-radius: 10px;
+    background: var(--agent-input-bg);
+  }
+
+  .hero-agent-chat-input-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero-agent-chat-composer-sizer,
+  .hero-agent-chat-input-placeholder,
+  .hero-agent-chat-composer-typing {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .hero-agent-chat-composer-sizer {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+    min-height: 20px;
+    color: var(--agent-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-agent-chat-input-placeholder {
+    margin: 0;
+    min-height: 20px;
+    color: var(--agent-text-tertiary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .hero-agent-chat-input-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  .hero-agent-chat-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px 4px 6px;
+    border: none;
+    border-radius: 999px;
+    background: var(--agent-pill-bg);
+    color: var(--agent-text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1;
+    cursor: default;
+  }
+
+  .hero-agent-chat-mode-infinity {
+    font-size: 14px;
+    line-height: 1;
+    color: var(--agent-text-secondary);
+  }
+
+  .hero-agent-chat-at-btn {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .hero-agent-chat-mode-chevron {
+    color: var(--agent-text-tertiary);
+  }
+
+  .hero-agent-chat-input-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .hero-agent-chat-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 2px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--agent-send-bg);
+    color: var(--agent-send-fg);
+    cursor: default;
+  }
+
+  .hero-agent-chat-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    padding-inline: var(--sp-1);
+  }
+
+  .hero-agent-chat-command {
+    padding: 6px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      background var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-agent-chat-command:hover {
+    color: var(--text-secondary);
+    border-color: var(--border-default);
+    background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  }
+
+  .hero-agent-chat-command:focus-visible {
+    outline: 2px solid var(--brand-cta);
+    outline-offset: 2px;
+  }
+
+  .hero-agent-chat-command.is-active {
+    color: var(--text-secondary);
+    border-color: var(--border-default);
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  }
+
+  @media (max-width: 768px) {
+    .hero-agent-chat {
+      width: 100%;
+      max-width: none;
+    }
+
+    .hero-agent-chat-commands {
+      justify-content: center;
+    }
+  }
+</style>
