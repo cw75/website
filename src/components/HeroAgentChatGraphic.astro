@@ -1003,36 +1003,81 @@ const investigateEvidenceItems = [
     investigate: runInvestigateDemo,
   };
 
-  async function runDemo(root: HTMLElement, kind: DemoKind) {
-    await DEMO_RUNNERS[kind](root);
+  function interruptDemo(root: HTMLElement) {
+    const generation = String(Number(root.dataset.demoGeneration ?? 0) + 1);
+    root.dataset.demoGeneration = generation;
   }
 
-  async function runDemoCycle(root: HTMLElement) {
-    for (let i = 0; ; i += 1) {
-      await DEMO_RUNNERS[DEMO_SEQUENCE[i % DEMO_SEQUENCE.length]](root);
-      await sleep(DEMO_ADVANCE_MS);
+  function createDemoCycleController(root: HTMLElement) {
+    let cycleToken = 0;
+    let nextIndex = 0;
+    let pendingKind: DemoKind | null = null;
+
+    async function waitAdvance(expectedToken: number) {
+      const end = Date.now() + DEMO_ADVANCE_MS;
+
+      while (Date.now() < end) {
+        if (cycleToken !== expectedToken) return false;
+        await new Promise<void>((resolve) => {
+          window.setTimeout(resolve, Math.min(50, end - Date.now()));
+        });
+      }
+
+      return cycleToken === expectedToken;
     }
+
+    async function runLoop() {
+      while (true) {
+        const token = cycleToken;
+        const kind = pendingKind ?? DEMO_SEQUENCE[nextIndex % DEMO_SEQUENCE.length];
+
+        if (pendingKind !== null) {
+          nextIndex = (DEMO_SEQUENCE.indexOf(pendingKind) + 1) % DEMO_SEQUENCE.length;
+          pendingKind = null;
+        }
+
+        await DEMO_RUNNERS[kind](root);
+
+        if (cycleToken !== token) continue;
+
+        nextIndex = (DEMO_SEQUENCE.indexOf(kind) + 1) % DEMO_SEQUENCE.length;
+
+        const advanced = await waitAdvance(token);
+        if (!advanced) continue;
+      }
+    }
+
+    function selectDemo(kind: DemoKind) {
+      pendingKind = kind;
+      nextIndex = (DEMO_SEQUENCE.indexOf(kind) + 1) % DEMO_SEQUENCE.length;
+      cycleToken += 1;
+      interruptDemo(root);
+    }
+
+    return { runLoop, selectDemo };
   }
 
   const roots = document.querySelectorAll<HTMLElement>('[data-hero-agent-chat]');
 
   for (const root of roots) {
+    const controller = createDemoCycleController(root);
+
     const askButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-ask"]');
     askButton?.addEventListener('click', () => {
-      void runDemo(root, 'ask');
+      controller.selectDemo('ask');
     });
 
     const risksButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-risks"]');
     risksButton?.addEventListener('click', () => {
-      void runDemo(root, 'risks');
+      controller.selectDemo('risks');
     });
 
     const investigateButton = root.querySelector<HTMLButtonElement>('[data-command="/herald-investigate"]');
     investigateButton?.addEventListener('click', () => {
-      void runDemo(root, 'investigate');
+      controller.selectDemo('investigate');
     });
 
-    void runDemoCycle(root);
+    void controller.runLoop();
   }
 </script>
 
