@@ -13,6 +13,8 @@ type SanityProgram = {
   sponsor?: {
     name?: string;
     logo?: unknown;
+    logoLight?: unknown;
+    logoDark?: unknown;
   } | null;
   promotionalAmount: {
     amount: number;
@@ -26,9 +28,18 @@ type SanityProgram = {
 function mapSponsor(sponsor: SanityProgram['sponsor']): ProgramSponsor | null {
   if (!sponsor?.name) return null;
 
+  const legacyLogoUrl = sponsor.logo ? urlFor(sponsor.logo).url() : undefined;
+  const logoLightUrl = sponsor.logoLight
+    ? urlFor(sponsor.logoLight).url()
+    : legacyLogoUrl;
+  const logoDarkUrl = sponsor.logoDark
+    ? urlFor(sponsor.logoDark).url()
+    : legacyLogoUrl ?? logoLightUrl;
+
   return {
     name: sponsor.name,
-    logoUrl: sponsor.logo ? urlFor(sponsor.logo).url() : undefined,
+    logoLightUrl,
+    logoDarkUrl,
     logoAlt: sponsor.name,
   };
 }

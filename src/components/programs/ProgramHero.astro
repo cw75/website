@@ -1,5 +1,6 @@
 ---
 import ProgramCreditsUsageChart from '@/components/programs/ProgramCreditsUsageChart.astro';
+import { brand } from '@/config/brand';
 import { formatDeveloperMonths, type ProgramSponsor } from '@/config/programs';
 
 interface Props {
@@ -27,6 +28,9 @@ const {
 } = Astro.props;
 
 const usageLabel = usageAmount != null ? formatDeveloperMonths(usageAmount) : undefined;
+const sponsorLogoLightUrl = sponsor?.logoLightUrl ?? sponsor?.logoDarkUrl;
+const sponsorLogoDarkUrl = sponsor?.logoDarkUrl ?? sponsor?.logoLightUrl;
+const showPartnershipLogos = Boolean(sponsorLogoLightUrl || sponsorLogoDarkUrl);
 ---
 
 <section class="program-hero">
@@ -56,14 +60,28 @@ const usageLabel = usageAmount != null ? formatDeveloperMonths(usageAmount) : un
     </div>
 
     <div class="program-hero-visual">
-      {sponsor?.logoUrl && (
-        <img
-          class="program-sponsor-logo"
-          src={sponsor.logoUrl}
-          alt={sponsor.logoAlt ?? sponsor.name}
-          width="120"
-          height="40"
-        />
+      {showPartnershipLogos && (
+        <div class="program-partnership-logos">
+          <picture class="program-partnership-logo-wrap">
+            <source srcset={brand.logos.dark} media="(prefers-color-scheme: dark)" />
+            <img
+              class="program-partnership-logo program-partnership-logo--herald"
+              src={brand.logos.light}
+              alt={brand.name}
+            />
+          </picture>
+          <span class="program-partnership-sep" aria-hidden="true">×</span>
+          <picture class="program-partnership-logo-wrap">
+            {sponsorLogoDarkUrl && (
+              <source srcset={sponsorLogoDarkUrl} media="(prefers-color-scheme: dark)" />
+            )}
+            <img
+              class="program-partnership-logo program-partnership-logo--partner"
+              src={sponsorLogoLightUrl ?? sponsorLogoDarkUrl}
+              alt={sponsor?.logoAlt ?? sponsor?.name ?? 'Partner'}
+            />
+          </picture>
+        </div>
       )}
       <div class="program-hero-artifact">
         <div class="program-hero-panel">
@@ -200,11 +218,42 @@ const usageLabel = usageAmount != null ? formatDeveloperMonths(usageAmount) : un
     color: var(--text-tertiary);
   }
 
-  .program-sponsor-logo {
-    height: 2rem;
+  .program-partnership-logos {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    align-self: flex-start;
+    /* Herald lockup is full-bleed; partner SVGs often include ~50% vertical padding. */
+    --partnership-herald-height: 2rem;
+  }
+
+  .program-partnership-logo-wrap {
+    display: block;
+    flex: 0 0 auto;
+    line-height: 0;
+  }
+
+  .program-partnership-sep {
+    flex: 0 0 auto;
+    font-size: var(--text-xl);
+    line-height: 1;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+
+  .program-partnership-logo {
+    display: block;
     width: auto;
     object-fit: contain;
-    align-self: flex-start;
+  }
+
+  /* Herald lockup fills its viewBox; partner logos often include vertical padding. */
+  .program-partnership-logo--herald {
+    height: var(--partnership-herald-height);
+  }
+
+  .program-partnership-logo--partner {
+    height: calc(var(--partnership-herald-height) * 2);
   }
 
   @media (max-width: 768px) {

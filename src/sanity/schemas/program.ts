@@ -65,10 +65,19 @@ export default defineType({
           validation: (R) => R.required(),
         }),
         defineField({
-          name: 'logo',
-          title: 'Logo',
+          name: 'logoLight',
+          title: 'Logo (light mode)',
           type: 'image',
-          description: 'Optional. Leave empty if no sponsor logo is available.',
+          description:
+            'Logo shown on light backgrounds (typically a dark or full-color lockup). Optional if no sponsor logo is available. Crop tight to the mark — extra padding makes the logo appear smaller than Herald.',
+          options: { hotspot: true },
+        }),
+        defineField({
+          name: 'logoDark',
+          title: 'Logo (dark mode)',
+          type: 'image',
+          description:
+            'Logo shown on dark backgrounds (typically a light or inverted lockup). Falls back to the light-mode logo when empty. Crop tight to the mark — extra padding makes the logo appear smaller than Herald.',
           options: { hotspot: true },
         }),
       ],
@@ -126,7 +135,7 @@ export default defineType({
     select: {
       title: 'programTitle',
       subtitle: 'slug.current',
-      media: 'sponsor.logo',
+      media: 'sponsor.logoLight',
     },
     prepare: ({ title, subtitle, media }) => ({
       title: title ?? 'Untitled Program',

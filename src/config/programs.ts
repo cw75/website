@@ -5,7 +5,8 @@ export type ProgramPromotionalAmount = {
 
 export type ProgramSponsor = {
   name: string;
-  logoUrl?: string;
+  logoLightUrl?: string;
+  logoDarkUrl?: string;
   logoAlt?: string;
 };
 
