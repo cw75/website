@@ -1,0 +1,628 @@
+---
+/**
+ * Hero product artifact — animated agent reasoning trace for predictive issue detection.
+ * Timeline builds: anomalies → cluster → investigation → root cause.
+ */
+interface Props {
+  hypothesisCaption?: string;
+  hypothesisCaptionMoreHref?: string;
+  hypothesisCaptionMoreLabel?: string;
+}
+
+const TRACE_ANIMATION_ENABLED = true;
+
+const {
+  hypothesisCaption = 'Real predictive detection on production; sensitive details redacted.',
+  hypothesisCaptionMoreHref,
+  hypothesisCaptionMoreLabel = 'See more',
+} = Astro.props;
+
+const traceSteps = [
+  {
+    kind: 'anomaly',
+    label: 'Anomaly detected',
+    detail: 'HTTP 500 spike on Slack event ingestion pipeline',
+    meta: 'error rate',
+  },
+  {
+    kind: 'anomaly',
+    label: 'Anomaly detected',
+    detail: 'Outbound timeouts in <code>slack_bolt</code> → <code>aiohttp</code> auth path',
+    meta: 'stack trace',
+    elapsed: '5s later',
+  },
+  {
+    kind: 'cluster',
+    label: 'Cluster grouped',
+    detail: '2 related error signals correlated across alert pipelines',
+    elapsed: '30s later',
+  },
+  {
+    kind: 'investigation',
+    label: 'Investigating',
+    elapsed: '10s later',
+    substeps: [
+      'Correlating error groups across ingestion and alert pipelines',
+      'Tracing <code>auth.test</code> call in Slack Bolt authorize hot path',
+      'Matching prior <code>aiohttp</code> → <code>slack_sdk</code> timeout pattern',
+    ],
+  },
+  {
+    kind: 'root-cause',
+    label: 'Root cause determined',
+    elapsed: '2m later',
+    detail:
+      '<code>auth.test</code> API call timing out during authorization, causing intermittent 500s on the ingestion hot path.',
+    fix: 'Cache <code>AuthorizeResult</code> · configure explicit SDK timeouts',
+  },
+] as const;
+---
+
+<div
+  class:list={[
+    'hero-predictive-trace',
+    !TRACE_ANIMATION_ENABLED && 'is-static is-completed',
+  ]}
+  data-hero-predictive-trace
+  data-trace-animate={TRACE_ANIMATION_ENABLED ? 'true' : 'false'}
+  aria-label="Predictive issue detection reasoning trace"
+>
+  <div class="hero-predictive-trace-frame">
+    <header class="hero-predictive-trace-chrome">
+      <div class="hero-predictive-trace-chrome-main">
+        <span class="hero-predictive-trace-bc">SIGNAL-4821 / slack-ingestion</span>
+        <span class="hero-predictive-trace-stats">3,490 signals · 2 error groups</span>
+      </div>
+      <span class="hero-predictive-trace-ts">07:06 UTC</span>
+    </header>
+
+    <div class="hero-predictive-trace-body">
+      <ol class="hero-predictive-trace-list" data-trace-list>
+        {traceSteps.map((step, index) => (
+          <li
+            class:list={[
+              'hero-predictive-trace-step',
+              `hero-predictive-trace-step--${step.kind}`,
+              !TRACE_ANIMATION_ENABLED && 'is-visible',
+            ]}
+            data-trace-step
+            data-step-index={index}
+          >
+            <div class="hero-predictive-trace-marker" aria-hidden="true">
+              {step.kind === 'root-cause' ? (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 6.25 4.75 8.5 9.5 3.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              ) : step.kind === 'investigation' ? (
+                <span class="hero-predictive-trace-marker-dot hero-predictive-trace-marker-dot--pulse"></span>
+              ) : (
+                <span class:list={[
+                  'hero-predictive-trace-marker-dot',
+                  step.kind === 'anomaly' && 'hero-predictive-trace-marker-dot--anomaly',
+                  step.kind === 'cluster' && 'hero-predictive-trace-marker-dot--cluster',
+                ]}></span>
+              )}
+            </div>
+
+            <div class="hero-predictive-trace-copy">
+              <div class="hero-predictive-trace-heading">
+                <span class="hero-predictive-trace-label">{step.label}</span>
+                {'meta' in step && step.meta && (
+                  <span class="hero-predictive-trace-meta">{step.meta}</span>
+                )}
+                {'elapsed' in step && step.elapsed && (
+                  <span class="hero-predictive-trace-elapsed">{step.elapsed}</span>
+                )}
+              </div>
+
+              {'detail' in step && step.detail && (
+                <p class="hero-predictive-trace-detail" set:html={step.detail} />
+              )}
+
+              {'fix' in step && step.fix && (
+                <p class="hero-predictive-trace-fix" set:html={step.fix} />
+              )}
+
+              {'substeps' in step && step.substeps && (
+                <ul class="hero-predictive-trace-substeps" data-substeps>
+                  {step.substeps.map((substep, subIndex) => (
+                    <li
+                      class:list={[
+                        'hero-predictive-trace-substep',
+                        !TRACE_ANIMATION_ENABLED && 'is-visible',
+                      ]}
+                      data-substep
+                      data-substep-index={subIndex}
+                      set:html={substep}
+                    />
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  {hypothesisCaption && (
+    <p class="hero-predictive-trace-caption">
+      {hypothesisCaption}
+      {hypothesisCaptionMoreHref && (
+        <>
+          {' '}
+          <a
+            href={hypothesisCaptionMoreHref}
+            class="hero-predictive-trace-caption-link"
+            data-cta-location="hero_caption"
+          >
+            {hypothesisCaptionMoreLabel}
+          </a>
+        </>
+      )}
+    </p>
+  )}
+</div>
+
+<script>
+  const STEP_REVEAL_MS = 720;
+  const SUBSTEP_REVEAL_MS = 520;
+  const LOOP_PAUSE_MS = 4200;
+
+  function sleep(ms: number) {
+    return new Promise<void>((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  function resetSegmentRails(steps: NodeListOf<HTMLElement>) {
+    for (const step of steps) {
+      step.style.removeProperty('--segment-progress');
+    }
+  }
+
+  function fillSegmentBeforeStep(steps: HTMLElement[], stepIndex: number) {
+    if (stepIndex <= 0) return;
+    steps[stepIndex - 1]?.style.setProperty('--segment-progress', '1');
+  }
+
+  function resetTrace(root: HTMLElement) {
+    const steps = root.querySelectorAll<HTMLElement>('[data-trace-step]');
+
+    for (const step of steps) {
+      step.classList.remove('is-visible');
+      for (const sub of step.querySelectorAll<HTMLElement>('[data-substep]')) {
+        sub.classList.remove('is-visible');
+      }
+    }
+
+    resetSegmentRails(steps);
+    root.classList.remove('is-completed');
+  }
+
+  async function runTrace(root: HTMLElement, generation: string) {
+    const isActive = () => root.dataset.demoGeneration === generation;
+    resetTrace(root);
+
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-trace-step]')];
+
+    root.dataset.animating = 'true';
+    root.classList.add('is-animating');
+
+    for (let stepIndex = 0; stepIndex < steps.length; stepIndex += 1) {
+      const step = steps[stepIndex];
+      if (!isActive()) return;
+
+      fillSegmentBeforeStep(steps, stepIndex);
+      requestAnimationFrame(() => {
+        step.classList.add('is-visible');
+      });
+
+      await sleep(STEP_REVEAL_MS);
+      if (!isActive()) return;
+
+      const substeps = [...step.querySelectorAll<HTMLElement>('[data-substep]')];
+      for (const substep of substeps) {
+        if (!isActive()) return;
+        requestAnimationFrame(() => {
+          substep.classList.add('is-visible');
+        });
+        await sleep(SUBSTEP_REVEAL_MS);
+        if (!isActive()) return;
+      }
+    }
+
+    if (!isActive()) return;
+
+    root.dataset.animating = 'false';
+    root.classList.remove('is-animating');
+    root.classList.add('is-completed');
+  }
+
+  const roots = document.querySelectorAll<HTMLElement>('[data-hero-predictive-trace][data-trace-animate="true"]');
+
+  for (const root of roots) {
+    let generation = '0';
+
+    async function loop() {
+      while (true) {
+        generation = String(Number(generation) + 1);
+        root.dataset.demoGeneration = generation;
+        await runTrace(root, generation);
+        await sleep(LOOP_PAUSE_MS);
+      }
+    }
+
+    void loop();
+  }
+</script>
+
+<style>
+  .hero-predictive-trace {
+    box-sizing: border-box;
+    width: min(100%, calc(17 * var(--sp-10) * 1.1));
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .hero-predictive-trace-frame {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+  }
+
+  .hero-predictive-trace-chrome {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-4);
+    padding-inline: var(--sp-5);
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-predictive-trace-chrome-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .hero-predictive-trace-bc {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-predictive-trace-stats {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--signal-red-fg);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-predictive-trace-ts {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-predictive-trace-body {
+    --trace-body-height: 25.625rem;
+
+    box-sizing: border-box;
+    height: var(--trace-body-height);
+    padding: var(--sp-5);
+    overflow: hidden;
+  }
+
+  .hero-predictive-trace-list {
+    --trace-marker-size: var(--sp-6);
+    --trace-rail-offset: var(--sp-8);
+    --trace-step-gap: var(--sp-4);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--trace-step-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--trace-rail-offset);
+  }
+
+  .hero-predictive-trace-step:not(:last-child)::before,
+  .hero-predictive-trace-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: calc(-1 * var(--trace-rail-offset) + (var(--trace-marker-size) / 2) - 0.5px);
+    top: var(--trace-marker-size);
+    bottom: calc(-1 * var(--trace-step-gap));
+    width: 1px;
+    pointer-events: none;
+  }
+
+  .hero-predictive-trace-step:not(:last-child)::before {
+    background: var(--border-subtle);
+  }
+
+  .hero-predictive-trace-step:not(:last-child)::after {
+    background: var(--border-default);
+    transform: scaleY(var(--segment-progress, 0));
+    transform-origin: top center;
+    transition: transform var(--duration-mid) var(--ease-default);
+  }
+
+  .hero-predictive-trace.is-static .hero-predictive-trace-step:not(:last-child)::after {
+    transform: scaleY(1);
+  }
+
+  .hero-predictive-trace-step {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: var(--trace-marker-size) minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity var(--duration-mid) var(--ease-default),
+      transform var(--duration-mid) var(--ease-default);
+  }
+
+  .hero-predictive-trace.is-static .hero-predictive-trace-step,
+  .hero-predictive-trace-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-predictive-trace-marker {
+    position: relative;
+    z-index: 1;
+    margin-left: calc(-1 * var(--trace-rail-offset));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--trace-marker-size);
+    height: var(--trace-marker-size);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-default);
+    background: var(--surface-raised);
+    color: var(--signal-green-fg);
+  }
+
+  .hero-predictive-trace-step--anomaly .hero-predictive-trace-marker {
+    border-color: color-mix(in srgb, var(--signal-red-fg) 35%, var(--border-default));
+    background: var(--signal-red-bg);
+  }
+
+  .hero-predictive-trace-step--cluster .hero-predictive-trace-marker {
+    border-color: color-mix(in srgb, var(--signal-amber-fg) 35%, var(--border-default));
+    background: var(--signal-amber-bg);
+  }
+
+  .hero-predictive-trace-step--investigation .hero-predictive-trace-marker {
+    border-color: color-mix(in srgb, var(--signal-amber-fg) 35%, var(--border-default));
+    background: var(--signal-amber-bg);
+  }
+
+  .hero-predictive-trace-step--root-cause .hero-predictive-trace-marker {
+    border-color: color-mix(in srgb, var(--signal-green-fg) 35%, var(--border-default));
+    background: var(--signal-green-bg);
+  }
+
+  .hero-predictive-trace-marker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+
+  .hero-predictive-trace-marker-dot--anomaly {
+    color: var(--signal-red-fg);
+  }
+
+  .hero-predictive-trace-marker-dot--cluster {
+    color: var(--signal-amber-fg);
+  }
+
+  .hero-predictive-trace-marker-dot--pulse {
+    color: var(--signal-amber-fg);
+    animation: hero-predictive-pulse 1.2s var(--ease-default) infinite;
+  }
+
+  .hero-predictive-trace.is-completed .hero-predictive-trace-marker-dot--pulse {
+    animation: none;
+  }
+
+  @keyframes hero-predictive-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.55;
+      transform: scale(0.82);
+    }
+  }
+
+  .hero-predictive-trace-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .hero-predictive-trace-meta,
+  .hero-predictive-trace-elapsed {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-predictive-trace-elapsed {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .hero-predictive-trace-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2);
+    width: 100%;
+  }
+
+  .hero-predictive-trace-label {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .hero-predictive-trace-step--anomaly .hero-predictive-trace-label {
+    color: var(--signal-red-fg);
+  }
+
+  .hero-predictive-trace-step--cluster .hero-predictive-trace-label,
+  .hero-predictive-trace-step--investigation .hero-predictive-trace-label {
+    color: var(--signal-amber-fg);
+  }
+
+  .hero-predictive-trace-step--root-cause .hero-predictive-trace-label {
+    color: var(--signal-green-fg);
+  }
+
+  .hero-predictive-trace-detail,
+  .hero-predictive-trace-fix {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+  }
+
+  .hero-predictive-trace-fix {
+    font-family: var(--font-mono);
+    color: var(--text-tertiary);
+  }
+
+  .hero-predictive-trace-detail :global(code),
+  .hero-predictive-trace-fix :global(code),
+  .hero-predictive-trace-substep :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--surface-base);
+    padding: 0.08em var(--sp-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-predictive-trace-substeps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-predictive-trace-substep {
+    position: relative;
+    padding-left: var(--sp-4);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity var(--duration-mid) var(--ease-default),
+      transform var(--duration-mid) var(--ease-default);
+  }
+
+  .hero-predictive-trace-substep::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-full);
+    background: var(--border-default);
+  }
+
+  .hero-predictive-trace-substep.is-visible,
+  .hero-predictive-trace.is-static .hero-predictive-trace-substep {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-predictive-trace-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-tertiary);
+    padding-top: var(--sp-2);
+    padding-inline: var(--sp-1);
+  }
+
+  .hero-predictive-trace-caption-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+  }
+
+  .hero-predictive-trace-caption-link:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .hero-predictive-trace {
+      width: 100%;
+      max-width: none;
+    }
+
+    .hero-predictive-trace-body {
+      --trace-body-height: 23rem;
+    }
+
+    .hero-predictive-trace-ts {
+      display: none;
+    }
+  }
+</style>

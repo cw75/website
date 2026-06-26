@@ -146,10 +146,10 @@ export const homepage = {
       },
     ],
     hypothesisCaption:
-      `Real investigation on ${brand.name} production; sensitive details redacted.`,
+      `Real predictive detection on ${brand.name} production; sensitive details redacted.`,
     hypothesisCaptionMoreHref: "/demo",
     hypothesisCaptionMoreLabel: "See more",
-    graphicVariant: "agent" as const,
+    graphicVariant: "predictive" as const,
   },
 
   problem: {

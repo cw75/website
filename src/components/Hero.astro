@@ -1,6 +1,7 @@
 ---
 import HeroAgentChatGraphic from './HeroAgentChatGraphic.astro';
 import HeroInvestigationGraphic from './HeroInvestigationGraphic.astro';
+import HeroPredictiveTraceGraphic from './HeroPredictiveTraceGraphic.astro';
 import HeroTerminalGraphic from './HeroTerminalGraphic.astro';
 import type { Hypothesis } from './primitives/HypothesisBlock.astro';
 
@@ -21,8 +22,8 @@ interface Props {
   hypothesisCaption: string;
   hypothesisCaptionMoreHref?: string;
   hypothesisCaptionMoreLabel?: string;
-  /** Switch between agent chat, CLI terminal, and the original investigation panel. */
-  graphicVariant?: 'agent' | 'terminal' | 'investigation';
+  /** Switch between agent chat, predictive trace, CLI terminal, and the original investigation panel. */
+  graphicVariant?: 'agent' | 'predictive' | 'terminal' | 'investigation';
 }
 
 const {
@@ -88,6 +89,8 @@ const graphicProps = {
         <HeroInvestigationGraphic {...graphicProps} />
       ) : graphicVariant === 'terminal' ? (
         <HeroTerminalGraphic {...graphicProps} />
+      ) : graphicVariant === 'predictive' ? (
+        <HeroPredictiveTraceGraphic {...graphicProps} />
       ) : (
         <HeroAgentChatGraphic {...graphicProps} />
       )}
