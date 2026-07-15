@@ -62,7 +62,8 @@ const bodyHtml = post.body
       components: {
         types: {
           image: ({ value }: any) => {
-            if (!value?.asset?.url) return '';
+            // Body images arrive as asset refs (no expanded url); urlFor resolves them.
+            if (!value?.asset?._ref) return '';
             const src = urlFor(value).width(1440).url();
             const caption = value.caption
               ? `<figcaption class="prose-caption">${escapeHtml(value.caption)}</figcaption>`
