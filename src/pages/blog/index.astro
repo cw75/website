@@ -173,7 +173,7 @@ const featured = pinned;
 
   .featured-card {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--sp-10);
     align-items: center;
     background: var(--surface-raised);
@@ -188,7 +188,11 @@ const featured = pinned;
   }
 
   .featured-image {
-    aspect-ratio: 16 / 9;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    aspect-ratio: auto;
     overflow: hidden;
   }
 

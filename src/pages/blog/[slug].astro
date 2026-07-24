@@ -49,6 +49,16 @@ function formatDate(iso: string) {
   });
 }
 
+function twitterProfileUrl(value: string) {
+  const profile = value.trim();
+
+  if (/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(profile)) {
+    return profile;
+  }
+
+  return `https://x.com/${profile.replace(/^@/, '')}`;
+}
+
 function escapeHtml(str: string) {
   return str
     .replace(/&/g, '&amp;')
@@ -174,12 +184,14 @@ const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
 
       <!-- Main image -->
       {post.mainImage?.asset?.url && (
-        <div class="post-hero-image container">
-          <img
-            src={urlFor(post.mainImage).width(1200).height(630).fit('crop').url()}
-            alt={post.mainImage.alt || post.title}
-            loading="eager"
-          />
+        <div class="post-hero-shell">
+          <div class="post-hero-image">
+            <img
+              src={urlFor(post.mainImage).width(1200).height(630).fit('crop').url()}
+              alt={post.mainImage.alt || post.title}
+              loading="eager"
+            />
+          </div>
         </div>
       )}
 
@@ -219,7 +231,7 @@ const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
                     <div class="bio-links">
                       {author.twitter && (
                         <a
-                          href={`https://twitter.com/${author.twitter.replace('@', '')}`}
+                          href={twitterProfileUrl(author.twitter)}
                           target="_blank"
                           rel="noopener noreferrer"
                           class="bio-link"
@@ -366,8 +378,15 @@ const canonical = post.canonicalUrl || canonicalUrl(Astro.url);
   }
 
   /* ── Hero image ──────────────────────────────────────────────── */
-  .post-hero-image {
+  .post-hero-shell {
     margin-block: var(--sp-10);
+    padding-inline: var(--sp-8);
+  }
+
+  .post-hero-image {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border-subtle);
