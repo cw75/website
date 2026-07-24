@@ -730,8 +730,8 @@ vault_secret_path: secret/data/external-tools/65/jira
   .demo-ts {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    line-height: var(--lh-xs);
     color: var(--text-tertiary);
-    padding-top: 0.2rem;
     text-align: right;
   }
 
@@ -783,6 +783,7 @@ vault_secret_path: secret/data/external-tools/65/jira
   .demo-block-label {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    line-height: var(--lh-xs);
     color: var(--text-secondary);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -824,7 +825,6 @@ vault_secret_path: secret/data/external-tools/65/jira
   }
 
   .demo-trigger-box {
-    border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     padding: var(--sp-4) var(--sp-5);
@@ -942,7 +942,6 @@ vault_secret_path: secret/data/external-tools/65/jira
 
   .demo-hypothesis-detail {
     padding: var(--sp-4) var(--sp-5);
-    border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
   }
@@ -1031,7 +1030,6 @@ vault_secret_path: secret/data/external-tools/65/jira
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-5) var(--sp-8);
-    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     padding: var(--sp-4) var(--sp-5);
@@ -1118,14 +1116,12 @@ vault_secret_path: secret/data/external-tools/65/jira
   }
 
   .demo-report-shell {
-    border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     padding: var(--sp-5) var(--sp-6);
   }
 
   .demo-tool-calls-shell {
-    border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
     background: var(--surface-raised);
     padding: var(--sp-5) var(--sp-6);
@@ -1211,32 +1207,51 @@ vault_secret_path: secret/data/external-tools/65/jira
   }
 
   .demo-tool-call-summary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    line-height: var(--lh-xs);
     color: var(--text-secondary);
     cursor: pointer;
     list-style: none;
-    padding: var(--sp-2) 0;
-    transition: color var(--duration-fast) var(--ease-default);
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default);
   }
 
   .demo-tool-call-summary-btn::-webkit-details-marker {
     display: none;
   }
 
-  .demo-tool-call-summary-btn::before {
-    content: '▸ ';
+  .demo-tool-call-summary-btn::after {
+    content: '›';
     display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
     transition: transform var(--duration-mid) var(--ease-default);
     color: var(--text-tertiary);
   }
 
-  .demo-tool-call-details[open] .demo-tool-call-summary-btn::before {
+  .demo-tool-call-details[open] .demo-tool-call-summary-btn::after {
     transform: rotate(90deg);
   }
 
   .demo-tool-call-summary-btn:hover {
     color: var(--text-primary);
+    border-color: var(--border-hover);
+    background: var(--surface-base);
+  }
+
+  .demo-tool-call-summary-btn:focus-visible {
+    outline: 2px solid var(--brand-cta-ring);
+    outline-offset: 2px;
   }
 
   .demo-tool-call-pre--full {
