@@ -139,6 +139,16 @@ export default defineConfig({
             { label: 'Microsoft Teams', link: '/docs/deployments/teams' },
           ],
         },
+        {
+          label: 'SDK',
+          collapsed: true,
+          items: [
+            { label: 'Python SDK', link: '/docs/sdk/' },
+            { label: 'Core concepts', link: '/docs/sdk/concepts' },
+            { label: 'Agent actions', link: '/docs/sdk/agent' },
+            { label: 'Types reference', link: '/docs/sdk/reference' },
+          ],
+        },
         { label: 'CLI', link: '/docs/cli' },
         { label: 'Release Notes', link: '/docs/release-notes' },
       ],
