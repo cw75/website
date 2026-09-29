@@ -2,7 +2,7 @@
 title: "Agent actions"
 ---
 
-Every entrypoint and task receives an `Agent` as its first argument. Each method on the agent is an **action** that runs on the Herald server on behalf of your assistant. Herald creates the agent for you, so you never construct one yourself.
+Every entrypoint and task receives an `Agent` object as its first argument. Each method on the agent is an **action** that runs on the Herald server on behalf of your assistant. Herald creates the agent for you, so you never construct one yourself.
 
 Actions raise an `Exception` if the server request fails.
 
